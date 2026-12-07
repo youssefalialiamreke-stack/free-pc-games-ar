@@ -113,6 +113,7 @@ ${ld}
       <a href="${homeHref}#soon">${english ? 'Coming soon' : 'قريبًا'}</a>
       <a href="${homeHref}#forever">${english ? 'Free forever' : 'مجانية دائمًا'}</a>
       <a href="${english ? '/en/#stores' : rel('guides/') }">${english ? 'Stores' : 'أدلة'}</a>
+      <a href="${english ? '/en/news/' : rel('news/')}">${english ? 'Gaming news' : 'أخبار الألعاب'}</a>
       ${langHref ? `<a class="lang-switch" href="${esc(langHref)}" hreflang="${english ? 'ar' : 'en'}">${english ? 'العربية' : 'English'}</a>` : ''}
     </nav>
   </div>

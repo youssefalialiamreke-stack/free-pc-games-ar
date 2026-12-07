@@ -7,11 +7,41 @@ const getText = async (url) => {
 };
 const uniq = xs => [...new Set(xs.filter(Boolean))];
 const fetchJson = async url => { try { const r=await fetch(url,{headers:{'User-Agent':UA,'Accept-Language':'en-US,en;q=0.9'},signal:AbortSignal.timeout(10000)}); return r.ok?await r.json():null; } catch { return null; } };
+
+export const NEWS_FEEDS = [
+  { outlet: 'IGN', url: 'https://www.ign.com/rss/v2/articles/feed', lang: 'en' },
+  { outlet: 'PC Gamer', url: 'https://www.pcgamer.com/feeds.xml', lang: 'en' },
+  { outlet: 'Eurogamer', url: 'https://www.eurogamer.net/feed', lang: 'en' },
+  { outlet: 'GamesIndustry.biz', url: 'https://www.gamesindustry.biz/feed', lang: 'en' },
+  { outlet: 'Rock Paper Shotgun', url: 'https://www.rockpapershotgun.com/feed', lang: 'en' },
+  { outlet: 'GameSpot', url: 'https://www.gamespot.com/feeds/mashup/', lang: 'en' },
+  { outlet: 'True Gaming', url: 'https://www.true-gaming.net/home/feed/', lang: 'ar' },
+  { outlet: 'IGN Middle East', url: 'https://me.ign.com/en/feed.xml', lang: 'en' },
+];
+const xmlDecode = s => strip(String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/&#(\d+);/g, (_,n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_,n) => String.fromCodePoint(parseInt(n,16))).replace(/&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const xmlTag = (block, tag) => { const safe=tag.replace(':','\\:'); const m=block.match(new RegExp(`<${safe}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${safe}>`,'i')); return m ? xmlDecode(m[1]) : ''; };
+export async function fetchNews(previous=[]) {
+ const old=new Map(previous.map(x=>[x.outlet,x])); const errors=[];
+ const results=await Promise.all(NEWS_FEEDS.map(async feed=>{
+   const xml=await getText(feed.url); if(!xml || !/<(?:rss|feed)\b/i.test(xml)) { errors.push(feed.outlet); return old.get(feed.outlet) || null; }
+   const atom=/<feed\b/i.test(xml), blocks=[...xml.matchAll(atom ? /<entry\b[\s\S]*?<\/entry>/gi : /<item\b[\s\S]*?<\/item>/gi)].map(x=>x[0]);
+   const items=blocks.map(b=>{
+     const title=xmlTag(b,'title'); let link=xmlTag(b,'link'); if(!link) link=b.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1]||'';
+     const date=xmlTag(b,'pubDate')||xmlTag(b,'published')||xmlTag(b,'updated')||xmlTag(b,'dc:date');
+     const summary=xmlTag(b,'description')||xmlTag(b,'summary')||xmlTag(b,'content:encoded')||xmlTag(b,'content');
+     const d=new Date(date); if(!title||!/^https?:\/\//i.test(link)||!Number.isFinite(d.getTime()))return null;
+     return {outlet:feed.outlet,title,link,publishedAt:d.toISOString(),summary:summary.slice(0,600),lang:feed.lang};
+   }).filter(Boolean);
+   if(!items.length) errors.push(feed.outlet); return items.length?{outlet:feed.outlet,url:feed.url,items}:old.get(feed.outlet)||null;
+ }));
+ return {feeds:results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25)})),errors};
+}
+
 const itchCache = new Map();
 const gogCache = new Map();
 const storefrontPages = {
-    Ubisoft:'https://store.ubisoft.com/us/free-games',
-  };
+  Ubisoft:'https://store.ubisoft.com/us/free-games',
+};
 
 async function itchDetails(g) {
   let html=itchCache.get(g.url); if(html===undefined){html=await getText(g.url);itchCache.set(g.url,html);}

@@ -3,7 +3,7 @@ import fsSync from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { collect } from './sources.mjs';
-import { enrichGames, fetchDeals, fetchFreeHubs } from './enrich.mjs';
+import { enrichGames, fetchDeals, fetchFreeHubs, fetchNews } from './enrich.mjs';
 import { BRAND, editorialFor, arGenre } from './editorial.mjs';
 import { EN } from './editorial-en.mjs';
 import { SITE, STORES, esc, abs, rel, EXT, arDate, arDateTime, deadlineText, chipClass, layout, card, section } from './render.mjs';
@@ -198,6 +198,9 @@ async function main() {
   const deals = await fetchDeals();
   const dealRows = deals.length ? deals : previousDeals.filter(d=>!d.endsAt||new Date(d.endsAt)>NOW);
   const hubs = await fetchFreeHubs();
+  let previousNews=[]; try { previousNews=JSON.parse(await fs.readFile(path.join(OUT,'data/news.json'),'utf8')).feeds||[]; } catch {}
+  const newsSnapshot=await fetchNews(previousNews);
+  const newsItems=newsSnapshot.feeds.flatMap(f=>f.items).sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));
   const all = [];
   const seen = new Set();
   const push = (g) => {
@@ -296,6 +299,13 @@ async function main() {
   const files = new Map();
   files.set('index.html', home);
   files.set('en/index.html', enHome);
+  const newsMarkup = (english=false) => {
+    const items=newsItems.map(x=>`<article class="card news-card"><div class="card__body"><p class="card__meta"><span class="chip">${esc(x.outlet)}</span><time datetime="${esc(x.publishedAt)}">${new Date(x.publishedAt).toLocaleString(english?'en-US':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'})}</time></p><h2 class="card__title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h2><p>${esc(x.summary.replace(/\s+/g,' ').slice(0,220))}</p><a class="btn btn--ghost" href="${esc(x.link)}" target="_blank" rel="noopener">${english?'Read at source':'اقرأ في المصدر'} ${EXT}</a></div></article>`).join('');
+    const title=english?'Gaming news':'أخبار الألعاب'; const date=english?'Updated':'آخر تحديث';
+    return layout({title:`${title} — ${english?'Free PC Games':BRAND.name}`,description:english?'Latest headlines from official game news feeds.':'أحدث عناوين أخبار الألعاب من خلاصات الناشرين الرسمية.',canonical:abs(english?'en/news/':'news/'),language:english?'en':'ar',direction:english?'ltr':'rtl',english,langHref:abs(english?'news/':'en/news/'),body:`<section class="sec"><div class="wrap"><div class="sec__head"><h1>${title}</h1><p class="sec__sub">${date}: ${esc(enDate)} Cairo time · ${english?'Headlines and short feed summaries. Full articles remain at their original publishers.':'عناوين وملخصات قصيرة. المقالات الكاملة لدى ناشريها الأصليين.'}</p></div><div class="grid news-grid">${items}</div></div></section>`});
+  };
+  files.set('news/index.html',newsMarkup(false));
+  files.set('en/news/index.html',newsMarkup(true));
   for (const g of all) {
     const related = all.filter((x) => x.slug !== g.slug && (x.store === g.store || x.kind === g.kind)).slice(0, 3);
     files.set(`game/${g.slug}/index.html`, gamePage(g, related));
@@ -336,12 +346,13 @@ async function main() {
 
   const urls = [['', '1.0', 'hourly'], ['guides/', '0.6', 'weekly'], ['about/', '0.4', 'monthly']]
     .concat(GUIDES.map((g) => [`guides/${g.slug}/`, '0.6', 'weekly']))
-    .concat(all.flatMap((g) => [[`game/${g.slug}/`, '0.8', 'daily'], [`en/game/${g.slug}/`, '0.8', 'daily']]), [['en/','1.0','hourly']]);
+    .concat(all.flatMap((g) => [[`game/${g.slug}/`, '0.8', 'daily'], [`en/game/${g.slug}/`, '0.8', 'daily']]), [['news/','0.7','hourly'],['en/news/','0.7','hourly'],['en/','1.0','hourly']]);
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString().slice(0, 10)}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n')}
 </urlset>`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+  files.set('data/news.json', JSON.stringify({updatedAt:NOW.toISOString(),feeds:newsSnapshot.feeds,feedErrors:newsSnapshot.errors},null,1));
   files.set('data/deals.json', JSON.stringify({ updatedAt: NOW.toISOString(), deals: dealRows }, null, 1));
   files.set('data/games.json', JSON.stringify({ updatedAt: NOW.toISOString(), games: all, errors: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.error || null])) }, null, 1));
 
