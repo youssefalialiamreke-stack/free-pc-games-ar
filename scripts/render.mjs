@@ -7,6 +7,9 @@ export const SITE = {
 };
 
 export const STORES = {
+  riot: { name: 'Riot Games', short: 'Riot', color: '#e5e5e8', home: 'https://www.riotgames.com/' },
+  hoyoverse: { name: 'HoYoverse', short: 'HoYo', color: '#e5e5e8', home: 'https://www.hoyoverse.com/' },
+  publisher: { name: 'Official site', short: 'Official', color: '#e5e5e8', home: 'https://albiononline.com/' },
   epic: { name: 'Epic Games Store', short: 'Epic', color: '#a78bfa', home: 'https://store.epicgames.com/' },
   steam: { name: 'Steam', short: 'Steam', color: '#5aa9e6', home: 'https://store.steampowered.com/' },
   gog: { name: 'GOG.com', short: 'GOG', color: '#c084fc', home: 'https://www.gog.com/' },
@@ -131,9 +134,11 @@ ${body}
 
 export function card(g, depth = 0, english = false) {
   const s = STORES[g.store];
-  const pageHref = english ? (depth ? `../${g.slug}/` : `/en/${g.page}`) : (depth ? `../${g.slug}/` : g.page);
-  const label = english ? ({claim: g.endsAt ? 'Limited-time offer' : 'Free to claim', soon: 'Coming soon', permanent: 'Free forever'}[g.kind] || 'Free game') : deadlineText(g);
-  return `<article class="card">
+  const pageHref = g.f2p ? g.url : (english ? (depth ? `../${g.slug}/` : `/en/${g.page}`) : (depth ? `../${g.slug}/` : g.page));
+  const label = g.f2p ? (english ? 'Free to play' : 'مجاني للعب') : (english ? ({claim: g.endsAt ? 'Limited-time offer' : 'Free to claim', soon: 'Coming soon', permanent: 'Free forever'}[g.kind] || 'Free game') : deadlineText(g));
+  const sizeMb = g.sizeBytes ? Math.round(Number(g.sizeBytes) / 1048576) : (g.size ? Number(String(g.size).match(/[\d.]+/)?.[0] || 0) * (String(g.size).toLowerCase().includes('gb') ? 1024 : 1) : 0);
+  const searchable = [g.title, g.summary, g.description, ...(g.genres || []), g.store].filter(Boolean).join(' ').toLowerCase();
+  return `<article class="card" data-game-card data-search="${esc(searchable)}" data-game-store="${esc(g.store)}" data-mode="${esc(g.mode || 'unknown')}" data-genres="${esc((g.genres || []).join('|'))}" data-size-mb="${sizeMb}" data-rating="${Number(g.rating || 0)}" data-popularity="${Number(g.popularity || g.ratingCount || 0)}">
   <a class="card__media" href="${esc(pageHref)}" tabindex="-1" aria-hidden="true">
     <img src="${esc(g.cover || '')}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('placeholder')">
     <span class="store" style="--c:${s.color}">${esc(s.short)}</span>
@@ -141,7 +146,7 @@ export function card(g, depth = 0, english = false) {
   <div class="card__body">
     <h3 class="card__title"><a href="${esc(pageHref)}">${esc(g.title)}</a></h3>
     <p class="card__meta"><span class="${chipClass(g)}">${esc(label)}</span>${g.worth ? `<span class="worth"><span>${english ? 'Worth' : 'قيمتها'}</span><del><bdi dir="ltr">${esc(g.worth)}</bdi></del><span>${english ? 'Free now' : 'الآن مجانًا'}</span></span>` : ''}</p>
-    <a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${english ? (g.kind === 'soon' ? 'Official page' : 'Get it free') : (g.kind === 'soon' ? 'الصفحة الرسمية' : 'احصل عليها')}<span class="sr">${english ? ' on ' : ' على '}${esc(s.name)}</span>${EXT}</a>
+    <a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${g.f2p ? (english ? g.storeName : (g.storeNameAr || g.storeName)) : (english ? (g.kind === 'soon' ? 'Official page' : 'Get it free') : (g.kind === 'soon' ? 'الصفحة الرسمية' : 'احصل عليها'))}<span class="sr">${english ? ' on ' : ' على '}${esc(s.name)}</span>${EXT}</a>
   </div>
 </article>`;
 }
