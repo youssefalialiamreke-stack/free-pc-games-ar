@@ -165,3 +165,5 @@ html[lang="en"] .nav{direction:ltr}
 html[lang="en"] .card__meta{direction:ltr;justify-content:flex-start}
 html[lang="en"] .deal-prices{direction:ltr;justify-content:flex-start}
 html[lang="en"] .featured__eyebrow{inset-inline-start:max(18px,calc((100% - var(--wrap))/2 + 18px))}
+.search-row{display:flex;gap:8px;align-items:stretch}.search-row input{min-width:0;flex:1}.search-row .btn{white-space:nowrap;min-width:84px}
+html[lang="en"] .search-row{direction:ltr}
