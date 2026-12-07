@@ -4,7 +4,9 @@
 //   CF_ANALYTICS_TOKEN a read-only API token allowed to query analytics
 // Neither secret lives in this repo.
 const ACCOUNT = '6a6f85beb2414b1b3c94fa8523737c00';
-const SITE_TAG = 'e9f333686ef146e98052f552ab65475b';
+// The beacon token in the HTML is not this value: the RUM dataset reports the
+// site's own tag, which the dashboard shows once data starts flowing.
+const SITE_TAG = '31971a82242146dcba3658fa47733ffb';
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
