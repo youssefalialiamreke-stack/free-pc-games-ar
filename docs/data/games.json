@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T03:00:28.806Z",
+ "updatedAt": "2026-12-07T03:02:59.371Z",
  "games": [
   {
    "title": "Strange Antiquities",
@@ -23,34 +23,6 @@
    "summary": "تدير متجرًا للتحف الغامضة في بلدة أندرمير. افحص القطع السحرية، اربط الأدلة، وساعد السكان في حل مشكلاتهم الغريبة. متعتها في قراءة التفاصيل والتفكير بهدوء، مع أجواء غموض مريحة وقصة جديدة داخل عالم Strange Horticulture.",
    "genreLabel": "ألغاز ومغامرات",
    "mode": "offline",
-   "size": "",
-   "rating": null,
-   "ratingCount": null,
-   "sizeBytes": 0,
-   "popularity": 0
-  },
-  {
-   "title": "Mystery Game 1 - Holiday Sale 2026",
-   "store": "epic",
-   "url": "https://store.epicgames.com/p/[]",
-   "cover": "https://cdn1.epicgames.com/offer/d5241c76f178492ea1540fce45616757/free-games-teaser-2560x1440_2560x1440-22f2e717cf57489bb6d4ec544532dcf5",
-   "worth": null,
-   "description": "Mystery Game 1 - Holiday Sale 2026",
-   "startsAt": "2026-12-10T16:00:00.000Z",
-   "endsAt": "2026-12-17T16:00:00.000Z",
-   "kind": "soon",
-   "slug": "epic-mystery-game-1-holiday-sale-2026",
-   "page": "game/epic-mystery-game-1-holiday-sale-2026/",
-   "platforms": [
-    "Windows"
-   ],
-   "screenshots": [],
-   "genres": [
-    "قريبًا"
-   ],
-   "summary": "اسم اللعبة وتفاصيلها لم تعلنها Epic بعد. سنضيف وصفًا ومتطلبات وصورًا دقيقة بمجرد كشف اللعبة، بدل التخمين.",
-   "genreLabel": "قريبًا",
-   "mode": "unknown",
    "size": "",
    "rating": null,
    "ratingCount": null,

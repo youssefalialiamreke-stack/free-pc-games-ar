@@ -135,7 +135,7 @@ export function card(g) {
   </a>
   <div class="card__body">
     <h3 class="card__title"><a href="${esc(g.page)}">${esc(g.title)}</a></h3>
-    <p class="card__meta"><span class="${chipClass(g)}">${esc(deadlineText(g))}</span>${g.worth ? `<span class="worth">قيمتها <bdi dir="ltr">${esc(g.worth)}</bdi></span>` : ''}</p>
+    <p class="card__meta"><span class="${chipClass(g)}">${esc(deadlineText(g))}</span>${g.worth ? `<span class="worth"><span>قيمتها</span><del><bdi dir="ltr">${esc(g.worth)}</bdi></del><span>الآن مجانًا</span></span>` : ''}</p>
     <a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${g.kind === 'soon' ? 'الصفحة الرسمية' : 'احصل عليها'}<span class="sr"> على ${esc(s.name)}</span>${EXT}</a>
   </div>
 </article>`;

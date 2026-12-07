@@ -171,7 +171,7 @@ async function main() {
   const all = [];
   const seen = new Set();
   const push = (g) => {
-    if (!g.title || !g.url) return;
+    if (!g.title || !g.url || /\b(?:sale|bundle|package)\b/i.test(g.title)) return;
     if (g.kind === 'claim' && g.endsAt && new Date(g.endsAt) < NOW) return;
     if (seen.has(g.url)) return;
     seen.add(g.url);
@@ -216,7 +216,7 @@ async function main() {
 
   const updated = arDateTime(NOW.toISOString());
   const featured = nowGames[0] || forever[0];
-  const hero = `${featured ? `<section class="featured"><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><p class="eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · متاحة الآن</p><h1>${esc(featured.title)}</h1><p class="featured__copy">${esc(editorialFor(featured).summary)}</p><div class="featured__meta"><span>${esc(deadlineText(featured))}</span><span>أضفها مجانًا من المتجر الرسمي</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">احصل عليها من المتجر الرسمي ${EXT}</a></div></section>` : ''}<section class="hero"><div class="wrap"><p>${esc(BRAND.tagline)}</p><div class="stamp"><span class="dot"></span><span>آخر تحديث: ${esc(updated)} بتوقيت القاهرة</span><span class="pill">${all.filter(g=>g.kind!=='soon').length} لعبة</span><span class="pill">تحديث تلقائي كل 6 ساعات</span></div></div></section>`;
+  const hero = `${featured ? `<section class="featured"><div class="featured__eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · متاحة الآن</div><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><h1>${esc(featured.title)}</h1><p class="featured__copy">${esc(editorialFor(featured).summary)}</p><div class="featured__meta"><span>${esc(deadlineText(featured))}</span><span>أضفها مجانًا من المتجر الرسمي</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">احصل عليها من المتجر الرسمي ${EXT}</a></div></section>` : ''}<section class="hero"><div class="wrap"><p>${esc(BRAND.tagline)}</p><div class="stamp"><span class="dot"></span><span>آخر تحديث: ${esc(updated)} بتوقيت القاهرة</span><span class="pill">${all.filter(g=>g.kind!=='soon').length} لعبة</span><span class="pill">تحديث تلقائي كل 6 ساعات</span></div></div></section>`;
 
   const categories = [...new Set(all.flatMap(g => g.genreLabel ? [g.genreLabel] : (g.genres || []).map(arGenre)).filter(Boolean))];
   const storeOptions = [...new Set(all.map(g=>g.store))];
