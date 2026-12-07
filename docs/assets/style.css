@@ -167,3 +167,7 @@ html[lang="en"] .deal-prices{direction:ltr;justify-content:flex-start}
 html[lang="en"] .featured__eyebrow{inset-inline-start:max(18px,calc((100% - var(--wrap))/2 + 18px))}
 .search-row{display:flex;gap:8px;align-items:stretch}.search-row input{min-width:0;flex:1}.search-row .btn{white-space:nowrap;min-width:84px}
 html[lang="en"] .search-row{direction:ltr}
+
+/* Distinct F2P cards use consistent official art where available and a branded fallback otherwise. */
+.f2p-art{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,rgba(67,116,180,.35),transparent 65%),linear-gradient(135deg,#17243a,#0a0e14);color:#e5edf8;font-weight:750;letter-spacing:.06em;text-shadow:0 2px 10px #000;border-bottom:1px solid var(--border)}
+.f2p-card .card__media{aspect-ratio:16/10}.f2p-card .card__media img{object-fit:cover}
