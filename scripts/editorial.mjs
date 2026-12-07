@@ -1,7 +1,4 @@
-export const BRAND = {
-  name: 'جيم زون',
-  tagline: '«جيم زون» / GameZone: ألعاب للكمبيوتر مجانًا من مصادر موثوقة، روابط المتاجر الرسمية، وصف عربي لكل لعبة، متطلبات التشغيل، ومن غير تسجيل.',
-};
+export { BRAND } from './brand.mjs';
 
 // Editorial Arabic copy is original and keyed by the source's exact English title.
 export const EDITORIAL = {

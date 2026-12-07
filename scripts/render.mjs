@@ -1,6 +1,8 @@
 // Arabic (RTL) HTML components for the free-games site.
+import { BRAND } from './brand.mjs';
+
 export const SITE = {
-  name: 'جيم زون',
+  name: BRAND.name,
   tagline: 'كل الألعاب التي يمكنك الحصول عليها مجانًا، من المتاجر الرسمية.',
   origin: process.env.SITE_ORIGIN || 'https://tahmil-al3ab.pages.dev',
   base: process.env.SITE_BASE || '/',
@@ -89,7 +91,7 @@ ${langHref ? `${english ? `<link rel="alternate" hreflang="en" href="${esc(canon
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="theme-color" content="#0a0e14">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="${esc(english ? 'GameZone' : SITE.name)}">
+<meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:locale" content="${english ? 'en_US' : 'ar_EG'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -107,7 +109,7 @@ ${ld}
 <a class="skip" href="#main">${english ? 'Skip to content' : 'تخطَّ إلى المحتوى'}</a>
 <header class="topbar">
   <div class="wrap topbar__in">
-    <a class="brand" href="${homeHref}">${LOGO}<span>${esc(english ? 'GameZone' : SITE.name)}</span></a>
+    <a class="brand" href="${homeHref}">${LOGO}<span>${esc(SITE.name)}</span></a>
     <nav class="nav" aria-label="${english ? 'Main navigation' : 'تنقل رئيسي'}">
       <a href="${homeHref}#now">${english ? 'Free now' : 'متاحة الآن'}</a>
       <a href="${english ? '/en/catalog/' : rel('catalog/')}">${english ? 'All games' : 'كل الألعاب'}</a>
@@ -123,7 +125,7 @@ ${body}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="foot__brand">${esc(english ? 'GameZone' : SITE.name)}</p>
+    <p class="foot__brand">${esc(SITE.name)}</p>
     <p>${english ? 'Offers are collected from official store pages only. We do not host game files or link to pirated copies.' : 'نجمع العروض من الصفحات الرسمية للمتاجر فقط: Epic Games Store، Steam، GOG، Prime Gaming، itch.io. لا نستضيف أي ملفات ولا ننشر روابط نسخ مقرصنة.'}</p>
     <p class="foot__links"><a href="${english ? '/en/#stores' : rel('guides/') }">${english ? 'Store links' : 'أدلة الاستخدام'}</a> · <a href="${english ? '/en/#about' : rel('about/')}">${english ? 'About' : 'عن الموقع'}</a> · <a href="${rel('sitemap.xml')}">${english ? 'Sitemap' : 'خريطة الموقع'}</a></p>
     <p class="foot__legal">${english ? 'Independent site, not affiliated with the stores listed. Store names and marks belong to their owners.' : 'هذا الموقع مستقل وغير تابع لأي من المتاجر المذكورة. أسماء المتاجر وعلاماتها ملك لأصحابها.'}</p>

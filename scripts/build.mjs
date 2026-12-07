@@ -48,7 +48,7 @@ function gamePage(g, related, english = false) {
   const s = STORES[g.store];
   const story = editorialFor(g);
   const summary = english ? (EN[g.title] || 'Check the publisher’s official store page for a verified description and system requirements.') : story.summary;
-  const siteName = english ? 'GameZone' : BRAND.name;
+  const siteName = BRAND.name;
   const title = `${g.title} — ${siteName}`;
   const desc = english ? `${g.title}: ${summary}` : BRAND.tagline;
   const screenshots = (g.screenshots || []).slice(0, 3);
@@ -245,7 +245,7 @@ function browserPage(games, english = false) {
   const restBlock = rest.length ? `<section class="sec browser-group"><div class="wrap"><div class="sec__head"><h2>${english ? 'All browser games' : 'كل ألعاب المتصفح'}</h2></div><div class="grid">${rest.map((g) => browserCard(g, english)).join('')}</div></div></section>` : '';
   const body = `<div class="wrap"><nav class="crumbs" aria-label="${english ? 'Breadcrumb' : 'مسار التنقل'}"><a href="${english ? '../' : rel('')}">${english ? 'Home' : 'الرئيسية'}</a> › <span>${english ? 'Browser games' : 'ألعاب المتصفح'}</span></nav>${head}${note}</div>${nearBlock}${restBlock}`;
   return layout({
-    title: `${english ? 'Browser games' : 'ألعاب المتصفح'} — ${english ? 'GameZone' : BRAND.name}`,
+    title: `${english ? 'Browser games' : 'ألعاب المتصفح'} — ${BRAND.name}`,
     description: english
       ? 'Free games that run in the browser with no download, each opening on the developer’s own itch.io page.'
       : 'ألعاب مجانية بتشتغل في المتصفح من غير تحميل، كل لعبة بتفتح على صفحة مطورها على itch.io.',
@@ -332,7 +332,7 @@ function bulkGamePage(g, related, english = false) {
 </div>`;
   const canonical = abs(`${english ? 'en/' : ''}game/${g.slug}/`);
   return layout({
-    title: `${g.title} — ${english ? 'GameZone' : BRAND.name}`,
+    title: `${g.title} — ${BRAND.name}`,
     description: english
       ? `${g.title}: free on ${s.name}. Store facts, review score and the direct official link.`
       : `${g.title}: مجانية على ${s.name}. بيانات المتجر وتقييم المستخدمين ورابط رسمي مباشر.`,
@@ -482,7 +482,7 @@ function catalogPage({ english = false, total = 0 } = {}) {
     : 'كل لعبة هنا مربوطة بصفحة متجرها الرسمية. لا نستضيف ملفات ولا نربط بنسخ غير رسمية. السعر صفر على المتجر وقت آخر تحديث.'}</p>
 </div></section>${CATALOG_CLIENT}`;
   return layout({
-    title: `${english ? 'All free games' : 'كل الألعاب المجانية'} — ${english ? 'GameZone' : BRAND.name}`,
+    title: `${english ? 'All free games' : 'كل الألعاب المجانية'} — ${BRAND.name}`,
     description: english
       ? `Browse ${n} PC games listed free on official stores. Search by name, filter by store.`
       : `${n} لعبة كمبيوتر مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.`,
@@ -675,7 +675,7 @@ async function main() {
   const enEa = ea.games.length ? `<section class="sec" id="ea"><div class="wrap"><div class="sec__head"><h2>Free EA games</h2><p class="sec__sub">${ea.games.length} Electronic Arts titles that are free on the official store, verified against the store's own data at the last update. A paid EA game never appears here.</p></div><div class="grid">${ea.games.map((g) => eaCard(g, true)).join('')}</div></div></section>` : '';
   const enBrowserTeaser = browser.games.length ? `<section class="sec" id="browser"><div class="wrap"><div class="sec__head"><h2>Browser games</h2><p class="sec__sub">${browser.games.length} free games that run in a browser with no download, each opening on the developer's own itch.io page.</p></div><div class="grid">${browser.games.slice(0, 6).map((g) => browserCard(g, true)).join('')}</div><p class="sec__more"><a class="btn" href="${rel('en/browser/')}">All browser games (${browser.games.length})</a></p></div></section>` : '';
   const enBody = enHero + enFilters + enDeal + enSections + enCatalog + enF2P + enEa + enBrowserTeaser + enInfo + enCode + dealScript;
-  const enHome = layout({title:'GameZone',description:'Free games for PC from official stores, with game details and direct store links.',canonical:abs('en/'),body:enBody,jsonld:[],language:'en',direction:'ltr',english:true,langHref:abs('')});
+  const enHome = layout({title:BRAND.name,description:'Free games for PC from official stores, with game details and direct store links.',canonical:abs('en/'),body:enBody,jsonld:[],language:'en',direction:'ltr',english:true,langHref:abs('')});
 
   const files = new Map();
   files.set('index.html', home);
@@ -700,7 +700,7 @@ async function main() {
     const groups=english
       ? `<section class="news-group"><h2>${globalBlock}</h2><div class="grid news-grid">${globalItems}</div></section><section class="news-group"><h2>${arabicBlock}</h2><div class="grid news-grid">${arabicItems}</div></section>${leaksBlock}`
       : `<section class="news-group"><h2>${arabicBlock}</h2><div class="grid news-grid">${arabicItems}</div></section><section class="news-group"><h2>${globalBlock}</h2><div class="grid news-grid">${globalItems}</div></section>${leaksBlock}`;
-    return layout({title:`${title} — ${english?'GameZone':BRAND.name}`,description:english?'Latest headlines from official game news feeds.':'أحدث عناوين أخبار الألعاب من خلاصات الناشرين الرسمية.',canonical:abs(english?'en/news/':'news/'),language:english?'en':'ar',direction:english?'ltr':'rtl',english,langHref:abs(english?'news/':'en/news/'),body:`<section class="sec"><div class="wrap"><div class="sec__head"><h1>${title}</h1><p class="sec__sub">${date}: ${esc(english?`${enDate} Cairo time`:new Date(NOW).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short',numberingSystem:'arab'}))} ${english?'': 'بتوقيت القاهرة'} · ${english?'Headlines and short feed summaries. Full articles remain at their original publishers.':'عناوين وملخصات قصيرة. المقالات الكاملة لدى ناشريها الأصليين.'}</p></div>${groups}</div></section>`});
+    return layout({title:`${title} — ${BRAND.name}`,description:english?'Latest headlines from official game news feeds.':'أحدث عناوين أخبار الألعاب من خلاصات الناشرين الرسمية.',canonical:abs(english?'en/news/':'news/'),language:english?'en':'ar',direction:english?'ltr':'rtl',english,langHref:abs(english?'news/':'en/news/'),body:`<section class="sec"><div class="wrap"><div class="sec__head"><h1>${title}</h1><p class="sec__sub">${date}: ${esc(english?`${enDate} Cairo time`:new Date(NOW).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short',numberingSystem:'arab'}))} ${english?'': 'بتوقيت القاهرة'} · ${english?'Headlines and short feed summaries. Full articles remain at their original publishers.':'عناوين وملخصات قصيرة. المقالات الكاملة لدى ناشريها الأصليين.'}</p></div>${groups}</div></section>`});
   };
   files.set('news/index.html',newsMarkup(false));
   files.set('en/news/index.html',newsMarkup(true));
