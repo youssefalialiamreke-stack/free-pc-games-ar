@@ -78,6 +78,7 @@ const LOGO = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable
 // Cloudflare Web Analytics: cookieless page views and visits. The token is a public
 // client-side beacon id, safe to ship in every page.
 const ANALYTICS = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e9f333686ef146e98052f552ab65475b"}'></script>`;
+const CLICKTRACK = `<script src="/assets/ev.js" defer></script>`;
 
 export function layout({ title, description, canonical, body, jsonld = [], ogImage = '', ogType = 'website', noindex = false, language = 'ar', direction = 'rtl', english = false, langHref = '' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
@@ -136,6 +137,7 @@ ${body}
   </div>
 </footer>
 ${ANALYTICS}
+${CLICKTRACK}
 </body>
 </html>`;
 }

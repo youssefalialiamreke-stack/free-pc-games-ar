@@ -57,6 +57,35 @@ export async function onRequestGet({ request, env }) {
   // Totals come from the daily series, not from a separate dimension-less
   // aggregate: that aggregate can come back empty while the lists below still
   // have rows, which showed a big 0 above lists full of numbers.
+  // Clicks recorded in D1 (download / play). Kept apart from the page-view
+  // numbers, which still come from Cloudflare's RUM data.
+  const events = { download: 0, play: 0 };
+  const eventGames = { download: [], play: [] };
+  if (env.EVENTS) {
+    try {
+      const sinceDay = from.slice(0, 10);
+      const totals = await env.EVENTS.prepare(
+        'SELECT kind, COUNT(*) AS n FROM clicks WHERE day >= ? GROUP BY kind'
+      )
+        .bind(sinceDay)
+        .all();
+      for (const row of totals.results || []) {
+        if (row.kind === 'download' || row.kind === 'play') events[row.kind] = Number(row.n) || 0;
+      }
+      const top = await env.EVENTS.prepare(
+        'SELECT kind, game, name, COUNT(*) AS n FROM clicks WHERE day >= ? GROUP BY kind, game ORDER BY n DESC LIMIT 40'
+      )
+        .bind(sinceDay)
+        .all();
+      for (const row of top.results || []) {
+        if (!eventGames[row.kind]) continue;
+        eventGames[row.kind].push({ game: row.game, name: row.name || row.game, n: Number(row.n) || 0 });
+      }
+    } catch (e) {
+      // a missing table or binding must not take the page-view numbers down
+    }
+  }
+
   const pageviews = daily.reduce((s, x) => s + x.pageviews, 0);
   const visits = daily.reduce((s, x) => s + x.visits, 0);
 
@@ -72,6 +101,8 @@ export async function onRequestGet({ request, env }) {
     // First day the beacon actually recorded something, so the panel can say
     // when collection started instead of looking like traffic died.
     since: daily.length ? daily[0].date : null,
+    events,
+    eventGames,
     daily,
   });
 }

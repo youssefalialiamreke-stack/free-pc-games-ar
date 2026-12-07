@@ -18,6 +18,7 @@ button{background:var(--panel);color:var(--txt);border:1px solid var(--line);bor
 button.on{border-color:var(--green);color:var(--green)}
 input{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:260px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.cards--two{grid-template-columns:repeat(2,minmax(160px,1fr));max-width:560px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
 .card b{display:block;font-size:26px;line-height:1.2}
 .card span{color:var(--muted);font-size:12px}
@@ -56,10 +57,16 @@ li b{color:var(--green);font-weight:600;flex:0 0 auto}
     <div class="card"><b id="countriesCount">—</b><span>دول</span></div>
     <div class="card"><b id="pagesCount">—</b><span>صفحات مختلفة</span></div>
   </div>
+  <div class="cards cards--two">
+    <div class="card"><b id="downloads">—</b><span>نقرات تحميل (رابط المتجر)</span></div>
+    <div class="card"><b id="plays">—</b><span>نقرات لعب (ألعاب المتصفح)</span></div>
+  </div>
   <div class="grid">
     <section><h2>أكثر الصفحات <span id="pagesSum" class="sum"></span></h2><ol id="pages"></ol></section>
     <section><h2>الدول <span id="countriesSum" class="sum"></span></h2><ol id="countries"></ol></section>
     <section><h2>المصادر <span id="referrersSum" class="sum"></span></h2><ol id="referrers"></ol></section>
+    <section><h2>أكثر الألعاب تحميلًا <span id="dlSum" class="sum"></span></h2><ol id="dlGames"></ol></section>
+    <section><h2>أكثر الألعاب لعبًا <span id="playSum" class="sum"></span></h2><ol id="playGames"></ol></section>
     <section><h2>بالأيام <span id="dailySum" class="sum"></span></h2><div class="bars" id="bars"></div><ol id="daily"></ol></section>
   </div>
   <p class="err" id="err"></p>
@@ -96,6 +103,14 @@ async function load() {
     $('countriesSum').textContent = fmt(d.pageviews) + ' مشاهدة';
     list($('referrers'), d.referrers.map((r) => ({ host: r.host || 'مباشر', pageviews: r.pageviews })), 'host', 'لا مصادر بعد.');
     $('referrersSum').textContent = fmt(d.pageviews) + ' مشاهدة';
+    const ev = d.events || { download: 0, play: 0 };
+    const games = d.eventGames || { download: [], play: [] };
+    $('downloads').textContent = fmt(ev.download);
+    $('plays').textContent = fmt(ev.play);
+    list($('dlGames'), games.download.map((r) => ({ path: r.name || r.game, pageviews: r.n })), 'path', 'مفيش نقرات تحميل بعد.');
+    $('dlSum').textContent = fmt(ev.download) + ' نقرة';
+    list($('playGames'), games.play.map((r) => ({ path: r.name || r.game, pageviews: r.n })), 'path', 'مفيش نقرات لعب بعد.');
+    $('playSum').textContent = fmt(ev.play) + ' نقرة';
     const max = Math.max(1, ...d.daily.map((x) => x.pageviews));
     $('bars').innerHTML = d.daily.map((x) => `<i style="height:${Math.round((x.pageviews / max) * 100)}%" title="${x.date}: ${x.pageviews}"></i>`).join('');
     $('dailySum').textContent = fmt(d.pageviews) + ' مشاهدة';
@@ -117,5 +132,6 @@ document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('clic
 $('reload').addEventListener('click', load);
 load();
 </script>
+<script src="/assets/ev.js" defer></script>
 </body>
 </html>
