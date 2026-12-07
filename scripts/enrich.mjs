@@ -18,7 +18,14 @@ export const NEWS_FEEDS = [
   { outlet: 'True Gaming', url: 'https://www.true-gaming.net/home/feed/', lang: 'ar' },
   { outlet: 'IGN Middle East', url: 'https://me.ign.com/en/feed.xml', lang: 'en' },
 ];
-const xmlDecode = s => strip(String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/&#(\d+);/g, (_,n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_,n) => String.fromCodePoint(parseInt(n,16))).replace(/&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+const decodeEntities = s => String(s || '').replace(/&#(\d+);/g, (_,n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_,n) => String.fromCodePoint(parseInt(n,16))).replace(/&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&ndash;/g,'–').replace(/&mdash;/g,'—').replace(/&rsquo;/g,'’').replace(/&lsquo;/g,'‘').replace(/&rdquo;/g,'”').replace(/&ldquo;/g,'“').replace(/&hellip;/g,'…').replace(/&copy;/g,'©').replace(/&trade;/g,'™');
+const cleanSummary = s => {
+ const decoded=decodeEntities(String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1'));
+ const noTags=decoded.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/<[^>]*$/g,' ');
+ return noTags.replace(/(?:https?:\/\/|www\.)[^\s]+/gi,' ').replace(/<[^>]*$/g,' ').replace(/https?\s*:\s*\/\s*\/[^\s]*/gi,' ').replace(/\b\w+\s*:\s*\/\s*\/[^\s]*/gi,' ').replace(/<[^>]*$/g,' ').replace(/\b(?:href|src|width|height|alt|hspace|vspace|align)\b/gi,' ').replace(/\s+/g,' ').trim();
+};
+const xmlDecode = s => cleanSummary(s);
+const truncateSummary=(text,max=1200)=>{if(text.length<=max)return text;const boundary=text.lastIndexOf(' ',max);return `${text.slice(0,boundary>0?boundary:max).trimEnd()}…`;};
 const xmlTag = (block, tag) => { const safe=tag.replace(':','\\:'); const m=block.match(new RegExp(`<${safe}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${safe}>`,'i')); return m ? xmlDecode(m[1]) : ''; };
 export async function fetchNews(previous=[]) {
  const old=new Map(previous.map(x=>[x.outlet,x])); const errors=[];
@@ -30,11 +37,11 @@ export async function fetchNews(previous=[]) {
      const date=xmlTag(b,'pubDate')||xmlTag(b,'published')||xmlTag(b,'updated')||xmlTag(b,'dc:date');
      const summary=xmlTag(b,'description')||xmlTag(b,'summary')||xmlTag(b,'content:encoded')||xmlTag(b,'content');
      const d=new Date(date); if(!title||!/^https?:\/\//i.test(link)||!Number.isFinite(d.getTime()))return null;
-     return {outlet:feed.outlet,title,link,publishedAt:d.toISOString(),summary:summary.slice(0,600),lang:feed.lang};
+     return {outlet:feed.outlet,title,link,publishedAt:d.toISOString(),summary:truncateSummary(cleanSummary(summary),1200),lang:feed.lang};
    }).filter(Boolean);
    if(!items.length) errors.push(feed.outlet); return items.length?{outlet:feed.outlet,url:feed.url,items}:old.get(feed.outlet)||null;
  }));
- return {feeds:results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25)})),errors};
+ return {feeds:results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25).map(i=>({...i,summary:truncateSummary(cleanSummary(i.summary),1200)}))})),errors};
 }
 
 const itchCache = new Map();
