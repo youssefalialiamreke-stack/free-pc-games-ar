@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T02:54:50.760Z",
+ "updatedAt": "2026-12-07T02:55:52.698Z",
  "games": [
   {
    "title": "Strange Antiquities",
@@ -931,7 +931,7 @@
  ],
  "errors": {
   "epic": null,
-  "steam": null,
+  "steam": "403 https://store.steampowered.com/search/results/?query&start=0&count=100&maxprice=free&specials=1&infinite=1&cc=us&l=english",
   "gog": null,
   "itch": null,
   "gogFree": null

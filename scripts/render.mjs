@@ -1,6 +1,6 @@
 // Arabic (RTL) HTML components for the free-games site.
 export const SITE = {
-  name: 'ألعاب مجانية الآن',
+  name: 'تحميل ألعاب مجانية',
   tagline: 'كل الألعاب التي يمكنك الحصول عليها مجانًا، من المتاجر الرسمية.',
   origin: process.env.SITE_ORIGIN || 'https://tahmil-al3ab.pages.dev',
   base: process.env.SITE_BASE || '/',
