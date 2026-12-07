@@ -75,6 +75,10 @@ export function chipClass(game) {
 export const EXT = '<svg class="ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M17 7H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LOGO = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.8 3.8L12 11.9 5.2 8.1 12 4.3ZM5 9.9l6 3.4v6.4l-6-3.4V9.9Zm8 9.8v-6.4l6-3.4v6.4l-6 3.4Z" fill="currentColor"/></svg>`;
 
+// Cloudflare Web Analytics: cookieless page views and visits. The token is a public
+// client-side beacon id, safe to ship in every page.
+const ANALYTICS = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e9f333686ef146e98052f552ab65475b"}'></script>`;
+
 export function layout({ title, description, canonical, body, jsonld = [], ogImage = '', ogType = 'website', noindex = false, language = 'ar', direction = 'rtl', english = false, langHref = '' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const img = ogImage || abs('assets/og.png');
@@ -131,6 +135,7 @@ ${body}
     <p class="foot__legal">${english ? 'Independent site, not affiliated with the stores listed. Store names and marks belong to their owners.' : 'هذا الموقع مستقل وغير تابع لأي من المتاجر المذكورة. أسماء المتاجر وعلاماتها ملك لأصحابها.'}</p>
   </div>
 </footer>
+${ANALYTICS}
 </body>
 </html>`;
 }

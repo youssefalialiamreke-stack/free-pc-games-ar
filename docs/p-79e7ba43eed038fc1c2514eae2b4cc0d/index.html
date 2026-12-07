@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>إحصاءات الموقع</title>
+<style>
+:root{--bg:#05080d;--panel:#0e151c;--line:#1d2b34;--txt:#eaf2ef;--muted:#93a5a0;--green:#2ee6a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 system-ui,"Noto Sans Arabic",-apple-system,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+button.on{border-color:var(--green);color:var(--green)}
+input{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:260px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card b{display:block;font-size:26px;line-height:1.2}
+.card span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+li:last-child{border-bottom:0}
+li em{color:var(--muted);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+li b{color:var(--green);font-weight:600;flex:0 0 auto}
+.empty{color:var(--muted);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:6px}
+.bars i{flex:1;background:var(--green);opacity:.75;border-radius:3px 3px 0 0;min-height:2px}
+.err{color:#ff9b9b;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إحصاءات الموقع</h1>
+  <p class="sub">زيارات وصفحات ودول ومصادر لموقع tahmil-al3ab.pages.dev. الأرقام من Cloudflare Web Analytics بدون كوكيز.</p>
+  <div class="row" id="keyRow" hidden>
+    <input id="key" type="password" placeholder="مفتاح اللوحة" autocomplete="off">
+    <button id="saveKey">دخول</button>
+  </div>
+  <div class="row">
+    <button data-days="7" class="on">٧ أيام</button>
+    <button data-days="30">٣٠ يوم</button>
+    <button id="reload">تحديث</button>
+    <span class="sub" id="stamp"></span>
+  </div>
+  <div class="cards">
+    <div class="card"><b id="visits">—</b><span>زيارات</span></div>
+    <div class="card"><b id="views">—</b><span>مشاهدات صفحات</span></div>
+    <div class="card"><b id="countriesCount">—</b><span>دول</span></div>
+    <div class="card"><b id="pagesCount">—</b><span>صفحات مختلفة</span></div>
+  </div>
+  <div class="grid">
+    <section><h2>أكثر الصفحات</h2><ol id="pages"></ol></section>
+    <section><h2>الدول</h2><ol id="countries"></ol></section>
+    <section><h2>المصادر (referrers)</h2><ol id="referrers"></ol></section>
+    <section><h2>بالأيام</h2><div class="bars" id="bars"></div><ol id="daily"></ol></section>
+  </div>
+  <p class="err" id="err"></p>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+let key = params.get('k') || localStorage.getItem('panelKey') || '';
+let days = 7;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => new Intl.NumberFormat('ar-EG').format(n);
+if (params.get('k')) { localStorage.setItem('panelKey', params.get('k')); history.replaceState(null, '', location.pathname); }
+
+function list(el, rows, label, empty) {
+  el.innerHTML = rows.length
+    ? rows.map((r) => `<li><em dir="auto">${(r[label] || '—').toString().replace(/[<>&]/g, '')}</em><b>${fmt(r.pageviews)}</b></li>`).join('')
+    : `<li class="empty">${empty}</li>`;
+}
+
+async function load() {
+  if (!key) { $('keyRow').hidden = false; return; }
+  $('err').textContent = '';
+  try {
+    const res = await fetch('/api/stats?days=' + days + '&k=' + encodeURIComponent(key), { cache: 'no-store' });
+    if (res.status === 401) { localStorage.removeItem('panelKey'); key = ''; $('keyRow').hidden = false; $('err').textContent = 'المفتاح غلط.'; return; }
+    const d = await res.json();
+    if (d.error) { $('err').textContent = 'تعذر جلب الأرقام: ' + d.error; return; }
+    $('visits').textContent = fmt(d.visits);
+    $('views').textContent = fmt(d.pageviews);
+    $('countriesCount').textContent = fmt(d.countries.length);
+    $('pagesCount').textContent = fmt(d.pages.length);
+    list($('pages'), d.pages.map((p) => ({ path: p.path || '/', pageviews: p.pageviews })), 'path', 'لا صفحات بعد.');
+    list($('countries'), d.countries.map((c) => ({ country: c.country || 'غير معروف', pageviews: c.pageviews })), 'country', 'لا بيانات بعد.');
+    list($('referrers'), d.referrers.map((r) => ({ host: r.host || 'مباشر', pageviews: r.pageviews })), 'host', 'لا مصادر بعد.');
+    const max = Math.max(1, ...d.daily.map((x) => x.pageviews));
+    $('bars').innerHTML = d.daily.map((x) => `<i style="height:${Math.round((x.pageviews / max) * 100)}%" title="${x.date}: ${x.pageviews}"></i>`).join('');
+    $('daily').innerHTML = d.daily.slice(-7).reverse().map((x) => `<li><em dir="ltr">${x.date}</em><b>${fmt(x.pageviews)}</b></li>`).join('');
+    $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleString('ar-EG');
+  } catch (e) { $('err').textContent = 'مشكلة في الاتصال.'; }
+}
+
+$('saveKey').addEventListener('click', () => {
+  const v = $('key').value.trim();
+  if (!v) return;
+  key = v; localStorage.setItem('panelKey', v); $('keyRow').hidden = true; load();
+});
+document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => {
+  days = Number(b.dataset.days);
+  document.querySelectorAll('[data-days]').forEach((x) => x.classList.toggle('on', x === b));
+  load();
+}));
+$('reload').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+// Private stats endpoint for the owner's panel. Reads Cloudflare Web Analytics
+// (RUM) data for this site, which needs two secrets on the Pages project:
+//   PANEL_KEY          the panel password, checked on every request
+//   CF_ANALYTICS_TOKEN a read-only API token allowed to query analytics
+// Neither secret lives in this repo.
+const ACCOUNT = '6a6f85beb2414b1b3c94fa8523737c00';
+const SITE_TAG = 'e9f333686ef146e98052f552ab65475b';
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
+
+export async function onRequestGet({ request, env }) {
+  const url = new URL(request.url);
+  const key = url.searchParams.get('k') || request.headers.get('x-panel-key') || '';
+  if (!env.PANEL_KEY || !env.CF_ANALYTICS_TOKEN) return json({ error: 'panel not configured' }, 503);
+  if (key !== env.PANEL_KEY) return json({ error: 'unauthorized' }, 401);
+
+  const days = Math.min(Math.max(Number(url.searchParams.get('days')) || 7, 1), 30);
+  const until = new Date();
+  const since = new Date(until.getTime() - days * 86400000);
+  const from = since.toISOString().replace(/\.\d+Z$/, 'Z');
+  const to = until.toISOString().replace(/\.\d+Z$/, 'Z');
+  const base = `siteTag: "${SITE_TAG}", datetime_geq: "${from}", datetime_leq: "${to}"`;
+  const query = `query {
+    viewer { accounts(filter: {accountTag: "${ACCOUNT}"}) {
+      totals: rumPageloadEventsAdaptiveGroups(limit: 1, filter: {${base}}) { count sum { visits } }
+      pages: rumPageloadEventsAdaptiveGroups(limit: 25, filter: {${base}}, orderBy: [count_DESC]) { count dimensions { requestPath } }
+      countries: rumPageloadEventsAdaptiveGroups(limit: 25, filter: {${base}}, orderBy: [count_DESC]) { count dimensions { countryName } }
+      referrers: rumPageloadEventsAdaptiveGroups(limit: 25, filter: {${base}}, orderBy: [count_DESC]) { count dimensions { refererHost } }
+      daily: rumPageloadEventsAdaptiveGroups(limit: 60, filter: {${base}}) { count sum { visits } dimensions { date } }
+    } } }`;
+
+  let payload;
+  try {
+    const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ query }),
+    });
+    payload = await res.json();
+  } catch (e) {
+    return json({ error: 'analytics request failed' }, 502);
+  }
+  if (payload.errors) {
+    return json({ error: 'analytics query failed', detail: payload.errors.map((e) => e.message).slice(0, 3) }, 502);
+  }
+
+  const a = payload.data.viewer.accounts[0] || {};
+  const daily = (a.daily || [])
+    .map((x) => ({ date: x.dimensions.date, pageviews: Number(x.count), visits: Number(x.sum?.visits || 0) }))
+    .sort((x, y) => (x.date < y.date ? -1 : 1));
+
+  return json({
+    days,
+    from,
+    to,
+    pageviews: Number(a.totals?.[0]?.count || 0),
+    visits: Number(a.totals?.[0]?.sum?.visits || 0),
+    pages: (a.pages || []).map((x) => ({ path: x.dimensions.requestPath, pageviews: Number(x.count) })),
+    countries: (a.countries || []).map((x) => ({ country: x.dimensions.countryName, pageviews: Number(x.count) })),
+    referrers: (a.referrers || []).map((x) => ({ host: x.dimensions.refererHost || '', pageviews: Number(x.count) })),
+    daily,
+  });
+}
