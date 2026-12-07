@@ -300,9 +300,17 @@ async function main() {
   files.set('index.html', home);
   files.set('en/index.html', enHome);
   const newsMarkup = (english=false) => {
-    const items=newsItems.map(x=>`<article class="card news-card"><div class="card__body"><p class="card__meta"><span class="chip">${esc(x.outlet)}</span><time datetime="${esc(x.publishedAt)}">${new Date(x.publishedAt).toLocaleString(english?'en-US':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'})}</time></p><h2 class="card__title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h2><p>${esc(x.summary.replace(/\s+/g,' ').slice(0,220))}</p><a class="btn btn--ghost" href="${esc(x.link)}" target="_blank" rel="noopener">${english?'Read at source':'اقرأ في المصدر'} ${EXT}</a></div></article>`).join('');
+    const arabicOutlets=new Set(['True Gaming','IGN Middle East']);
+    const newsCard=x=>`<article class="card news-card"><div class="card__body"><p class="card__meta"><span class="chip">${esc(x.outlet)}</span><time datetime="${esc(x.publishedAt)}">${new Date(x.publishedAt).toLocaleString(english?'en-US':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'})}</time></p><h2 class="card__title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h2><p>${esc(x.summary.replace(/\s+/g,' ').slice(0,220))}</p><a class="btn btn--ghost" href="${esc(x.link)}" target="_blank" rel="noopener">${english?'Read at source':'اقرأ في المصدر'} ${EXT}</a></div></article>`;
+    const arabicItems=newsItems.filter(x=>arabicOutlets.has(x.outlet)).map(newsCard).join('');
+    const globalItems=newsItems.filter(x=>!arabicOutlets.has(x.outlet)).map(newsCard).join('');
     const title=english?'Gaming news':'أخبار الألعاب'; const date=english?'Updated':'آخر تحديث';
-    return layout({title:`${title} — ${english?'Free PC Games':BRAND.name}`,description:english?'Latest headlines from official game news feeds.':'أحدث عناوين أخبار الألعاب من خلاصات الناشرين الرسمية.',canonical:abs(english?'en/news/':'news/'),language:english?'en':'ar',direction:english?'ltr':'rtl',english,langHref:abs(english?'news/':'en/news/'),body:`<section class="sec"><div class="wrap"><div class="sec__head"><h1>${title}</h1><p class="sec__sub">${date}: ${esc(enDate)} Cairo time · ${english?'Headlines and short feed summaries. Full articles remain at their original publishers.':'عناوين وملخصات قصيرة. المقالات الكاملة لدى ناشريها الأصليين.'}</p></div><div class="grid news-grid">${items}</div></div></section>`});
+    const arabicBlock=english?'Arabic outlets':'من مواقع عربية';
+    const globalBlock=english?'International outlets (English)':'من مواقع عالمية (بالإنجليزية)';
+    const groups=english
+      ? `<section class="news-group"><h2>${globalBlock}</h2><div class="grid news-grid">${globalItems}</div></section><section class="news-group"><h2>${arabicBlock}</h2><div class="grid news-grid">${arabicItems}</div></section>`
+      : `<section class="news-group"><h2>${arabicBlock}</h2><div class="grid news-grid">${arabicItems}</div></section><section class="news-group"><h2>${globalBlock}</h2><div class="grid news-grid">${globalItems}</div></section>`;
+    return layout({title:`${title} — ${english?'Free PC Games':BRAND.name}`,description:english?'Latest headlines from official game news feeds.':'أحدث عناوين أخبار الألعاب من خلاصات الناشرين الرسمية.',canonical:abs(english?'en/news/':'news/'),language:english?'en':'ar',direction:english?'ltr':'rtl',english,langHref:abs(english?'news/':'en/news/'),body:`<section class="sec"><div class="wrap"><div class="sec__head"><h1>${title}</h1><p class="sec__sub">${date}: ${esc(enDate)} Cairo time · ${english?'Headlines and short feed summaries. Full articles remain at their original publishers.':'عناوين وملخصات قصيرة. المقالات الكاملة لدى ناشريها الأصليين.'}</p></div>${groups}</div></section>`});
   };
   files.set('news/index.html',newsMarkup(false));
   files.set('en/news/index.html',newsMarkup(true));
