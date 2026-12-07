@@ -70,22 +70,24 @@ export function chipClass(game) {
 export const EXT = '<svg class="ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M17 7H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const LOGO = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.8 3.8L12 11.9 5.2 8.1 12 4.3ZM5 9.9l6 3.4v6.4l-6-3.4V9.9Zm8 9.8v-6.4l6-3.4v6.4l-6 3.4Z" fill="currentColor"/></svg>`;
 
-export function layout({ title, description, canonical, body, jsonld = [], ogImage = '', ogType = 'website', noindex = false }) {
+export function layout({ title, description, canonical, body, jsonld = [], ogImage = '', ogType = 'website', noindex = false, language = 'ar', direction = 'rtl', english = false, langHref = '' }) {
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const img = ogImage || abs('assets/og.png');
+  const homeHref = english ? '/en/' : '/';
   return `<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="${language}" dir="${direction}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
+${langHref ? `<link rel="alternate" hreflang="${english ? 'ar' : 'en'}" href="${esc(langHref)}"><link rel="alternate" hreflang="x-default" href="${esc(english ? abs('') : canonical)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="theme-color" content="#0a0e14">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(SITE.name)}">
-<meta property="og:locale" content="ar_EG">
+<meta property="og:locale" content="${english ? 'en_US' : 'ar_EG'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
@@ -99,15 +101,16 @@ ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robot
 ${ld}
 </head>
 <body>
-<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<a class="skip" href="#main">${english ? 'Skip to content' : 'تخطَّ إلى المحتوى'}</a>
 <header class="topbar">
   <div class="wrap topbar__in">
-    <a class="brand" href="${rel('')}">${LOGO}<span>${esc(SITE.name)}</span></a>
-    <nav class="nav" aria-label="تنقل رئيسي">
-      <a href="${rel('#now')}">متاحة الآن</a>
-      <a href="${rel('#soon')}">قريبًا</a>
-      <a href="${rel('#forever')}">مجانية دائمًا</a>
-      <a href="${rel('guides/')}">أدلة</a>
+    <a class="brand" href="${homeHref}">${LOGO}<span>${esc(english ? 'Free PC Games' : SITE.name)}</span></a>
+    <nav class="nav" aria-label="${english ? 'Main navigation' : 'تنقل رئيسي'}">
+      <a href="${homeHref}#now">${english ? 'Free now' : 'متاحة الآن'}</a>
+      <a href="${homeHref}#soon">${english ? 'Coming soon' : 'قريبًا'}</a>
+      <a href="${homeHref}#forever">${english ? 'Free forever' : 'مجانية دائمًا'}</a>
+      <a href="${english ? '/en/#stores' : rel('guides/') }">${english ? 'Stores' : 'أدلة'}</a>
+      ${langHref ? `<a class="lang-switch" href="${esc(langHref)}" hreflang="${english ? 'ar' : 'en'}">${english ? 'العربية' : 'English'}</a>` : ''}
     </nav>
   </div>
 </header>
@@ -116,40 +119,43 @@ ${body}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="foot__brand">${esc(SITE.name)}</p>
-    <p>نجمع العروض من الصفحات الرسمية للمتاجر فقط: Epic Games Store، Steam، GOG، Prime Gaming، itch.io. لا نستضيف أي ملفات ولا ننشر روابط نسخ مقرصنة.</p>
-    <p class="foot__links"><a href="${rel('guides/')}">أدلة الاستخدام</a> · <a href="${rel('about/')}">عن الموقع</a> · <a href="${rel('sitemap.xml')}">خريطة الموقع</a></p>
-    <p class="foot__legal">هذا الموقع مستقل وغير تابع لأي من المتاجر المذكورة. أسماء المتاجر وعلاماتها ملك لأصحابها.</p>
+    <p class="foot__brand">${esc(english ? 'Free PC Games' : SITE.name)}</p>
+    <p>${english ? 'Offers are collected from official store pages only. We do not host game files or link to pirated copies.' : 'نجمع العروض من الصفحات الرسمية للمتاجر فقط: Epic Games Store، Steam، GOG، Prime Gaming، itch.io. لا نستضيف أي ملفات ولا ننشر روابط نسخ مقرصنة.'}</p>
+    <p class="foot__links"><a href="${english ? '/en/#stores' : rel('guides/') }">${english ? 'Store links' : 'أدلة الاستخدام'}</a> · <a href="${english ? '/en/#about' : rel('about/')}">${english ? 'About' : 'عن الموقع'}</a> · <a href="${rel('sitemap.xml')}">${english ? 'Sitemap' : 'خريطة الموقع'}</a></p>
+    <p class="foot__legal">${english ? 'Independent site, not affiliated with the stores listed. Store names and marks belong to their owners.' : 'هذا الموقع مستقل وغير تابع لأي من المتاجر المذكورة. أسماء المتاجر وعلاماتها ملك لأصحابها.'}</p>
   </div>
 </footer>
 </body>
 </html>`;
 }
 
-export function card(g) {
+export function card(g, depth = 0, english = false) {
   const s = STORES[g.store];
+  const pageHref = english ? (depth ? `../${g.slug}/` : `/en/${g.page}`) : (depth ? `../${g.slug}/` : g.page);
+  const label = english ? ({claim: g.endsAt ? 'Limited-time offer' : 'Free to claim', soon: 'Coming soon', permanent: 'Free forever'}[g.kind] || 'Free game') : deadlineText(g);
   return `<article class="card">
-  <a class="card__media" href="${esc(g.page)}" tabindex="-1" aria-hidden="true">
+  <a class="card__media" href="${esc(pageHref)}" tabindex="-1" aria-hidden="true">
     <img src="${esc(g.cover || '')}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('placeholder')">
     <span class="store" style="--c:${s.color}">${esc(s.short)}</span>
   </a>
   <div class="card__body">
-    <h3 class="card__title"><a href="${esc(g.page)}">${esc(g.title)}</a></h3>
-    <p class="card__meta"><span class="${chipClass(g)}">${esc(deadlineText(g))}</span>${g.worth ? `<span class="worth"><span>قيمتها</span><del><bdi dir="ltr">${esc(g.worth)}</bdi></del><span>الآن مجانًا</span></span>` : ''}</p>
-    <a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${g.kind === 'soon' ? 'الصفحة الرسمية' : 'احصل عليها'}<span class="sr"> على ${esc(s.name)}</span>${EXT}</a>
+    <h3 class="card__title"><a href="${esc(pageHref)}">${esc(g.title)}</a></h3>
+    <p class="card__meta"><span class="${chipClass(g)}">${esc(label)}</span>${g.worth ? `<span class="worth"><span>${english ? 'Worth' : 'قيمتها'}</span><del><bdi dir="ltr">${esc(g.worth)}</bdi></del><span>${english ? 'Free now' : 'الآن مجانًا'}</span></span>` : ''}</p>
+    <a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${english ? (g.kind === 'soon' ? 'Official page' : 'Get it free') : (g.kind === 'soon' ? 'الصفحة الرسمية' : 'احصل عليها')}<span class="sr">${english ? ' on ' : ' على '}${esc(s.name)}</span>${EXT}</a>
   </div>
 </article>`;
 }
 
-export function section({ id, title, sub, games, note, shelf = false }) {
-  const cards = games.map(card).join('\n');
+export function section({ id, title, sub, games, note, shelf = false, english = false }) {
+  const cards = games.map(g => card(g, id === 'now' ? 0 : 0, english)).join('\n');
+  const emptyText = english ? 'No current offers of this type. The page updates automatically, so check back soon.' : 'لا توجد عروض نشطة من هذا النوع الآن. تُحدَّث الصفحة تلقائيًا، فارجع قريبًا.';
   return `<section class="sec" id="${id}">
   <div class="wrap">
     <div class="sec__head">
       <h2>${esc(title)}</h2>
       ${sub ? `<p class="sec__sub">${esc(sub)}</p>` : ''}
     </div>
-    ${games.length ? `<div class="${shelf ? 'grid shelf' : games.length === 1 ? 'grid grid--one' : games.length === 2 ? 'grid grid--two' : 'grid'}">${cards}</div>` : `<p class="empty">لا توجد عروض نشطة من هذا النوع الآن. تُحدَّث الصفحة تلقائيًا، فارجع قريبًا.</p>`}
+    ${games.length ? `<div class="${shelf ? 'grid shelf' : games.length === 1 ? 'grid grid--one' : games.length === 2 ? 'grid grid--two' : 'grid'}">${cards}</div>` : `<p class="empty">${emptyText}</p>`}
     ${note ? `<p class="note">${note}</p>` : ''}
   </div>
 </section>`;

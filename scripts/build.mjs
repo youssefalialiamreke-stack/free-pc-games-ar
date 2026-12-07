@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { collect } from './sources.mjs';
 import { enrichGames, fetchDeals, fetchFreeHubs } from './enrich.mjs';
 import { BRAND, editorialFor, arGenre } from './editorial.mjs';
+import { EN } from './editorial-en.mjs';
 import { SITE, STORES, esc, abs, rel, EXT, arDate, arDateTime, deadlineText, chipClass, layout, card, section } from './render.mjs';
 
 
@@ -25,43 +26,47 @@ const STEPS = {
   prime: ['سجّل الدخول إلى حساب أمازون المرتبط باشتراك Prime.', 'افتح صفحة Prime Gaming الرسمية.', 'اضغط «Claim» على كل لعبة تريدها، وستظهر في مكتبتك.'],
 };
 
-function gamePage(g, related) {
+function gamePage(g, related, english = false) {
   const s = STORES[g.store];
   const story = editorialFor(g);
-  const title = `${g.title} — ${BRAND.name}`;
-  const desc = `${g.title}: ${story.summary}`;
+  const summary = english ? (EN[g.title] || 'Check the publisher’s official store page for a verified description and system requirements.') : story.summary;
+  const siteName = english ? 'Free PC Games' : BRAND.name;
+  const title = `${g.title} — ${siteName}`;
+  const desc = english ? `${g.title}: ${summary}` : BRAND.tagline;
   const screenshots = (g.screenshots || []).slice(0, 3);
-  const synopsis = story.summary;
+  const synopsis = summary;
+  const genreEnglish = {'ألغاز ومغامرات':'Puzzle & adventure','أكشن وقصة':'Action & story','رواية مرئية':'Visual novel','منصات وألغاز':'Platformer & puzzle','كوميديا ورواية مرئية':'Comedy & visual novel','رواية مرئية ورعب نفسي':'Visual novel & psychological horror','ملاكمة وقتال':'Boxing & fighting','مغامرة وحكاية':'Adventure & story','محاكاة ورعب':'Simulation & horror','استكشاف وألغاز':'Exploration & puzzle','رعب ورواية مرئية':'Horror visual novel','رواية مرئية ورومانسية':'Romance visual novel','كوميديا ومحاكاة':'Comedy & simulation','تصويب ورعب':'Shooter & horror','منصات واستكشاف':'Platformer & exploration','مغامرة ورعب':'Adventure & horror','تصويب وخيال علمي':'Sci-fi shooter','أكشن ومنصات':'Action platformer','مغامرة وأدوار':'Adventure & RPG','تصويب وبقاء':'Shooter & survival','مغامرة ورواية مرئية':'Adventure & visual novel'};
+  const genreValue = english ? (genreEnglish[story.genre] || 'Not listed by the store') : ((g.genres || []).map(arGenre).filter(Boolean).join('، ') || story.genre);
   const systemFacts = [
-      ['نبذة', synopsis],
-    ['نظام التشغيل', (g.platforms || []).join('، ') || 'غير مذكور في صفحة المتجر'],
-    ['حجم التنزيل', g.size || 'غير مذكور في صفحة المتجر'],
-    ['التصنيف', (g.genres || []).map(arGenre).filter(Boolean).join('، ') || story.genre],
-    ['اللعب', g.mode === 'offline' ? 'دون اتصال' : g.mode === 'online' ? 'عبر الإنترنت' : g.mode === 'both' ? 'فردي وجماعي' : 'لم يوضح المتجر نمط اللعب'],
-    ...(g.rating != null ? [['تقييم المتجر', `${Number(g.rating).toFixed(1)} من 5 (${Number(g.ratingCount || 0).toLocaleString('ar-EG')} تقييم)`]] : []),
+      [english ? 'Overview' : 'نبذة', synopsis],
+    [english ? 'Operating system' : 'نظام التشغيل', (g.platforms || []).join(english ? ', ' : '، ') || (english ? 'Not listed by the store' : 'غير مذكور في صفحة المتجر')],
+    [english ? 'Download size' : 'حجم التنزيل', g.size || (english ? 'Not listed by the store' : 'غير مذكور في صفحة المتجر')],
+    [english ? 'Genre' : 'التصنيف', genreValue],
+    [english ? 'Play mode' : 'اللعب', g.mode === 'offline' ? (english ? 'Offline' : 'دون اتصال') : g.mode === 'online' ? (english ? 'Online' : 'عبر الإنترنت') : g.mode === 'both' ? (english ? 'Single-player and multiplayer' : 'فردي وجماعي') : (english ? 'Not specified by the store' : 'لم يوضح المتجر نمط اللعب')],
+    ...(g.rating != null ? [[english ? 'Store rating' : 'تقييم المتجر', english ? `${Number(g.rating).toFixed(1)} out of 5 (${Number(g.ratingCount || 0).toLocaleString('en-US')} reviews)` : `${Number(g.rating).toFixed(1)} من 5 (${Number(g.ratingCount || 0).toLocaleString('ar-EG')} تقييم)`]] : []),
   ];
-  const photos = screenshots.length ? `<section class="sec screenshots" aria-label="صور اللعبة"><div class="sec__head"><h2>لقطات من اللعبة</h2><p class="sec__sub">صور من صفحة المتجر الرسمية، تُحمّل عند الاقتراب منها.</p></div><div class="shot-grid">${screenshots.map((src,i)=>`<a class="shot" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="لقطة ${i+1} من ${esc(g.title)}" loading="lazy" decoding="async" width="800" height="450"></a>`).join('')}</div></section>` : '';
-  const fullDescription = `${story.summary} ${g.descriptionSource || ''}`.trim();
+  const photos = screenshots.length ? `<section class="sec screenshots" aria-label="${english ? 'Screenshots' : 'صور اللعبة'}"><div class="sec__head"><h2>${english ? 'Screenshots' : 'لقطات من اللعبة'}</h2><p class="sec__sub">${english ? 'Images from the official store page, loaded as you scroll.' : 'صور من صفحة المتجر الرسمية، تُحمّل عند الاقتراب منها.'}</p></div><div class="shot-grid">${screenshots.map((src,i)=>`<a class="shot" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${english ? `Screenshot ${i+1} of` : `لقطة ${i+1} من`} ${esc(g.title)}" loading="lazy" decoding="async" width="800" height="450"></a>`).join('')}</div></section>` : '';
+  const fullDescription = `${summary} ${g.descriptionSource || ''}`.trim();
   const body = `
 <div class="wrap">
-  <nav class="crumbs" aria-label="مسار التنقل"><a href="${rel('', 1)}">الرئيسية</a> › <span>${esc(g.title)}</span></nav>
+  <nav class="crumbs" aria-label="${english ? 'Breadcrumb' : 'مسار التنقل'}"><a href="${english ? '../' : rel('', 1)}">${english ? 'Home' : 'الرئيسية'}</a> › <span>${esc(g.title)}</span></nav>
   <section class="gp">
-    <div class="gp__cover"><img src="${esc(g.cover)}" alt="غلاف ${esc(g.title)}" width="960" height="540" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></div>
+    <div class="gp__cover"><img src="${esc(g.cover)}" alt="${english ? 'Cover art for ' : 'غلاف '}${esc(g.title)}" width="960" height="540" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></div>
     <div class="gp__content">
-      <p class="eyebrow">${esc(s.name)} · ${esc(deadlineText(g))}</p>
+      <p class="eyebrow">${esc(s.name)} · ${esc(english ? (g.kind === 'permanent' ? 'Free forever' : g.kind === 'soon' ? 'Coming soon' : 'Limited-time offer') : deadlineText(g))}</p>
       <h1>${esc(g.title)}</h1>
     <p class="game-summary">${esc(fullDescription)}</p>
-      ${g.store === 'itch' && g.title === 'The Freak Circus' ? '<p class="age-warning">محتوى للبالغين 18+، مع رعب وعنف وموضوعات حساسة. راجع تحذيرات المطور.</p>' : ''}
-      <div class="cta"><a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${g.kind === 'soon' ? 'افتح صفحة المتجر الرسمية' : 'احصل على اللعبة من المتجر الرسمي'} ${EXT}</a></div>
+      ${g.store === 'itch' && g.title === 'The Freak Circus' ? (english ? '<p class="age-warning">Adults only (18+), with horror, violence and sensitive themes. Read the developer’s content warnings.</p>' : '<p class="age-warning">محتوى للبالغين 18+، مع رعب وعنف وموضوعات حساسة. راجع تحذيرات المطور.</p>') : ''}
+      <div class="cta"><a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${english ? (g.kind === 'soon' ? 'Open official store page' : 'Get it from the official store') : (g.kind === 'soon' ? 'افتح صفحة المتجر الرسمية' : 'احصل على اللعبة من المتجر الرسمي')} ${EXT}</a></div>
     </div>
   </section>
   ${photos}
-  <section class="sec"><div class="sec__head"><h2>معلومات اللعبة</h2><p class="sec__sub">التفاصيل التقنية من المتجر؛ أي معلومة غير معروضة موضحة بدل تقديرها.</p></div><ul class="facts facts--grid">${systemFacts.map(([k,v])=>`<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></section>
-  ${g.requirements ? `<section class="sec"><div class="sec__head"><h2>متطلبات التشغيل</h2></div><div class="requirements">${esc(g.requirements)}</div></section>` : ''}
-  ${related.length ? `<section class="sec"><div class="sec__head"><h2>ألعاب مجانية أخرى</h2></div><div class="grid">${related.map(x => card(x, 1)).join('\n')}</div></section>` : ''}
+  <section class="sec"><div class="sec__head"><h2>${english ? 'Game information' : 'معلومات اللعبة'}</h2><p class="sec__sub">${english ? 'Store-listed technical details. Anything not shown is left unspecified.' : 'التفاصيل التقنية من المتجر؛ أي معلومة غير معروضة موضحة بدل تقديرها.'}</p></div><ul class="facts facts--grid">${systemFacts.map(([k,v])=>`<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></section>
+  ${g.requirements ? `<section class="sec"><div class="sec__head"><h2>${english ? 'System requirements' : 'متطلبات التشغيل'}</h2></div><div class="requirements">${esc(g.requirements)}</div></section>` : ''}
+  ${related.length ? `<section class="sec"><div class="sec__head"><h2>${english ? 'More free games' : 'ألعاب مجانية أخرى'}</h2></div><div class="grid">${related.map(x => card(x, 1, english)).join('\n')}</div></section>` : ''}
 </div>`;
-  const canonical = SITE.origin ? `${SITE.origin.replace(/\/$/, '')}/game/${g.slug}/` : rel('', 1);
-  return layout({ title, description: BRAND.tagline, canonical, body, ogImage: g.cover, ogType: 'article', depth: 1 });
+  const canonical = SITE.origin ? `${SITE.origin.replace(/\/$/, '')}/${english ? 'en/' : ''}game/${g.slug}/` : rel('', 1);
+  return layout({ title, description: desc, canonical, body, ogImage: g.cover, ogType: 'article', depth: 1, language: english ? 'en' : 'ar', direction: english ? 'ltr' : 'rtl', english, langHref: english ? abs(`game/${g.slug}/`) : abs(`en/game/${g.slug}/`) });
 }
 
 const GUIDES = [
@@ -224,7 +229,7 @@ async function main() {
   const grid = `<div class="grid" id="games-grid">${all.map(g=>card(g)).join('\\n')}</div><p id="no-results" class="empty" hidden>مافيش نتائج مطابقة. جرّب تغيير البحث أو الفلاتر.</p>`;
   const catalog = `<section class="sec" id="catalog"><div class="wrap"><div class="sec__head"><h2>كل الألعاب</h2><p class="sec__sub">صفحات عربية مختصرة، مع رابط مباشر للمتجر الرسمي.</p></div>${grid}</div></section>`;
   const faqMarkup = `<section class="sec" id="faq"><div class="wrap"><div class="sec__head"><h2>أسئلة شائعة</h2></div><div class="faq">${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="note">المصادر: <a href="https://store.epicgames.com/free-games" rel="noopener" target="_blank">Epic Games Store</a> · <a href="https://store.steampowered.com/search/?maxprice=free&amp;specials=1" rel="noopener" target="_blank">Steam</a> · <a href="https://www.gog.com/en/games?priceRange=0,0" rel="noopener" target="_blank">GOG</a> · <a href="https://itch.io/games/free" rel="noopener" target="_blank">itch.io</a></p></div></section>`;
-  const code = '<script>\n(() => {\n const grid=document.querySelector("#games-grid"); if(!grid)return;\n const cards=[...grid.querySelectorAll(".card")], q=document.querySelector("#game-search"), genre=document.querySelector("#filter-genre"), size=document.querySelector("#filter-size"), mode=document.querySelector("#filter-mode"), store=document.querySelector("#filter-store"), sort=document.querySelector("#sort-games"), count=document.querySelector("#result-count"), empty=document.querySelector("#no-results");\n const apply=()=>{const term=(q.value||"").trim().toLowerCase(), selectedGenre=genre.value.toLowerCase(),selectedSize=size.value,selectedMode=mode.value,selectedStore=store?.value||"";cards.sort((a,b)=>sort.value==="rating"?Number(b.dataset.rating)-Number(a.dataset.rating):sort.value==="popularity"?Number(b.dataset.popularity)-Number(a.dataset.popularity):0).forEach(c=>grid.append(c));let shown=0;for(const c of cards){const gs=(c.dataset.genres||"").split("|");const mb=Number(c.dataset.sizeMb||0);const sizeOk=!selectedSize||(selectedSize==="unknown"?mb===0:selectedSize==="small"?mb>0&&mb<1024:selectedSize==="medium"?mb>=1024&&mb<=10240:mb>10240);const ok=(!term||(c.dataset.search||"").includes(term))&&(!selectedGenre||gs.some(x=>x===selectedGenre)||c.dataset.search.includes(selectedGenre))&&sizeOk&&(!selectedMode||c.dataset.mode===selectedMode)&&(!selectedStore||c.dataset.gameStore===selectedStore);c.hidden=!ok;if(ok)shown++;}count.textContent=shown+" لعبة";empty.hidden=shown!==0;};\n [q,genre,size,mode,sort,store].filter(Boolean).forEach(x=>x.addEventListener(x===q?"input":"change",apply));apply();\n})();\n</script>';
+  const code = '<script>\n(() => {\n const grid=document.querySelector("#games-grid"); if(!grid)return;\n const cards=[...grid.querySelectorAll(".card")], q=document.querySelector("#game-search"), genre=document.querySelector("#filter-genre"), size=document.querySelector("#filter-size"), mode=document.querySelector("#filter-mode"), store=document.querySelector("#filter-store"), sort=document.querySelector("#sort-games"), count=document.querySelector("#result-count"), empty=document.querySelector("#no-results");\n const apply=()=>{const term=(q.value||"").trim().toLowerCase(), selectedGenre=genre.selectedOptions[0]?.dataset.key?.toLowerCase()||"",selectedSize=size.value,selectedMode=mode.value,selectedStore=store?.value||"";cards.sort((a,b)=>sort.value==="rating"?Number(b.dataset.rating)-Number(a.dataset.rating):sort.value==="popularity"?Number(b.dataset.popularity)-Number(a.dataset.popularity):0).forEach(c=>grid.append(c));let shown=0;for(const c of cards){const gs=(c.dataset.genres||"").split("|");const mb=Number(c.dataset.sizeMb||0);const sizeOk=!selectedSize||(selectedSize==="unknown"?mb===0:selectedSize==="small"?mb>0&&mb<1024:selectedSize==="medium"?mb>=1024&&mb<=10240:mb>10240);const ok=(!term||(c.dataset.search||"").includes(term))&&(!selectedGenre||gs.some(x=>x===selectedGenre)||c.dataset.search.includes(selectedGenre))&&sizeOk&&(!selectedMode||c.dataset.mode===selectedMode)&&(!selectedStore||c.dataset.gameStore===selectedStore);c.hidden=!ok;if(ok)shown++;}count.textContent=shown+" لعبة";empty.hidden=shown!==0;};\n [q,genre,size,mode,sort,store].filter(Boolean).forEach(x=>x.addEventListener(x===q?"input":"change",apply));apply();\n})();\n</script>';
   const dealScript = '<script>\n(() => {const grid=document.querySelector("#deals-grid");if(!grid)return;const store=document.querySelector("#deal-store"),cut=document.querySelector("#deal-cut"),sort=document.querySelector("#deal-sort"),count=document.querySelector("#deal-count"),cards=[...grid.querySelectorAll(".deal-card")];const apply=()=>{cards.sort((a,b)=>sort.value==="newest"?b.dataset.updated.localeCompare(a.dataset.updated):Number(b.dataset.discount)-Number(a.dataset.discount)).forEach(x=>grid.append(x));let n=0;for(const c of cards){const ok=(!store.value||c.dataset.dealStore===store.value)&&Number(c.dataset.discount)>=Number(cut.value);c.hidden=!ok;if(ok)n++;}count.textContent=n+" عرض";};[store,cut,sort].forEach(x=>x.addEventListener("change",apply));apply();})();\n</script>';
   const listSections = section({ id: 'now', title: 'متاحة الآن', sub: `عروض مؤقتة · آخر قراءة: ${arDateTime(NOW.toISOString())}`, games: [...nowGames, ...soon], shelf: true });
   const permanentSection = section({ id: 'forever', title: 'مجانية دائمًا', sub: `ألعاب مجانية بشكل دائم · آخر قراءة: ${arDateTime(NOW.toISOString())}`, games: forever, shelf: true });
@@ -239,19 +244,27 @@ async function main() {
     },
   ];
 
-  const home = layout({
-    title: BRAND.name,
-    description: BRAND.tagline,
-    canonical: abs(''),
-    body: indexBody,
-    jsonld: indexJsonLd,
-  });
+  const home = layout({title:BRAND.name,description:BRAND.tagline,canonical:abs(''),body:indexBody,jsonld:indexJsonLd,langHref:abs('en/')});
+  const enDate = NOW.toLocaleString('en-US', { timeZone: 'Africa/Cairo', dateStyle: 'medium', timeStyle: 'short' });
+  const enFeatured = featured ? `<section class="featured"><div class="featured__eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · Free now</div><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><h1>${esc(featured.title)}</h1><p class="featured__copy">${esc(EN[featured.title] || 'Check the official store page for details.')}</p><div class="featured__meta"><span>${esc(featured.kind === 'permanent' ? 'Free forever' : 'Limited-time offer')}</span><span>Get it free from the official store</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">Get it from the official store ${EXT}</a></div></section>` : '';
+  const genreLabelsEn = {'ألغاز ومغامرات':'Puzzle & adventure','أكشن وقصة':'Action & story','رواية مرئية':'Visual novel','منصات وألغاز':'Platformer & puzzle','كوميديا ورواية مرئية':'Comedy & visual novel','رواية مرئية ورعب نفسي':'Visual novel & psychological horror','ملاكمة وقتال':'Boxing & fighting','مغامرة وحكاية':'Adventure & story','محاكاة ورعب':'Simulation & horror','استكشاف وألغاز':'Exploration & puzzle','رعب ورواية مرئية':'Horror visual novel','رواية مرئية ورومانسية':'Romance visual novel','كوميديا ومحاكاة':'Comedy & simulation','تصويب ورعب':'Shooter & horror','منصات واستكشاف':'Platformer & exploration','مغامرة ورعب':'Adventure & horror','تصويب وخيال علمي':'Sci-fi shooter','أكشن ومنصات':'Action platformer','مغامرة وأدوار':'Adventure & RPG','تصويب وبقاء':'Shooter & survival','مغامرة ورواية مرئية':'Adventure & visual novel','رعب وألغاز':'Horror & puzzle','أكشن ورعب':'Action & horror','استكشاف ومنصات':'Exploration & platformer','رعب':'Horror','مغامرة':'Adventure','ألغاز':'Puzzle'};
+  const enFilters = `<section class="finder" aria-label="Search and filters"><div class="wrap"><div class="finder__heading"><h2>Find a game</h2><p>Search by title or filter by store, genre, size and play mode.</p></div><div class="filter-grid"><label class="search-field">Game<input id="game-search" type="search" placeholder="Game title or genre" autocomplete="off"></label><label>Store<select id="filter-store"><option value="">All stores</option>${storeOptions.map(x=>`<option value="${esc(x)}">${esc(STORES[x]?.name||x)}</option>`).join('')}</select></label><label>Genre<select id="filter-genre"><option value="">All genres</option>${categories.map(x=>`<option value="${esc(genreLabelsEn[x] || 'Other')}" data-key="${esc(x)}">${esc(genreLabelsEn[x] || 'Other')}</option>`).join('')}</select></label><label>Size<select id="filter-size"><option value="">Any size</option><option value="small">Under 1 GB</option><option value="medium">1–10 GB</option><option value="large">Over 10 GB</option><option value="unknown">Unknown</option></select></label><label>Play mode<select id="filter-mode"><option value="">Any mode</option><option value="offline">Offline</option><option value="online">Online</option><option value="both">Single & multiplayer</option><option value="unknown">Unspecified</option></select></label><label>Sort<select id="sort-games"><option value="default">Default</option><option value="rating">Top rated</option><option value="popularity">Most rated</option></select></label></div><p id="result-count" class="result-count" aria-live="polite"></p></div></section>`;
+  const enDeal = false && dealRows.length ? `<section class="sec deals" id="deals"><div class="wrap"><div class="sec__head"><h2>Game deals</h2><p class="sec__sub">CheapShark · USD · Updated ${esc(enDate)} Cairo time</p></div><div class="deal-filters"><label>Store<select id="deal-store"><option value="">All stores</option>${[...new Set(dealRows.map(d=>d.store))].map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label><label>Minimum discount<select id="deal-cut"><option value="0">Any discount</option><option value="25">25% or more</option><option value="50">50% or more</option><option value="75">75% or more</option></select></label><label>Sort<select id="deal-sort"><option value="discount">Biggest discount</option><option value="newest">Newest</option></select></label></div><div class="grid deals-grid" id="deals-grid">${dealRows.map(d=>`<article class="card deal-card" data-deal-store="${esc(d.store)}" data-discount="${d.discount}" data-updated="${esc(d.updatedAt||'')}"><div class="card__body"><h3 class="card__title">${esc(d.title)}</h3><p class="card__meta"><span class="chip chip--hot">${d.discount}% off</span><span>${esc(d.store)}</span></p><p class="deal-prices"><del>$${Number(d.oldPrice).toFixed(2)}</del> <strong>$${Number(d.newPrice).toFixed(2)}</strong></p><a class="btn" href="${esc(d.url)}" rel="noopener" target="_blank">View deal</a></div></article>`).join('')}</div><p class="result-count" id="deal-count">${dealRows.length} deals</p></div></section>` : '';
+  const enCatalog = `<section class="sec" id="catalog"><div class="wrap"><div class="sec__head"><h2>All games</h2><p class="sec__sub">Short game pages with direct links to the official store.</p></div><div class="grid" id="games-grid">${all.map(g=>card(g,0,true)).join('\n')}</div><p id="no-results" class="empty" hidden>No matching games. Try changing your search or filters.</p></div></section>`;
+  const enHero = enFeatured + `<section class="hero"><div class="wrap"><p>Free PC games from official stores.</p><div class="stamp"><span class="dot"></span><span>Updated ${esc(enDate)} Cairo time</span><span class="pill">${all.length} games</span><span class="pill">Refreshes every 6 hours</span></div></div></section>`;
+  const enSections = section({id:'now',title:'Free now',sub:`Limited-time offers · Updated ${enDate} Cairo time`,games:[...nowGames,...soon],shelf:true,english:true}) + section({id:'forever',title:'Free forever',sub:'Games that are permanently free',games:forever,shelf:true,english:true});
+  const enCode = code.replace('count.textContent=shown+" لعبة"','count.textContent=shown+" games"').replace('empty.hidden=shown!==0;','empty.hidden=shown!==0;');
+  const enInfo = `<section class="sec" id="about"><div class="wrap"><div class="sec__head"><h2>About this site</h2><p class="sec__sub">An independent guide to free PC games from official stores.</p></div><p>We link to official store pages only. We do not host game files, provide pirated copies, or use ads and affiliate links.</p></div></section><section class="sec" id="stores"><div class="wrap"><div class="sec__head"><h2>Official store links</h2><p class="sec__sub">Check availability and terms on the store page.</p></div><div class="grid">${Object.entries(STORES).map(([k,v])=>`<article class="card"><div class="card__body"><h3>${esc(v.name)}</h3><a class="btn btn--ghost" href="${esc(v.home)}" target="_blank" rel="noopener">Visit official store</a></div></article>`).join('')}</div></div></section>`;
+  const enBody = enHero + enFilters + enDeal + enSections + enCatalog + enInfo + enCode + dealScript;
+  const enHome = layout({title:'Free PC Games',description:'Free PC games from official stores, with game details and direct store links.',canonical:abs('en/'),body:enBody,jsonld:[],language:'en',direction:'ltr',english:true,langHref:abs('')});
 
   const files = new Map();
   files.set('index.html', home);
+  files.set('en/index.html', enHome);
   for (const g of all) {
     const related = all.filter((x) => x.slug !== g.slug && (x.store === g.store || x.kind === g.kind)).slice(0, 3);
     files.set(`game/${g.slug}/index.html`, gamePage(g, related));
+    files.set(`en/game/${g.slug}/index.html`, gamePage(g, related, true));
   }
   for (const g of GUIDES) files.set(`guides/${g.slug}/index.html`, guidePage(g, GUIDES));
 
@@ -288,7 +301,7 @@ async function main() {
 
   const urls = [['', '1.0', 'hourly'], ['guides/', '0.6', 'weekly'], ['about/', '0.4', 'monthly']]
     .concat(GUIDES.map((g) => [`guides/${g.slug}/`, '0.6', 'weekly']))
-    .concat(all.map((g) => [`game/${g.slug}/`, '0.8', 'daily']));
+    .concat(all.flatMap((g) => [[`game/${g.slug}/`, '0.8', 'daily'], [`en/game/${g.slug}/`, '0.8', 'daily']]), [['en/','1.0','hourly']]);
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString().slice(0, 10)}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n')}

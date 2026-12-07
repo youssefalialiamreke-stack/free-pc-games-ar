@@ -159,3 +159,9 @@ input::placeholder{color:#9a9aa3!important;opacity:1}
 .deal-prices del{color:#a0a0a8;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#777;opacity:.78}
 .deal-prices strong{color:#f4f4f6}
 @media(max-width:520px){.deal-filters{grid-template-columns:1fr!important;gap:12px!important}.deal-filters label{width:100%}.deal-filters select{width:100%}}
+/* English route direction and navigation fit */
+html[lang="en"] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+html[lang="en"] .nav{direction:ltr}
+html[lang="en"] .card__meta{direction:ltr;justify-content:flex-start}
+html[lang="en"] .deal-prices{direction:ltr;justify-content:flex-start}
+html[lang="en"] .featured__eyebrow{inset-inline-start:max(18px,calc((100% - var(--wrap))/2 + 18px))}
