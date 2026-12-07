@@ -1,10 +1,32 @@
 {
- "updatedAt": "2026-12-07T15:56:41.601Z",
+ "updatedAt": "2026-12-07T16:00:59.219Z",
  "feeds": [
   {
    "outlet": "IGN",
    "url": "https://www.ign.com/rss/v2/articles/feed",
    "items": [
+    {
+     "outlet": "IGN",
+     "title": "HBO’s Harry Potter: 77 Magical Details and Easter Eggs We Spotted on Set",
+     "link": "https://www.ign.com/articles/hbo-harry-potter-show-set-visit-details",
+     "publishedAt": "2026-12-07T16:00:00.000Z",
+     "summary": "Tour HBO’s Harry Potter TV show set at Leavesden Studios with 77 behind-the-scenes details, Easter eggs, and practical effects from Hogwarts to Diagon Alley.",
+     "image": "https://assets-prd.ignimgs.com/2026/12/04/hbo-hp-magical-things-on-set-blogroll-1796418765979.jpg",
+     "lang": "en",
+     "titleAr": "HBO's Harry Potter: 77 تفاصيل سحرية وبيض عيد الفصح رصدناها في موقع التصوير",
+     "summaryAr": "تم عرض برنامج Harry Potter التلفزيوني من Tour HBO في استوديوهات Leavesden مع 77 تفاصيل من وراء الكواليس وبيض عيد الفصح وتأثيرات عملية من Hogwarts إلى Diagon Alley."
+    },
+    {
+     "outlet": "IGN",
+     "title": "Spider-Man: Beyond the Spider-Verse Trailer Promises Emotional Send-Off for the Trilogy",
+     "link": "https://www.ign.com/articles/spider-man-beyond-the-spider-verse-trailer-promises-emotional-send-off-for-the-trilogy",
+     "publishedAt": "2026-12-07T15:28:00.000Z",
+     "summary": "After years of waiting, the first official Spider-Man: Beyond the Spider-Verse trailer is here.",
+     "image": "https://assets-prd.ignimgs.com/2026/12/07/spider-man-beyond-the-spider-verse-trailer-1796657208156.png",
+     "lang": "en",
+     "titleAr": "Spider-Man: Beyond the Spider-Verse Trailer يعد بإرسال عاطفي للثلاثية",
+     "summaryAr": "بعد سنوات من الانتظار، صدرت أول مقطورة رسمية لـ Spider-Man: Beyond the Spider-Verse."
+    },
     {
      "outlet": "IGN",
      "title": "Best Buy Kicks Off 12 Days of Gaming Event Sale With Assassin’s Creed Black Flag Resynced for $30",
@@ -202,28 +224,6 @@
      "lang": "en",
      "titleAr": "تبدأ لعبة Fortnite Infinite حقبة جديدة مع تغييرات كبيرة في أسلوب اللعب في العرض الترويجي للإصدار",
      "summaryAr": "كشفت Epic Games عن لعبة Fortnite Infinite، وهي حقبة جديدة للعبتها متعددة اللاعبين ذات الشعبية الكبيرة والتي ستجلب بعضًا من أكبر التغييرات في أسلوب اللعب التي شهدتها منذ سنوات لاحقة اليوم."
-    },
-    {
-     "outlet": "IGN",
-     "title": "Another 99 Incredible Details in GTA 6",
-     "link": "https://www.ign.com/articles/another-99-incredible-details-in-gta-6",
-     "publishedAt": "2026-12-05T15:00:00.000Z",
-     "summary": "The moment we finalised our first dive into GTA 6’s astonishing attention to detail, GTA 6 immediately provided another avalanche of examples!",
-     "image": "https://assets-prd.ignimgs.com/2026/12/04/gta6-another99details-blogroll3-1796352206911.jpg",
-     "lang": "en",
-     "titleAr": "99 تفاصيل أخرى لا تصدق في GTA 6",
-     "summaryAr": "في اللحظة التي انتهينا فيها من الغوص الأول في الاهتمام المذهل بالتفاصيل في GTA 6، قدمت GTA 6 على الفور سيلًا آخر من الأمثلة!"
-    },
-    {
-     "outlet": "IGN",
-     "title": "Ray Gunn, Pride and Prejudice, and 8 More of Our Most Anticipated TV Shows and Movies Streaming in December",
-     "link": "https://www.ign.com/articles/ray-gunn-pride-and-prejudice-and-8-more-of-our-most-anticipated-tv-shows-and-movies-streaming-in-december",
-     "publishedAt": "2026-12-05T13:00:00.000Z",
-     "summary": "From an animated noir adventure to a true crime docudrama and a new Jane Austen adaptation, here are our picks for what to stream this month.",
-     "image": "https://assets-prd.ignimgs.com/2026/11/20/themanwiththebagbagwasstolenclip-ign-blogroll-1795190323069.jpg",
-     "lang": "en",
-     "titleAr": "Ray Gunn وPride and Prejudice و8 برامج تلفزيونية وأفلام أخرى منتظرة يتم بثها في ديسمبر",
-     "summaryAr": "من مغامرة الرسوم المتحركة السوداء إلى الدراما الوثائقية عن الجريمة الحقيقية والنسخة الجديدة المقتبسة من جين أوستن، إليك اختياراتنا لما سيتم بثه هذا الشهر."
     }
    ]
   },
@@ -728,7 +728,9 @@
      "publishedAt": "2026-12-04T10:14:00.000Z",
      "summary": "Dispatch Season 2 has officially been announced. Developer AdHoc confirmed the news last night at the end of a Dispatch anniversary musical concert in Hollywood, Los Angeles. Actor Aaron Paul, who plays lead character Robert Robertson in Dispatch - and will reprise the role in Season 2 - announced the news on stage , flanked by various other voice actors from the game. Read more",
      "image": "https://assetsio.gnwcdn.com/disaptch-season-2.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "تم تأكيد الموسم الثاني من Dispatch رسميًا، ونعم اختياراتك من اللعبة الأولى ستؤثر على ما سيحدث في القصة الجديدة",
+     "summaryAr": "تم الإعلان رسميًا عن الموسم الثاني من Dispatch. أكد المطور AdHoc الأخبار الليلة الماضية في نهاية الحفل الموسيقي لذكرى Dispatch في هوليوود، لوس أنجلوس. الممثل آرون بول، الذي يلعب دور الشخصية الرئيسية روبرت روبرتسون في فيلم Di"
     },
     {
      "outlet": "Eurogamer",
@@ -737,7 +739,9 @@
      "publishedAt": "2026-12-03T22:00:00.000Z",
      "summary": "Roadwarden, one of the best role-playing games we've played in recent years, is getting a spiritual sequel. It's called Roadless and it was announced by developer Moral Anxiety today. Read more",
      "image": "https://assetsio.gnwcdn.com/roadless-key-art.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "واحدة من أجمل وأعمق ألعاب تقمص الأدوار الرجعية في السنوات الأخيرة، Roadwarden، تحصل على تكملة روحية",
+     "summaryAr": "Roadwarden، واحدة من أفضل ألعاب لعب الأدوار التي لعبناها في السنوات الأخيرة، تحصل على تكملة روحية. يطلق عليه Roadless وقد أعلن عنه المطور Moral Anxiety اليوم. اقرأ المزيد"
     },
     {
      "outlet": "Eurogamer",
@@ -746,7 +750,9 @@
      "publishedAt": "2026-12-03T18:18:10.000Z",
      "summary": "Following Microsoft's decision to hand the Halo series to Activision after it seemingly all but closed previous developer Halo Studios as part of Xbox CEO Asha Sharma's devastating business \"reset\", it's been announced that a newly acquired group of \"industry veterans\" will create the next Halo game. Read more",
      "image": "https://assetsio.gnwcdn.com/halo-infinite-master-chief.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "بعد تسليم Halo إلى Activision كجزء من عملية \"إعادة الضبط\" المدمرة، استحوذت Microsoft على فريق من \"قدامى الصناعة\" لتطوير لعبة Halo التالية",
+     "summaryAr": "بعد قرار Microsoft بتسليم سلسلة Halo إلى Activision بعد أن أغلقت على ما يبدو المطور السابق Halo Studios كجزء من \"إعادة ضبط\" الأعمال المدمرة للرئيس التنفيذي لشركة Xbox Asha Sharma، تم الإعلان عن أن شركة تم الاستحواذ عليها حديثًا"
     },
     {
      "outlet": "Eurogamer",
@@ -755,7 +761,9 @@
      "publishedAt": "2026-12-03T17:13:30.000Z",
      "summary": "It seems as though we're going to get a new look at The Witcher 4 during The Game Awards next week. Read more",
      "image": "https://assetsio.gnwcdn.com/ciri-witcher-4-(1).jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "يبدو أن CD Projekt Red يؤكد عرض Witcher 4 في حفل توزيع جوائز The Game Awards الأسبوع المقبل",
+     "summaryAr": "يبدو أننا سنلقي نظرة جديدة على The Witcher 4 خلال حفل توزيع جوائز اللعبة الأسبوع المقبل. اقرأ المزيد"
     },
     {
      "outlet": "Eurogamer",
@@ -764,7 +772,9 @@
      "publishedAt": "2026-12-03T16:01:20.000Z",
      "summary": "EA has finally given us our first look at Marvel's Iron Man - the Motive-developed game that was first revealed four years ago . After the full reveal trailer was teased yesterday , EA today showed a full three-minute video giving us our first proper look at Tony Stark in action. Read more",
      "image": "https://assetsio.gnwcdn.com/Iron-man-header.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "\"طيران، قتال، صياغة\" - تعمل شركة EA Motive بكل ما في وسعها على توني ستارك حيث تهدف إلى تقديم \"تجربة الرجل الحديدي النهائية\".",
+     "summaryAr": "أعطتنا EA أخيرًا أول نظرة على لعبة Marvel's Iron Man - اللعبة التي تم تطويرها بواسطة Motive والتي تم الكشف عنها لأول مرة منذ أربع سنوات. بعد أن تم الإعلان عن العرض الترويجي الكامل بالأمس، عرضت EA اليوم مقطع فيديو كاملًا مدته ثلاث دقائق يقدم لنا المعلومات الخاصة بنا"
     },
     {
      "outlet": "Eurogamer",
@@ -773,7 +783,9 @@
      "publishedAt": "2026-12-03T15:05:00.000Z",
      "summary": "One of Grand Theft Auto 6 's early big missions takes place at the end of Chapter 3. This is the game's first major heist, requiring a multi-step setup process before you could even attempt it, but one particular detail about the mission has left players confused. Read more",
      "image": "https://assetsio.gnwcdn.com/gta-6-nicole-cartel-heist-outcome-1.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "إحدى أفضل مهام GTA 6 لها نتيجتان مختلفتان بشكل كبير، ويبدو أن لا أحد يعرف سببهما",
+     "summaryAr": "تحدث إحدى المهام الكبيرة المبكرة في Grand Theft Auto 6 في نهاية الفصل 3. هذه هي أول عملية سرقة كبرى في اللعبة، وتتطلب عملية إعداد متعددة الخطوات قبل أن تتمكن حتى من تجربتها، ولكن يوجد تفصيل واحد محدد حول المهمة."
     }
    ]
   },
@@ -898,7 +910,9 @@
      "publishedAt": "2026-12-04T08:51:30.000Z",
      "summary": "It can be difficult keeping track of the various comings and goings in the games industry, which is why we compile them in semi-regular round-ups. Read more",
      "image": "https://assetsio.gnwcdn.com/ed7a7b2c-9e5f-4d98-9bb9-bfacb5c828db-1796036579-(1).jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "تقرير الوظائف: ديسمبر 2026 | قامت Twin Harbour Interactive بتعيين فيليب بروك رئيسًا تنفيذيًا",
+     "summaryAr": "قد يكون من الصعب تتبع التطورات المختلفة في صناعة الألعاب، ولهذا السبب نقوم بتجميعها في جولات شبه منتظمة. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -907,7 +921,9 @@
      "publishedAt": "2026-12-03T16:11:20.000Z",
      "summary": "Future PLC, the publisher of PC Gamer, GamesRadar+, Edge and Retro Gamer, has classified those brands as \"in transition\" as it announced a &pound;202.2m loss in its full-year results and the divestment of its B2B business. It highlighted PC Gamer as an exemplar of its updated strategy of focusing on \"human-originated expert content,\" in the face of declining traffic referrals from Google. Read more",
      "image": "https://assetsio.gnwcdn.com/pc-gaming-show_DpqhYOR.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "يقول الناشر الإعلامي Future إن العلامات التجارية للألعاب الخاصة به \"تمر بمرحلة انتقالية\" حيث سجلت خسارة قدرها 202 مليون جنيه إسترليني",
+     "summaryAr": "Future PLC، ناشر PC Gamer وGamesRadar+ وEdge وRetro Gamer، صنفت تلك العلامات التجارية على أنها \"في مرحلة انتقالية\" حيث أعلنت عن خسارة قدرها 202.2 مليون جنيه إسترليني في نتائج العام بأكمله وسحب استثماراتها من أعمال B2B. وسلط الضوء على جهاز الكمبيوتر"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -916,7 +932,9 @@
      "publishedAt": "2026-12-03T15:51:40.000Z",
      "summary": "It's dangerous to go alone. As an independent game studio, life is precarious, with the studio's continued existence depending largely on the success of the next game, while access to funding is never guaranteed. Read more",
      "image": "https://assetsio.gnwcdn.com/indie-collectives.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "إن الطرق القديمة لفعل الأشياء في صناعة الألعاب تحتضر - وتقدم مجموعات الاستوديو طريقًا بديلاً للمضي قدمًا",
+     "summaryAr": "من الخطر أن تذهب بمفردك. باعتبارها استوديو ألعاب مستقل، فإن الحياة محفوفة بالمخاطر، حيث يعتمد استمرار وجود الاستوديو إلى حد كبير على نجاح اللعبة التالية، في حين أن الوصول إلى التمويل غير مضمون أبدًا. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -925,7 +943,9 @@
      "publishedAt": "2026-12-03T14:58:20.000Z",
      "summary": "After three days in court last week, Playdead co-founder Dino Patti shared his account of the IP lawsuit brought against him by co-founder and creative director Arnt Jensen. Read more",
      "image": "https://assetsio.gnwcdn.com/limbo-game-wallpaper-12-1920x1080-2.jpg.webp?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "دينو باتي: \"محامو Playdead كانوا كلابًا لا يرحمون، ولدي دفتر مليء بالأكاذيب والمبالغات ومحاولات إرباك القاضي\"",
+     "summaryAr": "بعد ثلاثة أيام من المثول أمام المحكمة الأسبوع الماضي، شارك المؤسس المشارك لشركة Playdead، دينو باتي، روايته عن دعوى الملكية الفكرية المرفوعة ضده من قبل المؤسس المشارك والمدير الإبداعي أرنت جنسن. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -934,7 +954,9 @@
      "publishedAt": "2026-12-03T13:05:30.000Z",
      "summary": "Sensor Tower estimates that following the launch of Grand Theft Auto 6, player counts for other games declined by 38% on PlayStation and 25% on Xbox, with Call of Duty seeing a 56% and 48% decline respectively. Read more",
      "image": "https://assetsio.gnwcdn.com/sophscreenshotgta6_4NhY8l9.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "Sensor Tower: انخفض عدد الأشخاص الذين يلعبون ألعابًا غير GTA 6 بنسبة 38% على PlayStation و25% على Xbox 11 بعد أيام من الإطلاق",
+     "summaryAr": "تشير تقديرات Sensor Tower إلى أنه بعد إطلاق Grand Theft Auto 6، انخفض عدد اللاعبين في الألعاب الأخرى بنسبة 38% على PlayStation و25% على Xbox، مع انخفاض Call of Duty بنسبة 56% و48% على التوالي. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -943,7 +965,9 @@
      "publishedAt": "2026-12-03T11:00:00.000Z",
      "summary": "Indie games have been disrupted. The discussion is raging about how AI cloning is changing the way these games are marketed and launched . Read more",
      "image": "https://assetsio.gnwcdn.com/marc-belver-colomer-eZewFVKZbU8-unsplash.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "هل يعني استنساخ الذكاء الاصطناعي نهاية الألعاب البسيطة؟ | رأي",
+     "summaryAr": "تم تعطيل الألعاب المستقلة. ويحتدم النقاش حول كيفية قيام استنساخ الذكاء الاصطناعي بتغيير طريقة تسويق هذه الألعاب وإطلاقها. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -952,7 +976,9 @@
      "publishedAt": "2026-12-03T10:26:30.000Z",
      "summary": "A UK parliamentary group has been formed to support esports and physical sports played in virtual settings. Read more",
      "image": "https://assetsio.gnwcdn.com/appg.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "يشكل الاتحاد البريطاني للرياضات الإلكترونية وجامعة لوبورو مجموعة برلمانية لدعم الرياضات الإلكترونية في المملكة المتحدة",
+     "summaryAr": "تم تشكيل مجموعة برلمانية في المملكة المتحدة لدعم الرياضات الإلكترونية والرياضات البدنية التي يتم لعبها في أماكن افتراضية. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -961,7 +987,9 @@
      "publishedAt": "2026-12-03T08:46:30.000Z",
      "summary": "Update, December 4, 2026: Twitch has announced the appointment of Stephen Gillett as CEO, who will take over the role from Dan Clancy in early 2027. Read more",
      "image": "https://assetsio.gnwcdn.com/Twitch-00.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "Twitch تعين ستيفن جيليت في منصب الرئيس التنفيذي بعد رحيل دان كلانسي",
+     "summaryAr": "تحديث 4 ديسمبر 2026: أعلنت Twitch عن تعيين ستيفن جيليت في منصب الرئيس التنفيذي، والذي سيتولى المنصب خلفًا لدان كلانسي في أوائل عام 2027. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -970,7 +998,9 @@
      "publishedAt": "2026-12-02T19:00:00.000Z",
      "summary": "Microsoft has announced a series of new developer-focused updates for the Xbox platform, including removing the initial approval step for game submissions, converting retail consoles into devkits, a free version of the PlayFab cross-platform and a new Playtest system for securely distributing early-access builds to playtesters and reviewers. Read more",
      "image": "https://assetsio.gnwcdn.com/xbox-series-x_lxcHHt4.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "تعلن Xbox عن مجموعة كبيرة من ميزات التطوير بما في ذلك الموافقات الأسرع وسير العمل المجهز بالذكاء الاصطناعي والتوزيع الأسهل على مختبري اللعب والمراجعين",
+     "summaryAr": "أعلنت Microsoft عن سلسلة من التحديثات الجديدة التي تركز على المطورين لمنصة Xbox، بما في ذلك إزالة خطوة الموافقة المبدئية لعمليات إرسال الألعاب، وتحويل وحدات تحكم البيع بالتجزئة إلى devkits، وهي نسخة مجانية من منصة PlayFab المشتركة."
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -979,7 +1009,9 @@
      "publishedAt": "2026-12-02T19:00:00.000Z",
      "summary": "As part of the raft of developer updates that Microsoft announced today , the firm is making changes to how games can issue Achievements and Gamerscore, the game-based unlocks that the firm pioneered with Xbox 360 and has since become an industry staple. Read more",
      "image": "https://assetsio.gnwcdn.com/acheivement.jpeg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "يُجري آخر تحديث للمطورين من Microsoft تغييرات على إنجازات Xbox",
+     "summaryAr": "كجزء من مجموعة تحديثات المطورين التي أعلنت عنها Microsoft اليوم، تقوم الشركة بإجراء تغييرات على كيفية إصدار الألعاب لـ Achievements وGamerscore، وهي عمليات إلغاء القفل المستندة إلى الألعاب التي ابتكرتها الشركة مع Xbox 360 وأصبحت منذ ذلك الحين بمثابة"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -988,7 +1020,9 @@
      "publishedAt": "2026-12-02T16:00:00.000Z",
      "summary": "French developer and publisher Dotemu is bringing its indie label The Arcade Crew into its main company portfolio, combining new indie releases and the firm's stable of licenced titles under a single brand. All staff of The Arcade Crew will join Dotemu, with no layoffs. Read more",
      "image": "https://assetsio.gnwcdn.com/arcade-crew.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "ينضم ناشر Drop Duchy The Arcade Crew إلى Dotemu الأم \"للاستفادة من الجمهور الكبير الذي نمت به Dotemu\"",
+     "summaryAr": "يقوم المطور والناشر الفرنسي Dotemu بإحضار علامته المستقلة The Arcade Crew إلى محفظة الشركة الرئيسية، حيث يجمع بين الإصدارات المستقلة الجديدة ومجموعة العناوين المرخصة للشركة تحت علامة تجارية واحدة. سيقوم جميع موظفي The Arcade Crew بذلك"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -997,7 +1031,9 @@
      "publishedAt": "2026-12-02T15:30:40.000Z",
      "summary": "Over two-thirds of Steam users purchase games outside Valve's storefront to save money, and nearly half are buying fewer full-price games than last year. Read more",
      "image": "https://assetsio.gnwcdn.com/steam_ROoZJs3.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "69% من مستخدمي Steam يشترون الألعاب خارج المنصة؛ ما يقرب من نصفهم يشترون عددًا أقل من العناوين بالسعر الكامل",
+     "summaryAr": "يشتري أكثر من ثلثي مستخدمي Steam الألعاب خارج واجهة متجر Valve لتوفير المال، ويشتري ما يقرب من النصف عددًا أقل من الألعاب بالسعر الكامل مقارنة بالعام الماضي. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -1006,7 +1042,9 @@
      "publishedAt": "2026-12-02T15:00:00.000Z",
      "summary": "Around 20 laid-off developers from Id Software created the new studio Hidden Horses last month . Now, Hidden Horses CTO Dustin Land, executive producer Andrew Willis, and engineer Johnmichael Quinlan shed some light on their departure from Id Software, and explain to GamesIndustry.biz why it's essential that the new studio is owned by its employees and why they are turning to crowdfunding for their first game. Read more",
      "image": "https://assetsio.gnwcdn.com/Hidden-Horses-logo.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "\"الأشخاص الذين يعملون في الصناعة هم أكثر قيمة بكثير من الرئيس التنفيذي\" - يشرح موظفو Id Software السابقون سبب كون الاستوديو الجديد Hidden Horses مملوكًا للموظفين",
+     "summaryAr": "قام حوالي 20 مطورًا مسرحًا من شركة Id Software بإنشاء الاستوديو الجديد Hidden Horses الشهر الماضي. الآن، قام داستن لاند، الرئيس التنفيذي للتكنولوجيا في شركة Hidden Horses، والمنتج التنفيذي أندرو ويليس، والمهندس جونمايكل كوينلان بإلقاء بعض الضوء على رحيلهم من"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -1015,7 +1053,9 @@
      "publishedAt": "2026-12-02T14:30:40.000Z",
      "summary": "Digital distribution platform Itch.io is launching a festival for new games and demos following the cancellation of February's Steam Next Fest . Read more",
      "image": "https://assetsio.gnwcdn.com/Itch.io_logo.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "تطلق Itch.io مهرجانًا لأول مرة للألعاب والعروض التوضيحية الجديدة بعد إلغاء Steam Next Fest",
+     "summaryAr": "تطلق منصة التوزيع الرقمي Itch.io مهرجانًا للألعاب والعروض التوضيحية الجديدة بعد إلغاء Steam Next Fest في فبراير. اقرأ المزيد"
     },
     {
      "outlet": "GamesIndustry.biz",
@@ -1024,7 +1064,9 @@
      "publishedAt": "2026-12-02T14:00:00.000Z",
      "summary": "For much of my adult life, I found myself lucky enough to be doing something I genuinely loved doing. I spent over 20 years helping to create one of the largest gaming franchises in the world, Call of Duty. I worked alongside some incredibly talented people, and together, we built worlds that millions of people all over the world explored. Read more",
      "image": "https://assetsio.gnwcdn.com/pexels-mikhail-nilov-9301822.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "يجب على الناشرين إنشاء حزم خيرية لجمع الأموال لمطوري الألعاب المسرحين | رأي",
+     "summaryAr": "طوال معظم حياتي البالغة، وجدت نفسي محظوظًا بما يكفي للقيام بشيء أحببته حقًا. قضيت أكثر من 20 عامًا في المساعدة في إنشاء واحدة من أكبر امتيازات الألعاب في العالم، Call of Duty. لقد عملت جنبا إلى جنب مع بعض لا يصدق"
     }
    ]
   },
@@ -1259,7 +1301,9 @@
      "publishedAt": "2026-12-03T23:00:00.000Z",
      "summary": "My pick of this evening’s Devolver Direct showcase was North Shore, a chillily atmospheric, \"momentum-based\" ice skating game set amid the frozen rivers of a mystical Canadian wilderness. While that seems to produce many of the expected scenes of gorgeous snow-smothered forests and gleaming solidified lakes, there’s also something darker afoot, with creepily unmoving horsemen, scythe-wielding attackers, and at least one ice-cold corpse threatening to spoil the journey. Read more",
      "image": "https://assetsio.gnwcdn.com/North-Shore-announcement.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "إن إطلاق أصوات الإوز ليس هو الخطر الوحيد في North Shore، وهي \"مغامرة جوية في مرحلة البلوغ\" تدور حول التزلج على الجليد في المناطق الريفية في كندا.",
+     "summaryAr": "كان اختياري من عرض Devolver Direct هذا المساء هو North Shore، وهي لعبة تزلج على الجليد ذات أجواء باردة \"تعتمد على الزخم\" وتقع وسط الأنهار المتجمدة في البرية الكندية الغامضة. في حين يبدو أن هذا ينتج العديد من المناظر الطبيعية المتوقعة"
     },
     {
      "outlet": "Rock Paper Shotgun",
@@ -1268,7 +1312,9 @@
      "publishedAt": "2026-12-03T22:53:30.000Z",
      "summary": "Last year at The Geoffies , Larian announced that their followup to their widely beloved Baldur's Gate 3 would be a new entry in the Divinity series called… uh, Divinity . They haven't shown anything of it yet, only a cinematic trailer which in my eyes is as good as sending an email, but during this evening's PC Gaming Show, a little documentary was shown off interviewing a number of developers at the studio. Read more",
      "image": "https://assetsio.gnwcdn.com/Trailer-Screenshots_04---edited.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "\"سيصيبك هذا في أي لحظة الآن\": يسخر لاريان من التغييرات الكبيرة في عالم Divinity متعددة اللاعبين، حيث يمكنك إفساد ذلك مهما كان ما يفعله أصدقاؤك",
+     "summaryAr": "في العام الماضي في The Geoffies، أعلن Larian أن متابعتهم لـ Baldur's Gate 3 المحبوبة على نطاق واسع ستكون بمثابة إدخال جديد في سلسلة Divinity تسمى... Divinity. لم يعرضوا أي شيء منه بعد، فقط عرض سينمائي"
     },
     {
      "outlet": "Rock Paper Shotgun",
@@ -1277,7 +1323,9 @@
      "publishedAt": "2026-12-03T22:00:00.000Z",
      "summary": "Good news, spoilt brats – one of the best RPGs of the past few years is getting a sequel of sorts. Roadwarden developer Moral Anxiety has announced Roadless, a text-based \"spiritual successor\" set in the same narrative universe, in which you control a party of three characters roving an overgrown pixelart landscape. Read more",
      "image": "https://assetsio.gnwcdn.com/roadless-key-art-4k.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "\"نحن ننحت، ونتوق\": يعلن مطور Roadwarden Moral Anxiety عن Roadless، وهي لعبة تقمص أدوار خيالية جديدة قائمة على الحفلات تدور أحداثها في نفس العالم",
+     "summaryAr": "أخبار جيدة أيها الأطفال المدللون - واحدة من أفضل ألعاب تقمص الأدوار في السنوات القليلة الماضية هي الحصول على تكملة من نوع ما. أعلن مطور Roadwarden Moral Anxiety عن Roadless، وهو \"خليفة روحي\" قائم على النص تدور أحداثه في نفس عالم السرد، حيث يمكنك"
     },
     {
      "outlet": "Rock Paper Shotgun",
@@ -1286,7 +1334,9 @@
      "publishedAt": "2026-12-03T22:00:00.000Z",
      "summary": "The end of The Talos Principle is almost upon us! Earlier this year , developer Croteam revealed the third and final entry in the puzzle series, aptly titled The Talos Principle 3 , promising more of what you've come to expect of the series: beautiful sci-fi vistas, and lots of laser puzzles. Now, as revealed at the latest PC Gaming Show, the release date for the threequel has been confirmed. Read more",
      "image": "https://assetsio.gnwcdn.com/the-talos-principle-3-release-date.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "\"ماذا سيأتي بعدنا؟\": يختتم Talos Principle 3 سرده الكبير المحير للخيال العلمي بتاريخ إصدار مارس 2027",
+     "summaryAr": "نهاية مبدأ تالوس على وشك الانتهاء! في وقت سابق من هذا العام، كشف المطور Croteam عن الإدخال الثالث والأخير في سلسلة الألغاز، بعنوان The Talos Principle 3، واعدًا بالمزيد مما تتوقعه من السلسلة"
     },
     {
      "outlet": "Rock Paper Shotgun",
@@ -1295,7 +1345,9 @@
      "publishedAt": "2026-12-03T21:30:00.000Z",
      "summary": "Vintage PC stealth series Thief has broken out of retro gaming prison, slipped the grasp of the Looking Glass modding community and re-emerged as... a tactical deckbuilder. The game in question is Thief: Reign of Ash , a top-down turn and card-based sneak 'em up created by former Looking Glass devs Randy Smith Evergreen and Daniel Thron in collaboration with Eidos Montr&eacute;al, who still own the license. Read more",
      "image": "https://assetsio.gnwcdn.com/Thief_ROA_KeyArt_NoLogo_3840-x-2160.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "لقد نجا Thief من أسلوب التسلل الممل من منظور الشخص الأول وحقق أخيرًا شكله الحقيقي المجيد باعتباره صانع بطاقات، تم إنشاؤه بواسطة مطوري Looking Glass السابقين",
+     "summaryAr": "لقد خرج Thief من سلسلة التخفي القديمة للكمبيوتر الشخصي من سجن الألعاب القديم، وأفلت من قبضة مجتمع تعديل Looking Glass وظهر من جديد باعتباره... صانع بطاقات تكتيكي. اللعبة المعنية هي Thief: Reign of Ash , من أعلى إلى أسفل و ج"
     }
    ]
   },
@@ -1476,6 +1528,17 @@
    "items": [
     {
      "outlet": "True Gaming",
+     "title": "قصة ثلاثية Doom الحديثة معقدة لدرجة أن بعض المطورين لم يفهموا أحداثها بالكامل",
+     "link": "https://www.true-gaming.net/home/645277/%d9%82%d8%b5%d8%a9-%d8%ab%d9%84%d8%a7%d8%ab%d9%8a%d8%a9-doom-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-%d9%85%d8%b9%d9%82%d8%af%d8%a9-%d9%84%d8%af%d8%b1%d8%ac%d8%a9-%d8%a3%d9%86-%d8%a8%d8%b9%d8%b6/",
+     "publishedAt": "2026-12-07T15:59:37.000Z",
+     "summary": "كشف Andrew Willis، المنتج السابق في id Software، أن قصة ثلاثية Doom الحديثة معقدة للغاية لدرجة أن عددا من المطورين الذين عملوا عليها لم يكونوا على دراية بتفاصيلها. وأوضح أنه قضى يوما وليلة في قراءة ملف PDF ضخم لفهم أحداث القصة قبل انضمامه إلى فريق تطوير Doom: The Dark Ages، خصوصا تفاصيل شخصيات مثل Khan […]",
+     "image": "",
+     "lang": "ar",
+     "titleAr": "قصة ثلاثية دووم الجديدة باراك أوباما التي لم يفهم بعض المطورين أحداثها بالكامل",
+     "summaryAr": "كشف أندرو ويليس، المنتج السابق لـ id Software، عن قصة دوم فجأة شديدة البرودة، وهو عدد من المطورين الثلاثة الذين عملوا عليها ولم يعرفوا بتفاصيلها. وأوضح أنه قضى يوما وليلة في قراءة ملف PDF فهم فهم القصة قبل الكباره إ"
+    },
+    {
+     "outlet": "True Gaming",
      "title": "S.T.A.L.K.E.R. 2: Heart of Chornobyl تحتفل بمرور عامين على الإطلاق مع عرض جديد",
      "link": "https://www.true-gaming.net/home/645270/s-t-a-l-k-e-r-2-heart-of-chornobyl-%d8%aa%d8%ad%d8%aa%d9%81%d9%84-%d8%a8%d9%85%d8%b1%d9%88%d8%b1-%d8%b9%d8%a7%d9%85%d9%8a%d9%86-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%a5%d8%b7%d9%84%d8%a7%d9%82-%d9%85/",
      "publishedAt": "2026-12-07T14:18:33.000Z",
@@ -1572,17 +1635,6 @@
      "lang": "ar",
      "titleAr": "إشاعة: الكشف عن لعبة Final Fantasy XVII بحفل جوائز The Game Awards",
      "summaryAr": "كما جرت العادة قبل انطلاق حفل الجوائز نسمع الكثير من الشائعات حول ألعاب قد نراها بالحفل وأحدثها يشير لكوننا سنشهد الكشف الرسمي عن الجزء السابع عشر من سلسلة العاب فاينل فانتسي من سكوير اينكس وإليكم معلومات اللعبة بحسب الإشاعة: اللعبة ستكون م"
-    },
-    {
-     "outlet": "True Gaming",
-     "title": "إعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time “بطل الزمن”",
-     "link": "https://www.true-gaming.net/home/645248/%d8%a5%d8%b9%d9%84%d8%a7%d9%86-%d8%aa%d9%84%d9%81%d8%b2%d9%8a%d9%88%d9%86%d9%8a-%d8%ac%d8%af%d9%8a%d8%af-%d9%84%d9%84%d8%b9%d8%a8%d8%a9-the-legend-of-zelda-ocarina-of-time-%d8%a8%d8%b7%d9%84-%d8%a7/",
-     "publishedAt": "2026-12-07T10:44:38.000Z",
-     "summary": "تشاركنا نتنندو اليابان اليوم بإعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time التي صدرت بشهر نوفمبر الماضي لجهاز الننتندو سويتش2 ولاقت الكثير من الإعجاب وهي نسخة الريميك للنسخة الأصلية التي صدرت لجهاز الننتندو64 بالعام 1998. الإعلان التلفزيوني بعنوان “بطل الزمن” وهي إشارة لبطل اللعبة “لينك” الذي ينتقل بين الزمن بهذه المغامرة.",
-     "image": "",
-     "lang": "ar",
-     "titleAr": "إعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time “بطل الزمن”",
-     "summaryAr": "تشاركنا نتنندو اليابان اليوم بإعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time التي صدرت بشهر نوفمبر الماضي لننتندو سويتش2 ولاقت الكثير من الإعجاب وهي نسخة الريميك للنسخة الأصلية التي صدرت للننتندو64 بالعام 1998."
     }
    ]
   },
@@ -1861,18 +1913,17 @@
      "summary": "",
      "image": "https://sm.ign.com/ign_me/gallery/a/arkham-hor/arkham-horror-the-card-game-digital-screenshots_qv1e.png",
      "lang": "en",
-     "titleAr": "Arkham Horror: The Card Game لقطات شاشة رقمية",
-     "summaryAr": ""
+     "titleAr": "Arkham Horror: The Card Game لقطات شاشة رقمية"
     }
    ]
   }
  ],
  "feedErrors": [],
  "translation": {
-  "items": 48,
-  "cached": 144,
-  "chars": 14475,
-  "googleRequests": 95,
+  "items": 29,
+  "cached": 173,
+  "chars": 9066,
+  "googleRequests": 58,
   "googleFailures": 0,
   "myMemoryRequests": 0
  }

@@ -1,0 +1,736 @@
+{
+ "updatedAt": "2026-12-07T16:00:59.219Z",
+ "fetchedAt": "2026-12-07T16:03:15.345Z",
+ "verified": 42,
+ "games": [
+  {
+   "title": "Prism Planet",
+   "developer": "Noel Cody",
+   "url": "https://noelcody.itch.io/prism-planet",
+   "cover": "/assets/covers/x-6fcb9d4a8e81632c-s.gif",
+   "description": "Bounce and become PRISMATIC (PICO-8).",
+   "tags": [
+    "2d",
+    "exploration",
+    "metroidvania",
+    "pico-8",
+    "pixel-art",
+    "puzzle-platformer"
+   ],
+   "near": true,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-6fcb9d4a8e81632c-s.gif"
+  },
+  {
+   "title": "GroveBound",
+   "developer": "GDOGames",
+   "url": "https://gdogames.itch.io/grovebound",
+   "cover": "/assets/covers/x-6f4289c2d5a59635-s.png",
+   "description": "Relax, Chop, Explore and more",
+   "tags": [
+    "cozy",
+    "exploration",
+    "fantasy",
+    "incremental",
+    "no-ai",
+    "pixel-art"
+   ],
+   "near": true,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-6f4289c2d5a59635-s.png"
+  },
+  {
+   "title": "World Driving",
+   "developer": "Thord Studios",
+   "url": "https://thordstudios.itch.io/world-driving",
+   "cover": "/assets/covers/x-3889f30deda49abf-s.gif",
+   "description": "Drive anywhere on the real Earth. Every road, built live from open map data.",
+   "tags": [
+    "3d",
+    "cars",
+    "driving",
+    "exploration",
+    "multiplayer",
+    "online-multiplayer"
+   ],
+   "near": true,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-3889f30deda49abf-s.gif"
+  },
+  {
+   "title": "Moss Moss",
+   "developer": "Noel Cody",
+   "url": "https://noelcody.itch.io/moss-moss",
+   "cover": "/assets/covers/x-029c5363499ca5a9-s.gif",
+   "description": "Moss the world and find secrets (PICO-8).",
+   "tags": [
+    "2d",
+    "atmospheric",
+    "exploration",
+    "metroidvania",
+    "pico-8",
+    "pixel-art"
+   ],
+   "near": true,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-029c5363499ca5a9-s.gif"
+  },
+  {
+   "title": "Taiyaki Fabulous Museum of Fish",
+   "developer": "objetdiscret",
+   "url": "https://objetdiscret.itch.io/tai-fab-museum",
+   "cover": "/assets/covers/x-d3532ed6f331a571-s.png",
+   "description": "Nonogram Exploration Adventure",
+   "tags": [
+    "cozy",
+    "cute",
+    "exploration",
+    "gameboy",
+    "gameboy-rom",
+    "nonogram"
+   ],
+   "near": true,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-d3532ed6f331a571-s.png"
+  },
+  {
+   "title": "Undercard Physics Boxing",
+   "developer": "COUNT10",
+   "url": "https://count10.itch.io/undercard",
+   "cover": "/assets/covers/x-f6f3957523695d79-s.png",
+   "description": "Physics boxing where every punch is a real collision.",
+   "tags": [
+    "fighting",
+    "boxing",
+    "choices-matter",
+    "controller",
+    "multiplayer",
+    "physics"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-f6f3957523695d79-s.png"
+  },
+  {
+   "title": "The Wormchelor: A Dating Show for Worms",
+   "developer": "Meiri",
+   "url": "https://meiri.itch.io/the-wormchelor",
+   "cover": "/assets/covers/x-290c2097d9321cb0-s.png",
+   "description": "Romance 5 wormchelors in this worm dating show simulator!",
+   "tags": [
+    "amare",
+    "cute",
+    "dating-sim",
+    "funny",
+    "lgbt",
+    "multiple-endings"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-290c2097d9321cb0-s.png"
+  },
+  {
+   "title": "Harlequinade [Demo]",
+   "developer": "Crystal Game Works",
+   "url": "https://crystalgameworks.itch.io/harlequinade",
+   "cover": "/assets/covers/x-357c379ec5ec10d4-s.jpg",
+   "description": "escape a timelooping carnival with the help of some clowns",
+   "tags": [
+    "character-customization",
+    "circus",
+    "clowns",
+    "female-protagonist",
+    "horror",
+    "josei"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-357c379ec5ec10d4-s.jpg"
+  },
+  {
+   "title": "The Freak Circus",
+   "developer": "Garula",
+   "url": "https://garula.itch.io/the-freak-circus",
+   "cover": "/assets/covers/x-9d988980c295afc9-s.png",
+   "description": "18+ Yandere",
+   "tags": [
+    "circus",
+    "creepy",
+    "dark",
+    "horror",
+    "monsters",
+    "renpy"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-9d988980c295afc9-s.png"
+  },
+  {
+   "title": "Every Last Grain",
+   "developer": "Oliver Kuso",
+   "url": "https://oliver-kuso.itch.io/every-last-grain",
+   "cover": "/assets/covers/x-6804980d4df04a81-s.png",
+   "description": "OFFICIAL DEMO Clear the desert. One spoonful at a time.",
+   "tags": [
+    "3d",
+    "cartoon",
+    "casual",
+    "desert",
+    "digging",
+    "first-person"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-6804980d4df04a81-s.png"
+  },
+  {
+   "title": "Toss Office",
+   "developer": "Ravenous Den",
+   "url": "https://ravenous-den.itch.io/toss-office",
+   "cover": "/assets/covers/x-82a6a141cbdcb89a-s.png",
+   "description": "Shred some paper. Toss the rest in a bin.",
+   "tags": [
+    "2d",
+    "clicker",
+    "idle",
+    "incremental",
+    "pixel-art",
+    "toss-office"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-82a6a141cbdcb89a-s.png"
+  },
+  {
+   "title": "Vanguard Monsters",
+   "developer": "Jay",
+   "url": "https://jaysgame.itch.io/vanguard-monsters",
+   "cover": "/assets/covers/x-0da9d91de0ee49e1-s.gif",
+   "description": "Roguelite autobattler where you train and evolve a party of monsters to repel the invading forces of the Void.",
+   "tags": [
+    "auto-battler",
+    "monsters",
+    "roguelike",
+    "roguelite"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-0da9d91de0ee49e1-s.gif"
+  },
+  {
+   "title": "Home Is Where He Is (DAY 2 AVAILABLE)",
+   "developer": "echobat",
+   "url": "https://echo0bat.itch.io/hiwhi",
+   "cover": "/assets/covers/x-30128c65c0aa1ce4-s.png",
+   "description": "A twisted romance in a decaying house.",
+   "tags": [
+    "2d",
+    "creepy",
+    "dark",
+    "indie",
+    "monsters",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-30128c65c0aa1ce4-s.png"
+  },
+  {
+   "title": "Mushrooming",
+   "developer": "Jack | Red Sauce Games",
+   "url": "https://red-sauce.itch.io/mushrooming",
+   "cover": "/assets/covers/x-f3360b496877d851-s.png",
+   "description": "There isn't mushroom in this forest for the both of us.",
+   "tags": [
+    "casual",
+    "godot",
+    "incremental",
+    "pixel-art",
+    "point-and-click",
+    "roguelike"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-f3360b496877d851-s.png"
+  },
+  {
+   "title": "Take care of SMC (REMASTERED)",
+   "developer": "GPE_sb3",
+   "url": "https://gpe-sb3.itch.io/take-care-of-smc-remastered",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "2d",
+    "casual",
+    "comedy",
+    "cozy",
+    "cute",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Friday Night Funkin'",
+   "developer": "ninjamuffin99",
+   "url": "https://ninja-muffin24.itch.io/funkin",
+   "cover": "/assets/covers/x-8c5176f4870ef60a-s.gif",
+   "description": "The coolest rhythm game",
+   "tags": [
+    "rhythm",
+    "2d",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-8c5176f4870ef60a-s.gif"
+  },
+  {
+   "title": "Insomnia",
+   "developer": "Mcryx",
+   "url": "https://mcryxstudios.itch.io/insomnia-jeff-the-killer",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "creepypasta",
+    "psychological-horror",
+    "survival-horror",
+    "thriller",
+    "yandere"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Stabs",
+   "developer": "Nozomu Games",
+   "url": "https://nozomu57.itch.io/stabs",
+   "cover": "/assets/covers/x-54007243b7c29f85-s.jpg",
+   "description": "Rule discovery word puzzle",
+   "tags": [
+    "2d",
+    "gothic",
+    "no-ai",
+    "short",
+    "word-game",
+    "wordle"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-54007243b7c29f85-s.jpg"
+  },
+  {
+   "title": "Sinner Maker (demo)",
+   "developer": "Pantokrator",
+   "url": "https://sm-pantokrator.itch.io/sinner-maker",
+   "cover": "/assets/covers/x-124aded16c49b32e-s.png",
+   "description": "A mii maker inspired character creator with religious theme",
+   "tags": [
+    "2000s",
+    "3d",
+    "character-customization",
+    "christian",
+    "frutiger-aero",
+    "management"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-124aded16c49b32e-s.png"
+  },
+  {
+   "title": "Dating Killmulator 2",
+   "developer": "Coolom Games",
+   "url": "https://coolom-games.itch.io/dating-killmulator-2",
+   "cover": "/assets/covers/x-dc63fa667e618b90-s.png",
+   "description": "A comedic dating sim about surviving the complexities of modern love (and serial killers).",
+   "tags": [
+    "interactive-fiction",
+    "comedy",
+    "dark-humor",
+    "dating-sim",
+    "female-protagonist",
+    "funny"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-dc63fa667e618b90-s.png"
+  },
+  {
+   "title": "Olympians",
+   "developer": "Meant to Bee Studios",
+   "url": "https://meant-to-bee-studios.itch.io/olympians",
+   "cover": "/assets/covers/x-ed28505697a70bc6-s.png",
+   "description": "Chat with your fellow superheroes, the Olympians",
+   "tags": [
+    "amare",
+    "chatsim",
+    "dating-sim",
+    "otome",
+    "phone",
+    "superhero"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-ed28505697a70bc6-s.png"
+  },
+  {
+   "title": "Dating Killmulator",
+   "developer": "Coolom Games",
+   "url": "https://coolom-games.itch.io/datingkillmulator",
+   "cover": "/assets/covers/x-e0d40098d25be580-s.png",
+   "description": "A comedy dating sim about a serial killer, a popular guy, and a psychologist.",
+   "tags": [
+    "interactive-fiction",
+    "comedy",
+    "dark-humor",
+    "dating-sim",
+    "female-protagonist",
+    "funny"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-e0d40098d25be580-s.png"
+  },
+  {
+   "title": "Fear Me [Jeff the Killer's Dating Sim]",
+   "developer": "Neesa",
+   "url": "https://neesacomplex.itch.io/fear-me-jeff-the-killers-dating-sim",
+   "cover": "/assets/covers/x-a9df5de2936355ae-s.png",
+   "description": "Jeff the killer is coming for you.",
+   "tags": [
+    "creepypasta",
+    "psychological-horror",
+    "survival-horror",
+    "thriller",
+    "yandere",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-a9df5de2936355ae-s.png"
+  },
+  {
+   "title": "OVERD0SE",
+   "developer": "Mooki !!",
+   "url": "https://mookichuu.itch.io/overdose",
+   "cover": "/assets/covers/x-ba570367bc47535b-s.gif",
+   "description": "Side effects may vary.",
+   "tags": [
+    "dating-sim",
+    "gore",
+    "horror",
+    "psychological-horror",
+    "renpy",
+    "romance"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-ba570367bc47535b-s.gif"
+  },
+  {
+   "title": "Pax Astra",
+   "developer": "ben_cardino",
+   "url": "https://ben-cardino.itch.io/paxastra",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "meaningful-choices",
+    "political",
+    "political-sim",
+    "politics",
+    "strategy-rpg",
+    "turn-based-strategy"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Peggy's Post",
+   "developer": "digitarium",
+   "url": "https://digitarium.itch.io/peggys-post",
+   "cover": "/assets/covers/x-040c8277b9c7048f-s.png",
+   "description": "A peaceful package sorting game",
+   "tags": [
+    "atmospheric",
+    "cozy",
+    "ludum-dare",
+    "ludum-dare-53",
+    "management",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-040c8277b9c7048f-s.png"
+  },
+  {
+   "title": "Heartstop Tour [FULL GAME]",
+   "developer": "Comfort Kuma Studios",
+   "url": "https://comfortkuma.itch.io/heartstop-tour",
+   "cover": "/assets/covers/x-51395d4076b646ee-s.png",
+   "description": "Spend 4 days with 2 boy failures.",
+   "tags": [
+    "interactive-fiction",
+    "amare",
+    "cute",
+    "dating-sim",
+    "josei",
+    "lgbt"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-51395d4076b646ee-s.png"
+  },
+  {
+   "title": "How to Date an Entity (and stay alive)",
+   "developer": "SFour",
+   "url": "https://sfour-s4.itch.io/how-to-date-an-entity",
+   "cover": "/assets/covers/x-efafa8fc1f0a13cb-s.png",
+   "description": "",
+   "tags": [
+    "dating-sim",
+    "horror"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-efafa8fc1f0a13cb-s.png"
+  },
+  {
+   "title": "Flesh, Blood, & Concrete",
+   "developer": "io",
+   "url": "https://waxwing0.itch.io/fbc",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "2d",
+    "horror",
+    "rpgmaker"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Trapped with Jester",
+   "developer": "Anta",
+   "url": "https://ant-san.itch.io/jester",
+   "cover": "/assets/covers/x-0ac2148e134224d7-s.jpg",
+   "description": "You wake up in a carriage with an annoying stranger...",
+   "tags": [
+    "amare",
+    "comedy",
+    "dating-sim",
+    "fantasy",
+    "horror",
+    "indie"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-0ac2148e134224d7-s.jpg"
+  },
+  {
+   "title": "Lookouts",
+   "developer": "paranoidhawk",
+   "url": "https://paranoidhawk.itch.io/lookouts",
+   "cover": "/assets/covers/x-f1d49ddbb0b5f50d-s.png",
+   "description": "A fateful meeting of queer outlaws in the desert.",
+   "tags": [
+    "furry",
+    "gay",
+    "lgbt",
+    "lgbtqia",
+    "narrative",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-f1d49ddbb0b5f50d-s.png"
+  },
+  {
+   "title": "Gentle Fall [Demo]",
+   "developer": "Isa, Isa",
+   "url": "https://isattt.itch.io/gentle-fall",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "interactive-fiction",
+    "meaningful-choices",
+    "multiple-endings",
+    "narrative",
+    "otome",
+    "renpy"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Petal Quest",
+   "developer": "Noel Cody",
+   "url": "https://noelcody.itch.io/petal-quest",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "pico-8",
+    "short",
+    "top-down",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Six Cats Under",
+   "developer": "Team Bean Loop",
+   "url": "https://teambeanloop.itch.io/six-cats-under",
+   "cover": "/assets/covers/x-7a387a835aaef29c-s.png",
+   "description": "You died. Your unfinished business? The fate of your many cats!",
+   "tags": [
+    "2d",
+    "cats",
+    "cute",
+    "ghosts",
+    "narrative",
+    "pixel-art"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-7a387a835aaef29c-s.png"
+  },
+  {
+   "title": "Kirby ~ Soft & Wet",
+   "developer": "Strimp's Kitchen",
+   "url": "https://strimps-kitchen.itch.io/kirby-soft-and-wet",
+   "cover": "/assets/covers/x-428f38e16cf90a16-s.png",
+   "description": "A fishing experience",
+   "tags": [
+    "2d",
+    "arcade",
+    "casual",
+    "crossover",
+    "cute",
+    "fishing"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-428f38e16cf90a16-s.png"
+  },
+  {
+   "title": "Your Other Half [DAY 2]",
+   "developer": "miao",
+   "url": "https://miaomarue.itch.io/your-other-half",
+   "cover": "/assets/covers/x-769df12b8892306a-s.gif",
+   "description": "A kidnapping plagues your relationship.",
+   "tags": [
+    "amare",
+    "anime",
+    "romance",
+    "yandere",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-769df12b8892306a-s.gif"
+  },
+  {
+   "title": "Don't Pick Up Stray Aliens!",
+   "developer": "YoruBox",
+   "url": "https://yorubox.itch.io/dont-pick-up-stray-aliens",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "anime",
+    "dating-sim",
+    "female-protagonist",
+    "indie",
+    "josei",
+    "no-ai"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "Tamaweb: Virtual Pet Game",
+   "developer": "SamanDev",
+   "url": "https://samandev.itch.io/tamaweb",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "2d",
+    "animals",
+    "cozy",
+    "cute",
+    "life-simulation",
+    "offline-progression"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "A Tale of Crowns",
+   "developer": "qeresî",
+   "url": "https://qeresi.itch.io/a-tale-of-crowns",
+   "cover": "/assets/covers/x-9aa1dbac7d1e7024-s.png",
+   "description": "A Middle Eastern fantasy/romance story.",
+   "tags": [
+    "interactive-fiction",
+    "fantasy",
+    "female-protagonist",
+    "indie",
+    "lgbt",
+    "narrative"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-9aa1dbac7d1e7024-s.png"
+  },
+  {
+   "title": "Syrup and the Ultimate Sweet",
+   "developer": "NomnomNami",
+   "url": "https://nomnomnami.itch.io/syrup-and-the-ultimate-sweet",
+   "cover": "/assets/covers/x-2306bfbfeee8ed43-s.png",
+   "description": "a candy alchemist finds a candy golem in her basement workshop",
+   "tags": [
+    "2d",
+    "anime",
+    "cute",
+    "fantasy",
+    "female-protagonist",
+    "lgbt"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-2306bfbfeee8ed43-s.png"
+  },
+  {
+   "title": "I Became an Evil Witch that Cursed the Male Lead",
+   "developer": "fluuen",
+   "url": "https://fluuen.itch.io/i-became-an-evil-witch-that-cursed-the-male-lead",
+   "cover": "",
+   "description": "",
+   "tags": [
+    "dark",
+    "dating-sim",
+    "horror",
+    "isekai",
+    "josei",
+    "multiple-endings"
+   ],
+   "near": false,
+   "source": "itch.io"
+  },
+  {
+   "title": "MY SWEET PETS[Demo]",
+   "developer": "Nonala",
+   "url": "https://nonala.itch.io/my-sweet-pets-demo",
+   "cover": "/assets/covers/x-d6f459fe6f77f096-s.jpg",
+   "description": "A mysterious package, an unusual pet, and a love story that’s anything but ordinary. ♡",
+   "tags": [
+    "dating-sim",
+    "horror",
+    "romance"
+   ],
+   "near": false,
+   "source": "itch.io",
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/x-d6f459fe6f77f096-s.jpg"
+  }
+ ],
+ "errors": []
+}

@@ -10,6 +10,7 @@ import { SITE, STORES, esc, abs, rel, EXT, arDate, arDateTime, deadlineText, chi
 import { collectCatalog, usdEgpRate } from './catalog.mjs';
 import { syncCovers, pruneCovers } from './covers.mjs';
 import { eaFreeGames } from './ea.mjs';
+import { fetchBrowserGames } from './browser.mjs';
 
 // How many catalogue games get their own page (two files each: Arabic + English).
 const CATALOG_PAGES = Number(process.env.CATALOG_PAGES || 1200);
@@ -214,6 +215,47 @@ function reviewChip(g, english = false) {
   if (!g.reviewPercent) return '';
   const label = english ? (g.reviewLabel || 'Reviews') : (REVIEW_AR[g.reviewLabel] || 'تقييم المستخدمين');
   return `<span class="chip chip--ok">${esc(label)} · ${Number(g.reviewPercent).toLocaleString(english ? 'en-US' : 'ar-EG')}٪</span>`;
+}
+
+// ------------------------------------------------------------ browser games
+// A directory of free games that run in the browser with no download. Every card opens
+// the game on the developer's own itch.io page, which is where it plays. Nothing is
+// rehosted and no embed endpoint is scraped.
+function browserCard(g, english = false) {
+  const dev = g.developer || 'itch.io';
+  return `<article class="card browser-card">
+  <div class="card__media browser-card__media">${g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')">` : `<span class="news-placeholder__mark">${esc(dev)}</span>`}<span class="store" style="--c:#ff7a7a">itch.io</span></div>
+  <div class="card__body">
+    <h3 class="card__title"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a></h3>
+    <p class="card__meta"><span class="chip">${esc(dev)}</span><span class="cat-year">itch.io</span></p>
+    <a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${english ? 'Play on itch.io' : 'العب على itch.io'} ${EXT}</a>
+  </div>
+</article>`;
+}
+
+function browserPage(games, english = false) {
+  // A one-card 'close to what you asked for' row would read as thin, so it only appears
+  // when the list really has a group in that genre; otherwise the section stays one grid.
+  const near = games.filter((g) => g.near).length >= 3 ? games.filter((g) => g.near) : [];
+  const rest = games.filter((g) => !near.includes(g));
+  const n = Number(games.length).toLocaleString(english ? 'en-US' : 'ar-EG');
+  const head = `<div class="sec__head"><h1>${english ? 'Browser games' : 'ألعاب المتصفح'}</h1><p class="sec__sub">${english ? `${n} free games that run in a browser with no download. Each one opens on the developer's own itch.io page, which is where it plays. We do not host or re-publish any game.` : `${n} لعبة مجانية بتشتغل في المتصفح من غير تحميل. كل لعبة بتفتح على صفحة مطورها على itch.io، وهناك بتشتغل في المتصفح. إحنا مش بنستضيف الألعاب ولا بنعيد نشرها.`}</p></div>`;
+  const note = `<p class="note">${english ? 'Games here are published free on itch.io by their developers. The play button opens the original page, where the game runs and the developer keeps the credit.' : 'الألعاب هنا منشورة مجانًا على itch.io من مطوريها. زر اللعب بيفتح الصفحة الأصلية، وهناك بتشتغل اللعبة ويفضل الفضل لمطورها.'}</p>`;
+  const nearBlock = near.length ? `<section class="sec browser-group"><div class="wrap"><div class="sec__head"><h2>${english ? 'Close to what you asked for' : 'قريب من اللي طلبته'}</h2><p class="sec__sub">${english ? 'Driving, racing, open-world, action and sandbox games from the list.' : 'عربيات وسواقة وعالم مفتوح وأكشن وساندبوكس من القائمة.'}</p></div><div class="grid">${near.map((g) => browserCard(g, english)).join('')}</div></div></section>` : '';
+  const restBlock = rest.length ? `<section class="sec browser-group"><div class="wrap"><div class="sec__head"><h2>${english ? 'All browser games' : 'كل ألعاب المتصفح'}</h2></div><div class="grid">${rest.map((g) => browserCard(g, english)).join('')}</div></div></section>` : '';
+  const body = `<div class="wrap"><nav class="crumbs" aria-label="${english ? 'Breadcrumb' : 'مسار التنقل'}"><a href="${english ? '../' : rel('')}">${english ? 'Home' : 'الرئيسية'}</a> › <span>${english ? 'Browser games' : 'ألعاب المتصفح'}</span></nav>${head}${note}</div>${nearBlock}${restBlock}`;
+  return layout({
+    title: `${english ? 'Browser games' : 'ألعاب المتصفح'} — ${english ? 'GameZone' : BRAND.name}`,
+    description: english
+      ? 'Free games that run in the browser with no download, each opening on the developer’s own itch.io page.'
+      : 'ألعاب مجانية بتشتغل في المتصفح من غير تحميل، كل لعبة بتفتح على صفحة مطورها على itch.io.',
+    canonical: abs(english ? 'en/browser/' : 'browser/'),
+    body,
+    language: english ? 'en' : 'ar',
+    direction: english ? 'ltr' : 'rtl',
+    english,
+    langHref: abs(english ? 'browser/' : 'en/browser/'),
+  });
 }
 
 function eaCard(g, english = false) {
@@ -552,6 +594,12 @@ async function main() {
   // local run never throws away artwork the next real build needs.
   const prunedCovers = catalogGames.length > 1000 ? await pruneCovers(path.join(OUT, 'assets', 'covers'), keepCovers) : 0;
   console.log(`covers cached=${coverStats.cached} new=${coverStats.downloaded} no-image=${coverStats.failed} missing=${coverStats.missing} pruned=${prunedCovers}`);
+  // Browser games: free, playable in a browser, opening on the developer's own page.
+  let previousBrowser = [];
+  try { previousBrowser = JSON.parse(await fs.readFile(path.join(OUT, 'data/browser.json'), 'utf8')).games || []; } catch {}
+  const browser = await fetchBrowserGames({ previous: previousBrowser, max: Number(process.env.BROWSER_MAX || 42), genrePages: 0 });
+  await syncCovers(browser.games, { dir: path.join(OUT, 'assets', 'covers'), urlBase: rel('assets/covers/'), absBase: SITE.origin.replace(/\/$/, '') + rel('assets/covers/'), concurrency: 8 });
+  console.log(`browser games=${browser.games.length} verified=${browser.verified} near=${browser.games.filter((g) => g.near).length}`);
   const nowGames = all.filter((g) => g.kind === 'claim');
   const soon = all.filter((g) => g.kind === 'soon');
   const forever = all.filter((g) => g.kind === 'permanent');
@@ -599,7 +647,8 @@ async function main() {
   const catalogPromo = `<section class="sec" id="all-games"><div class="wrap"><div class="sec__head"><h2>كل الألعاب المجانية</h2><p class="sec__sub">${Number(catalogGames.length).toLocaleString('ar-EG')} لعبة مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر والتقييم.</p></div><div class="grid">${pageGames.slice(0, 12).map((g) => bulkCard(g, { href: g.page })).join('\n')}</div><p class="sec__more"><a class="btn" href="${rel('catalog/')}">افتح كل الألعاب (${Number(catalogGames.length).toLocaleString('ar-EG')})</a></p></div></section>`;
   const hubsSection = hubs.length ? `<section class="sec hubs"><div class="wrap"><div class="sec__head"><h2>مصادر رسمية أخرى</h2><p class="sec__sub">صفحات المتاجر، لا تعني أن الألعاب متاحة مجانًا دون شروط.</p></div><div class="grid">${hubs.map(h=>`<article class="card"><div class="card__body"><h3>${esc(h.title)}</h3><p>تحقق من شروط التوفر في بلدك وحسابك.</p><a class="btn btn--ghost" href="${esc(h.url)}" target="_blank" rel="noopener">زيارة المتجر الرسمي</a></div></article>`).join('')}</div></div></section>` : '';
   const eaSection = ea.games.length ? `<section class="sec" id="ea"><div class="wrap"><div class="sec__head"><h2>ألعاب EA المجانية</h2><p class="sec__sub">${Number(ea.games.length).toLocaleString('ar-EG')} عناوين من Electronic Arts مجانية على المتجر الرسمي، مُتحقَّق منها من بيانات المتجر وقت آخر تحديث. أي لعبة EA مدفوعة لا تظهر هنا.</p></div><div class="grid">${ea.games.map((g) => eaCard(g)).join('')}</div></div></section>` : '';
-  const indexBody = hero + filters + dealsSection(dealRows.slice(0, 45), fx) + listSections + permanentSection + f2pSection + eaSection + catalogPromo + catalog + faqMarkup + code + dealScript + hubsSection;
+  const browserTeaser = browser.games.length ? `<section class="sec" id="browser"><div class="wrap"><div class="sec__head"><h2>ألعاب المتصفح</h2><p class="sec__sub">${Number(browser.games.length).toLocaleString('ar-EG')} لعبة مجانية بتشتغل في المتصفح من غير تحميل، كل واحدة بتفتح على صفحة مطورها على itch.io.</p></div><div class="grid">${browser.games.slice(0, 6).map((g) => browserCard(g)).join('')}</div><p class="sec__more"><a class="btn" href="${rel('browser/')}">افتح كل ألعاب المتصفح (${Number(browser.games.length).toLocaleString('ar-EG')})</a></p></div></section>` : '';
+  const indexBody = hero + filters + dealsSection(dealRows.slice(0, 45), fx) + listSections + permanentSection + f2pSection + eaSection + browserTeaser + catalogPromo + catalog + faqMarkup + code + dealScript + hubsSection;
 
 
   const indexJsonLd = [
@@ -624,7 +673,8 @@ async function main() {
   const enInfo = `<section class="sec" id="about"><div class="wrap"><div class="sec__head"><h2>About this site</h2><p class="sec__sub">An independent guide to free PC games from official stores.</p></div><p>We link to official store pages only. We do not host game files, provide pirated copies, or use ads and affiliate links.</p></div></section><section class="sec" id="stores"><div class="wrap"><div class="sec__head"><h2>Official store links</h2><p class="sec__sub">Check availability and terms on the store page.</p></div><div class="grid">${Object.entries(STORES).map(([k,v])=>`<article class="card"><div class="card__body"><h3>${esc(v.name)}</h3><a class="btn btn--ghost" href="${esc(v.home)}" target="_blank" rel="noopener">Visit official store</a></div></article>`).join('')}</div></div></section>`;
   const enF2P = `<section class="sec" id="free-to-play"><div class="wrap"><div class="sec__head"><h2>Free to play</h2><p class="sec__sub">Free to download and play. Optional in-game purchases may be offered. This is separate from free-to-keep games.</p></div><div class="grid">${f2pGames.map(g=>`<article class="card f2p-card" data-game-card data-search="${esc(g.title.toLowerCase())}" data-game-store="${esc(g.store)}" data-mode="online" data-genres="" data-size-mb="0" data-rating="0" data-popularity="0">${g.cover?`<div class="card__media"><img src="${esc(g.cover)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')"><span class="store" style="--c:${STORES[g.store]?.color||'#777'}">${esc(STORES[g.store]?.short||g.storeName)}</span></div>`:`<div class="f2p-art f2p-art--${esc(g.store)}"><span class="f2p-art__mark">${esc(STORES[g.store]?.short||g.storeName)}</span><strong>${esc(g.title)}</strong></div>`}<div class="card__body"><h3 class="card__title">${esc(g.title)}</h3><p class="card__meta"><span class="chip chip--ok">Free to play</span><span>${esc(g.platform)}</span></p><a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.storeName)} ${EXT}</a></div></article>`).join('')}</div></div></section>`;
   const enEa = ea.games.length ? `<section class="sec" id="ea"><div class="wrap"><div class="sec__head"><h2>Free EA games</h2><p class="sec__sub">${ea.games.length} Electronic Arts titles that are free on the official store, verified against the store's own data at the last update. A paid EA game never appears here.</p></div><div class="grid">${ea.games.map((g) => eaCard(g, true)).join('')}</div></div></section>` : '';
-  const enBody = enHero + enFilters + enDeal + enSections + enCatalog + enF2P + enEa + enInfo + enCode + dealScript;
+  const enBrowserTeaser = browser.games.length ? `<section class="sec" id="browser"><div class="wrap"><div class="sec__head"><h2>Browser games</h2><p class="sec__sub">${browser.games.length} free games that run in a browser with no download, each opening on the developer's own itch.io page.</p></div><div class="grid">${browser.games.slice(0, 6).map((g) => browserCard(g, true)).join('')}</div><p class="sec__more"><a class="btn" href="${rel('en/browser/')}">All browser games (${browser.games.length})</a></p></div></section>` : '';
+  const enBody = enHero + enFilters + enDeal + enSections + enCatalog + enF2P + enEa + enBrowserTeaser + enInfo + enCode + dealScript;
   const enHome = layout({title:'GameZone',description:'Free games for PC from official stores, with game details and direct store links.',canonical:abs('en/'),body:enBody,jsonld:[],language:'en',direction:'ltr',english:true,langHref:abs('')});
 
   const files = new Map();
@@ -665,6 +715,10 @@ async function main() {
     files.set(`game/${g.slug}/index.html`, bulkGamePage(g, related));
     files.set(`en/game/${g.slug}/index.html`, bulkGamePage(g, related, true));
   });
+  if (browser.games.length) {
+    files.set('browser/index.html', browserPage(browser.games, false));
+    files.set('en/browser/index.html', browserPage(browser.games, true));
+  }
   files.set('catalog/index.html', catalogPage({ total: catalogGames.length }));
   files.set('en/catalog/index.html', catalogPage({ english: true, total: catalogGames.length }));
   files.set('deals/index.html', layout({
@@ -714,7 +768,7 @@ async function main() {
     body: `<div class="wrap" style="padding:60px 0"><h1>الصفحة غير موجودة</h1><p>قد يكون العرض انتهى وأُزيلت صفحته. عد إلى <a href="${rel('')}">قائمة الألعاب المجانية</a>.</p></div>`,
   }));
 
-  const urls = [['', '1.0', 'hourly'], ['catalog/', '0.9', 'daily'], ['en/catalog/', '0.9', 'daily'], ['deals/', '0.7', 'hourly'], ['en/deals/', '0.7', 'hourly'], ['guides/', '0.6', 'weekly'], ['about/', '0.4', 'monthly']]
+  const urls = [['', '1.0', 'hourly'], ['catalog/', '0.9', 'daily'], ['en/catalog/', '0.9', 'daily'], ['browser/', '0.8', 'daily'], ['en/browser/', '0.8', 'daily'], ['deals/', '0.7', 'hourly'], ['en/deals/', '0.7', 'hourly'], ['guides/', '0.6', 'weekly'], ['about/', '0.4', 'monthly']]
     .concat(GUIDES.map((g) => [`guides/${g.slug}/`, '0.6', 'weekly']))
     .concat(all.flatMap((g) => [[`game/${g.slug}/`, '0.8', 'daily'], [`en/game/${g.slug}/`, '0.8', 'daily']]))
     .concat(pageGames.flatMap((g) => [[`game/${g.slug}/`, '0.6', 'weekly'], [`en/game/${g.slug}/`, '0.6', 'weekly']]), [['news/','0.7','hourly'],['en/news/','0.7','hourly'],['en/','1.0','hourly']]);
@@ -726,6 +780,7 @@ ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString()
   files.set('data/news.json', JSON.stringify({updatedAt:NOW.toISOString(),feeds:newsSnapshot.feeds,feedErrors:newsSnapshot.errors,translation:newsSnapshot.translation},null,1));
   files.set('data/deals.json', JSON.stringify({ updatedAt: NOW.toISOString(), fx, deals: dealRows }, null, 1));
   files.set('data/catalog.json', JSON.stringify({ updatedAt: NOW.toISOString(), count: catalogGames.length, games: catalogGames.map((g) => ({ t: g.title, s: g.store, c: g.cover || '', e: g.ea ? 1 : 0, r: g.reviewPercent || 0, n: g.reviewCount || 0, y: g.year || 0, u: g.url, g: pageSlugs.has(g.slug) ? g.slug : '' })) }));
+  files.set('data/browser.json', JSON.stringify({ updatedAt: NOW.toISOString(), fetchedAt: browser.fetchedAt, verified: browser.verified, games: browser.games, errors: browser.errors }, null, 1));
   files.set('data/ea.json', JSON.stringify({ updatedAt: NOW.toISOString(), verifiedAt: ea.verifiedAt, games: ea.games, rejected: ea.rejected, errors: ea.errors }, null, 1));
   files.set('data/games.json', JSON.stringify({ updatedAt: NOW.toISOString(), games: all, errors: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.error || null])) }, null, 1));
 

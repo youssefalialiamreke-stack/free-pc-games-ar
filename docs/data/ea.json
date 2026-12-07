@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-07T15:56:41.601Z",
- "verifiedAt": "2026-12-07T15:58:26.017Z",
+ "updatedAt": "2026-12-07T16:00:59.219Z",
+ "verifiedAt": "2026-12-07T16:02:19.610Z",
  "games": [
   {
    "title": "Apex Legends",
@@ -24,7 +24,7 @@
    "cover": "/assets/covers/steam-1222670-b.jpg",
    "developer": "Maxis",
    "publisher": "Electronic Arts",
-   "released": "Jun 18, 2020",
+   "released": "Jun 19, 2020",
    "year": 2020,
    "kind": "permanent",
    "ea": true,
