@@ -1,0 +1,92 @@
+{
+ "updatedAt": "2026-12-07T15:56:41.601Z",
+ "verifiedAt": "2026-12-07T15:58:26.017Z",
+ "games": [
+  {
+   "title": "Apex Legends",
+   "appid": "1172470",
+   "store": "steam",
+   "url": "https://store.steampowered.com/app/1172470/",
+   "cover": "/assets/covers/steam-1172470-b.jpg",
+   "developer": "Respawn",
+   "publisher": "Electronic Arts",
+   "released": "Nov 4, 2020",
+   "year": 2020,
+   "kind": "permanent",
+   "ea": true,
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/steam-1172470-b.jpg"
+  },
+  {
+   "title": "The Sims 4",
+   "appid": "1222670",
+   "store": "steam",
+   "url": "https://store.steampowered.com/app/1222670/",
+   "cover": "/assets/covers/steam-1222670-b.jpg",
+   "developer": "Maxis",
+   "publisher": "Electronic Arts",
+   "released": "Jun 18, 2020",
+   "year": 2020,
+   "kind": "permanent",
+   "ea": true,
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/steam-1222670-b.jpg"
+  },
+  {
+   "title": "STAR WARS: The Old Republic",
+   "appid": "1286830",
+   "store": "steam",
+   "url": "https://store.steampowered.com/app/1286830/",
+   "cover": "/assets/covers/steam-1286830-b.jpg",
+   "developer": "Broadsword",
+   "publisher": "Electronic Arts",
+   "released": "Jul 21, 2020",
+   "year": 2020,
+   "kind": "permanent",
+   "ea": true,
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/steam-1286830-b.jpg"
+  },
+  {
+   "title": "Battlefield REDSEC",
+   "appid": "3028330",
+   "store": "steam",
+   "url": "https://store.steampowered.com/app/3028330/",
+   "cover": "/assets/covers/steam-3028330-b.jpg",
+   "developer": "Battlefield Studios",
+   "publisher": "Electronic Arts",
+   "released": "Oct 28, 2025",
+   "year": 2025,
+   "kind": "permanent",
+   "ea": true,
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/steam-3028330-b.jpg"
+  },
+  {
+   "title": "Command & Conquer Tiberium Alliances",
+   "appid": "3106530",
+   "store": "steam",
+   "url": "https://store.steampowered.com/app/3106530/",
+   "cover": "/assets/covers/steam-3106530-b.jpg",
+   "developer": "EA Phenomic",
+   "publisher": "Electronic Arts",
+   "released": "Feb 27, 2025",
+   "year": 2025,
+   "kind": "permanent",
+   "ea": true,
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/steam-3106530-b.jpg"
+  },
+  {
+   "title": "skate.",
+   "appid": "3354750",
+   "store": "steam",
+   "url": "https://store.steampowered.com/app/3354750/",
+   "cover": "/assets/covers/steam-3354750-b.jpg",
+   "developer": "Full Circle",
+   "publisher": "Electronic Arts",
+   "released": "Sep 16, 2025",
+   "year": 2025,
+   "kind": "permanent",
+   "ea": true,
+   "coverAbs": "https://tahmil-al3ab.pages.dev/assets/covers/steam-3354750-b.jpg"
+  }
+ ],
+ "rejected": [],
+ "errors": []
+}

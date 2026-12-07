@@ -45,6 +45,7 @@ function parseSteamRows(html) {
     const priceText = stripTags((row.match(/<div class="discount_final_price[^"]*">([\s\S]*?)<\/div>/) || [])[1] || '');
     if (!/^(free|free to play|free to keep)$/i.test(priceText)) continue;
     if (JUNK.test(title)) continue;
+    const shot = (row.match(/<div class="search_capsule"><img src="([^"]+)"/) || [])[1] || '';
     const tooltip = decodeTooltip((row.match(/class="search_review_summary[^"]*"[^>]*data-tooltip-html="([^"]*)"/) || [])[1] || '');
     const percent = Number((tooltip.match(/(\d+)%\s+of the/) || [])[1] || 0);
     const reviews = Number((tooltip.replace(/,/g, '').match(/(\d+)\s+user reviews/) || [])[1] || 0);
@@ -56,7 +57,10 @@ function parseSteamRows(html) {
       title,
       store: 'steam',
       url: `https://store.steampowered.com/app/${appid}/`,
-      cover: `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
+      // The listing's own capsule URL is the one Steam serves today; the legacy
+      // /steam/apps/<id>/header.jpg path 404s for newer apps.
+      cover: shot ? shot.replace(/&amp;/g, '&') : `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
+      coverHeader: `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
       appid: Number(appid),
       platforms: platforms.map((p) => ({ win: 'Windows', mac: 'macOS', linux: 'Linux' }[p])),
       released: released || null,
