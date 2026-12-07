@@ -82,11 +82,11 @@ export function layout({ title, description, canonical, body, jsonld = [], ogIma
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
-${langHref ? `<link rel="alternate" hreflang="${english ? 'ar' : 'en'}" href="${esc(langHref)}"><link rel="alternate" hreflang="x-default" href="${esc(english ? abs('') : canonical)}">` : ''}
+${langHref ? `${english ? `<link rel="alternate" hreflang="en" href="${esc(canonical)}">` : ''}<link rel="alternate" hreflang="${english ? 'ar' : 'en'}" href="${esc(langHref)}"><link rel="alternate" hreflang="x-default" href="${esc(english ? abs('') : canonical)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta name="theme-color" content="#0a0e14">
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:site_name" content="${esc(english ? 'Free PC Games' : SITE.name)}">
 <meta property="og:locale" content="${english ? 'en_US' : 'ar_EG'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
