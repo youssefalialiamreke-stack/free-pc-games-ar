@@ -39,3 +39,13 @@ Custom domain or a different URL: set `SITE_ORIGIN` and `SITE_BASE` when buildin
 ```bash
 SITE_ORIGIN=https://example.com SITE_BASE=/ npm run build
 ```
+
+## Auto refresh (one extra step on GitHub)
+
+`scripts/deploy/refresh-workflow.yml` is a ready GitHub Action that rebuilds and commits the site every 6 hours. GitHub only lets a token with the `workflow` scope create files under `.github/workflows/`, so it ships here instead. To activate it:
+
+1. On GitHub, open **Add file → Create new file**.
+2. Name it `.github/workflows/refresh.yml`.
+3. Paste the contents of `scripts/deploy/refresh-workflow.yml` and commit.
+
+After that the list rebuilds itself four times a day. Until then the site keeps serving the last build.
