@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T02:41:38.286Z",
+ "updatedAt": "2026-12-07T02:54:50.760Z",
  "games": [
   {
    "title": "Strange Antiquities",
@@ -201,7 +201,7 @@
     "https://img.itch.zone/aW1hZ2UvNTQ2MjYyNC8zMjkzNDI3My5wbmc=/794x1000/N4Gthe.png"
    ],
    "rating": 4.9,
-   "ratingCount": 97,
+   "ratingCount": 98,
    "genres": [
     "visual novel",
     "amare",
@@ -223,7 +223,7 @@
    "mode": "offline",
    "size": "179 MB",
    "sizeBytes": 0,
-   "popularity": 97
+   "popularity": 98
   },
   {
    "title": "Doki Doki Literature Club!",
@@ -279,7 +279,7 @@
     "https://img.itch.zone/aW1hZ2UvNTEwODA3MC8zMDg5MjMyMy5wbmc=/794x1000/DRLAAq.png"
    ],
    "rating": 4.9,
-   "ratingCount": 95,
+   "ratingCount": 96,
    "genres": [
     "fighting",
     "action",
@@ -300,7 +300,7 @@
    "mode": "unknown",
    "size": "366 MB",
    "sizeBytes": 0,
-   "popularity": 95
+   "popularity": 96
   },
   {
    "title": "The Thief, the Witch, the Toad and the Mushroom",
