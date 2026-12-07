@@ -130,7 +130,7 @@ export function card(g) {
   const s = STORES[g.store];
   return `<article class="card">
   <a class="card__media" href="${esc(g.page)}" tabindex="-1" aria-hidden="true">
-    <img src="${esc(g.cover)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer">
+    <img src="${esc(g.cover || '')}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('placeholder')">
     <span class="store" style="--c:${s.color}">${esc(s.short)}</span>
   </a>
   <div class="card__body">
@@ -141,7 +141,7 @@ export function card(g) {
 </article>`;
 }
 
-export function section({ id, title, sub, games, note }) {
+export function section({ id, title, sub, games, note, shelf = false }) {
   const cards = games.map(card).join('\n');
   return `<section class="sec" id="${id}">
   <div class="wrap">
@@ -149,7 +149,7 @@ export function section({ id, title, sub, games, note }) {
       <h2>${esc(title)}</h2>
       ${sub ? `<p class="sec__sub">${esc(sub)}</p>` : ''}
     </div>
-    ${games.length ? `<div class="${games.length === 1 ? 'grid grid--one' : games.length === 2 ? 'grid grid--two' : 'grid'}">${cards}</div>` : `<p class="empty">لا توجد عروض نشطة من هذا النوع الآن. تُحدَّث الصفحة تلقائيًا، فارجع قريبًا.</p>`}
+    ${games.length ? `<div class="${shelf ? 'grid shelf' : games.length === 1 ? 'grid grid--one' : games.length === 2 ? 'grid grid--two' : 'grid'}">${cards}</div>` : `<p class="empty">لا توجد عروض نشطة من هذا النوع الآن. تُحدَّث الصفحة تلقائيًا، فارجع قريبًا.</p>`}
     ${note ? `<p class="note">${note}</p>` : ''}
   </div>
 </section>`;
