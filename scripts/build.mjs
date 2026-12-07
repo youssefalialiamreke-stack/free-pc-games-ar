@@ -806,6 +806,8 @@ ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString()
   await fs.writeFile(path.join(OUT, '.nojekyll'), '');
   // Search Console HTML verification file: must survive every rebuild.
   await fs.writeFile(path.join(OUT, 'google0039c70bc75e616c.html'), 'google-site-verification: google0039c70bc75e616c.html\n');
+  // IndexNow key file (Bing/Yandex/Seznam): must survive every rebuild.
+  await fs.writeFile(path.join(OUT, '50b5b84b8f8264d627e6b0cb05e5ca24.txt'), '50b5b84b8f8264d627e6b0cb05e5ca24');
   console.log(`built ${files.size} files | now=${nowGames.length} soon=${soon.length} forever=${forever.length} curated=${all.length} catalog=${catalogGames.length} pages=${pageGames.length*2} deals=${dealRows.length} newsTranslated=${newsSnapshot.translation?.items ?? 0} fx=${fx?.rate ?? 'n/a'}`);
   for (const e of catalogData.errors) console.log('CATALOG SOURCE ERROR', e);
   for (const [k, v] of Object.entries(data)) if (v.error) console.log('SOURCE ERROR', k, v.error);
