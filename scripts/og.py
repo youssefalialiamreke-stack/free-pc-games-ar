@@ -61,11 +61,10 @@ arabic('ألعاب للكمبيوتر مجانًا من المتاجر الرس�
 arabic('روابط رسمية، وصف عربي لكل لعبة، ومتطلبات التشغيل', 33, MUTED, 446, 'Regular')
 
 # store chips
-latin = ImageFont.truetype(os.path.join(FONTS, 'Poppins-Medium.ttf'), 27)
 ar_chip = ImageFont.truetype(os.path.join(FONTS, 'Cairo.ttf'), 28)
 ar_chip.set_variation_by_name('SemiBold')
-chips = [('EA', latin, False), ('itch.io', latin, False), ('GOG', latin, False),
-         ('Steam', latin, False), ('أكثر من ٤٬٥٠٠ لعبة مجانية', ar_chip, True)]
+# Only the games count sits on the share image; the store names stay on the site itself.
+chips = [('أكثر من ٤٬٥٠٠ لعبة مجانية', ar_chip, True)]
 h, pad, gapc, cy = 56, 28, 16, 512
 widths = []
 for label, f, _ in chips:
