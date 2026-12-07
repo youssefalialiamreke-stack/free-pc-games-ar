@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T04:23:45.137Z",
+ "updatedAt": "2026-12-07T04:38:41.045Z",
  "games": [
   {
    "title": "Strange Antiquities",
@@ -375,7 +375,7 @@
     "https://img.itch.zone/aW1hZ2UvNTM5NjI0Mi8zMjQ5NDA2MC5wbmc=/794x1000/ckYjdb.png"
    ],
    "rating": 4.8,
-   "ratingCount": 630,
+   "ratingCount": 631,
    "genres": [
     "simulation",
     "3d",
@@ -398,7 +398,7 @@
    "mode": "offline",
    "size": "",
    "sizeBytes": 0,
-   "popularity": 630
+   "popularity": 631
   },
   {
    "title": "The Freak Circus",
@@ -710,7 +710,7 @@
     "https://images-2.gog-statics.com/c1e08b28b7061f12be5f595b700bc32817c97fdc1fbbc0ecc875348aa7be9a27_ggvgt.jpg"
    ],
    "rating": 4.8,
-   "ratingCount": 16124,
+   "ratingCount": 16125,
    "genres": [
     "Strategy",
     "Turn-based",
@@ -732,7 +732,7 @@
    "genreLabel": "أكشن ومنصات",
    "mode": "offline",
    "size": "3.6 GB",
-   "popularity": 16124
+   "popularity": 16125
   },
   {
    "title": "Golden Gate 2: Goddess Heart",
@@ -795,7 +795,7 @@
     "https://images-4.gog-statics.com/cc3838a22e0fc50fba6b0756c8c9ae20c1314b44a9e621e082b4291a0254bd9e_ggvgt.jpg"
    ],
    "rating": 4.6,
-   "ratingCount": 1897,
+   "ratingCount": 1898,
    "genres": [
     "Shooter",
     "FPP",
@@ -814,7 +814,7 @@
    "genreLabel": "تصويب وبقاء",
    "mode": "offline",
    "size": "81.9 GB",
-   "popularity": 1897
+   "popularity": 1898
   },
   {
    "title": "Call of the Void",
