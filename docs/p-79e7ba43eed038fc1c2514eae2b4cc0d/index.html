@@ -29,6 +29,7 @@ li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bott
 li:last-child{border-bottom:0}
 li em{color:var(--muted);font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
 li b{color:var(--green);font-weight:600;flex:0 0 auto}
+.sum{color:var(--txt);font-size:12px;margin-inline-start:6px;opacity:.85}
 .empty{color:var(--muted);font-size:13px}
 .bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:6px}
 .bars i{flex:1;background:var(--green);opacity:.75;border-radius:3px 3px 0 0;min-height:2px}
@@ -44,8 +45,8 @@ li b{color:var(--green);font-weight:600;flex:0 0 auto}
     <button id="saveKey">دخول</button>
   </div>
   <div class="row">
-    <button data-days="7" class="on">٧ أيام</button>
-    <button data-days="30">٣٠ يوم</button>
+    <button data-days="7" class="on">7 أيام</button>
+    <button data-days="30">30 يوم</button>
     <button id="reload">تحديث</button>
     <span class="sub" id="stamp"></span>
   </div>
@@ -56,10 +57,10 @@ li b{color:var(--green);font-weight:600;flex:0 0 auto}
     <div class="card"><b id="pagesCount">—</b><span>صفحات مختلفة</span></div>
   </div>
   <div class="grid">
-    <section><h2>أكثر الصفحات</h2><ol id="pages"></ol></section>
-    <section><h2>الدول</h2><ol id="countries"></ol></section>
-    <section><h2>المصادر (referrers)</h2><ol id="referrers"></ol></section>
-    <section><h2>بالأيام</h2><div class="bars" id="bars"></div><ol id="daily"></ol></section>
+    <section><h2>أكثر الصفحات <span id="pagesSum" class="sum"></span></h2><ol id="pages"></ol></section>
+    <section><h2>الدول <span id="countriesSum" class="sum"></span></h2><ol id="countries"></ol></section>
+    <section><h2>المصادر <span id="referrersSum" class="sum"></span></h2><ol id="referrers"></ol></section>
+    <section><h2>بالأيام <span id="dailySum" class="sum"></span></h2><div class="bars" id="bars"></div><ol id="daily"></ol></section>
   </div>
   <p class="err" id="err"></p>
 </div>
@@ -68,7 +69,7 @@ const params = new URLSearchParams(location.search);
 let key = params.get('k') || localStorage.getItem('panelKey') || '';
 let days = 7;
 const $ = (id) => document.getElementById(id);
-const fmt = (n) => new Intl.NumberFormat('ar-EG').format(n);
+const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
 if (params.get('k')) { localStorage.setItem('panelKey', params.get('k')); history.replaceState(null, '', location.pathname); }
 
 function list(el, rows, label, empty) {
@@ -90,12 +91,16 @@ async function load() {
     $('countriesCount').textContent = fmt(d.countries.length);
     $('pagesCount').textContent = fmt(d.pages.length);
     list($('pages'), d.pages.map((p) => ({ path: p.path || '/', pageviews: p.pageviews })), 'path', 'لا صفحات بعد.');
+    $('pagesSum').textContent = fmt(d.pageviews) + ' مشاهدة';
     list($('countries'), d.countries.map((c) => ({ country: c.country || 'غير معروف', pageviews: c.pageviews })), 'country', 'لا بيانات بعد.');
+    $('countriesSum').textContent = fmt(d.pageviews) + ' مشاهدة';
     list($('referrers'), d.referrers.map((r) => ({ host: r.host || 'مباشر', pageviews: r.pageviews })), 'host', 'لا مصادر بعد.');
+    $('referrersSum').textContent = fmt(d.pageviews) + ' مشاهدة';
     const max = Math.max(1, ...d.daily.map((x) => x.pageviews));
     $('bars').innerHTML = d.daily.map((x) => `<i style="height:${Math.round((x.pageviews / max) * 100)}%" title="${x.date}: ${x.pageviews}"></i>`).join('');
+    $('dailySum').textContent = fmt(d.pageviews) + ' مشاهدة';
     $('daily').innerHTML = d.daily.slice(-7).reverse().map((x) => `<li><em dir="ltr">${x.date}</em><b>${fmt(x.pageviews)}</b></li>`).join('');
-    $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleString('ar-EG');
+    $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleString('ar-EG-u-nu-latn');
   } catch (e) { $('err').textContent = 'مشكلة في الاتصال.'; }
 }
 
