@@ -27,6 +27,17 @@ const REVIEW_AR = {
 };
 
 
+// Arabic search copy. The three phrases the site should answer for are placed where they
+// count: title, description, H1, intro paragraph, and the catalog title. English pages
+// keep their own copy and are untouched.
+const SEO_AR = {
+  title: 'تحميل العاب مجانية كمبيوتر — Gamaris',
+  description: 'تحميل العاب كمبيوتر مجانية من المتاجر الرسمية: Epic Games Store وSteam وGOG وitch.io. صفحة عربية لكل لعبة بوصف ومتطلبات تشغيل ورابط تحميل مباشر، وبدون تسجيل.',
+  h1: 'تحميل العاب مجانية كمبيوتر',
+  intro: 'هنا كل العاب كمبيوتر مجاني من المتاجر الرسمية: تفتح صفحة العرض الرسمية، وتقرأ وصف عربي ومتطلبات التشغيل قبل التحميل. الصفحة تتحدث تلقائيًا كل 6 ساعات.',
+  catalogTitle: 'تحميل العاب كمبيوتر مجانية — كل الألعاب',
+};
+
 const OUT = path.resolve('docs');
 const NOW = new Date();
 
@@ -482,10 +493,10 @@ function catalogPage({ english = false, total = 0 } = {}) {
     : 'كل لعبة هنا مربوطة بصفحة متجرها الرسمية. لا نستضيف ملفات ولا نربط بنسخ غير رسمية. السعر صفر على المتجر وقت آخر تحديث.'}</p>
 </div></section>${CATALOG_CLIENT}`;
   return layout({
-    title: `${english ? 'All free games' : 'كل الألعاب المجانية'} — ${BRAND.name}`,
+    title: english ? `All free games — ${BRAND.name}` : `${SEO_AR.catalogTitle} | ${BRAND.name}`,
     description: english
       ? `Browse ${n} PC games listed free on official stores. Search by name, filter by store.`
-      : `${n} لعبة كمبيوتر مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.`,
+      : `دليل العاب كمبيوتر مجاني: ${n} لعبة من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.`,
     canonical: abs(english ? 'en/catalog/' : 'catalog/'),
     body,
     language: english ? 'en' : 'ar',
@@ -624,7 +635,7 @@ async function main() {
 
   const updated = arDateTime(NOW.toISOString());
   const featured = nowGames[0] || forever[0];
-  const hero = `${featured ? `<section class="featured"><div class="featured__eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · متاحة الآن</div><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><h1>${esc(featured.title)}</h1><p class="featured__copy">${esc(editorialFor(featured).summary)}</p><div class="featured__meta"><span>${esc(deadlineText(featured))}</span><span>أضفها مجانًا من المتجر الرسمي</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">احصل عليها من المتجر الرسمي ${EXT}</a></div></section>` : ''}<section class="hero"><div class="wrap"><p>${esc(BRAND.tagline)}</p><div class="stamp"><span class="dot"></span><span>آخر تحديث: ${esc(updated)} بتوقيت القاهرة</span><span class="pill">${all.filter(g=>g.kind!=='soon').length} لعبة</span><span class="pill">تحديث تلقائي كل 6 ساعات</span></div></div></section>`;
+  const hero = `${featured ? `<section class="featured"><div class="featured__eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · متاحة الآن</div><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><h2>${esc(featured.title)}</h2><p class="featured__copy">${esc(editorialFor(featured).summary)}</p><div class="featured__meta"><span>${esc(deadlineText(featured))}</span><span>أضفها مجانًا من المتجر الرسمي</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">احصل عليها من المتجر الرسمي ${EXT}</a></div></section>` : ''}<section class="hero"><div class="wrap"><h1>${esc(SEO_AR.h1)}</h1><p>${esc(SEO_AR.intro)}</p><div class="stamp"><span class="dot"></span><span>آخر تحديث: ${esc(updated)} بتوقيت القاهرة</span><span class="pill">${all.filter(g=>g.kind!=='soon').length} لعبة</span><span class="pill">تحديث تلقائي كل 6 ساعات</span></div></div></section>`;
 
   const categories = [...new Set(all.flatMap(g => g.genreLabel ? [g.genreLabel] : (g.genres || []).map(arGenre)).filter(Boolean))];
   const storeOptions = [...new Set([...all.map(g=>g.store), ...FREE_TO_PLAY.map(g=>g.store)])];
@@ -652,14 +663,14 @@ async function main() {
 
 
   const indexJsonLd = [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs(''), inLanguage: 'ar', description: SITE.tagline },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs(''), inLanguage: 'ar', description: SEO_AR.description },
     {
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'ألعاب مجانية متاحة الآن', numberOfItems: all.length,
       itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(g.page), name: g.title })),
     },
   ];
 
-  const home = layout({title:BRAND.name,description:BRAND.tagline,canonical:abs(''),body:indexBody,jsonld:indexJsonLd,langHref:abs('en/')});
+  const home = layout({title:SEO_AR.title,description:SEO_AR.description,canonical:abs(''),body:indexBody,jsonld:indexJsonLd,langHref:abs('en/')});
   const enDate = NOW.toLocaleString('en-US', { timeZone: 'Africa/Cairo', dateStyle: 'medium', timeStyle: 'short' });
   const enFeatured = featured ? `<section class="featured"><div class="featured__eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · Free now</div><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><h1>${esc(featured.title)}</h1><p class="featured__copy">${esc(EN[featured.title] || 'Check the official store page for details.')}</p><div class="featured__meta"><span>${esc(featured.kind === 'permanent' ? 'Free forever' : 'Limited-time offer')}</span><span>Get it free from the official store</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">Get it from the official store ${EXT}</a></div></section>` : '';
   const genreLabelsEn = {'ألغاز ومغامرات':'Puzzle & adventure','أكشن وقصة':'Action & story','رواية مرئية':'Visual novel','منصات وألغاز':'Platformer & puzzle','كوميديا ورواية مرئية':'Comedy & visual novel','رواية مرئية ورعب نفسي':'Visual novel & psychological horror','ملاكمة وقتال':'Boxing & fighting','مغامرة وحكاية':'Adventure & story','محاكاة ورعب':'Simulation & horror','استكشاف وألغاز':'Exploration & puzzle','رعب ورواية مرئية':'Horror visual novel','رواية مرئية ورومانسية':'Romance visual novel','كوميديا ومحاكاة':'Comedy & simulation','تصويب ورعب':'Shooter & horror','منصات واستكشاف':'Platformer & exploration','مغامرة ورعب':'Adventure & horror','تصويب وخيال علمي':'Sci-fi shooter','أكشن ومنصات':'Action platformer','مغامرة وأدوار':'Adventure & RPG','تصويب وبقاء':'Shooter & survival','مغامرة ورواية مرئية':'Adventure & visual novel','رعب وألغاز':'Horror & puzzle','أكشن ورعب':'Action & horror','استكشاف ومنصات':'Exploration & platformer','رعب':'Horror','مغامرة':'Adventure','ألغاز':'Puzzle'};
