@@ -7,6 +7,21 @@ import { enrichGames, fetchDeals, fetchFreeHubs, fetchNews } from './enrich.mjs'
 import { BRAND, editorialFor, arGenre } from './editorial.mjs';
 import { EN } from './editorial-en.mjs';
 import { SITE, STORES, esc, abs, rel, EXT, arDate, arDateTime, deadlineText, chipClass, layout, card, section } from './render.mjs';
+import { collectCatalog, usdEgpRate } from './catalog.mjs';
+
+// How many catalogue games get their own page (two files each: Arabic + English).
+const CATALOG_PAGES = Number(process.env.CATALOG_PAGES || 1200);
+const REVIEW_AR = {
+  'Overwhelmingly Positive': 'إيجابية ساحقة',
+  'Very Positive': 'إيجابية جدًا',
+  'Positive': 'إيجابية',
+  'Mostly Positive': 'إيجابية في الأغلب',
+  'Mixed': 'متباينة',
+  'Mostly Negative': 'سلبية في الأغلب',
+  'Negative': 'سلبية',
+  'Very Negative': 'سلبية جدًا',
+  'Overwhelmingly Negative': 'سلبية ساحقة',
+};
 
 
 const OUT = path.resolve('docs');
@@ -189,19 +204,236 @@ const F2P_STORE={steam:'Steam',epic:'Epic Games Store',riot:'Riot Games',hoyover
 const F2P_COVERS={'eFootball':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/header.jpg','Fortnite':'https://cdn2.unrealengine.com/16br-social-keyart-newsheader-1920x1080-7e1b15ead3d9.jpg','Counter-Strike 2':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg','VALORANT':'https://cmsassets.rgpub.io/sanity/images/dsfx7636/news_live/77689751053a9cc507696fce850e345776667f0e-2560x1440.jpg?accountingTag=VAL&w=900','League of Legends':'https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/565197caf987af4e4da307df6e2b235a28714736-837x469.jpg?accountingTag=LoL&w=900','Apex Legends':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg','Warframe':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg','Destiny 2':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1085660/header.jpg','Genshin Impact':'https://upload-static.hoyoverse.com/hk4e/upload/fb/common.jpg','Rocket League':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/3abd9ab079c8896a4762dbe34a853d89b7f704df/header_alt_assets_17.jpg?t=1791210513','Fall Guys':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1097150/header.jpg?t=1698763175','Albion Online':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/761890/ff6acbb6e6a1d9c3a64a297dc3f772bc5481835d/header.jpg?t=1788194761','PUBG: BATTLEGROUNDS':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg','Overwatch 2':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/header.jpg','Call of Duty: Warzone':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1962663/header.jpg','Path of Exile':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/238960/header.jpg','Dota 2':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg','Team Fortress 2':'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg',};
 const F2P_STORE_AR={steam:'Steam',epic:'Epic Games Store',riot:'Riot Games',hoyoverse:'HoYoverse',publisher:'الموقع الرسمي'};
 
+// ---------------------------------------------------------------- bulk catalogue
+// Games read from the stores' own free listings. They get a light page built from
+// store-listed facts only: no invented description, no invented requirements.
+
+function reviewChip(g, english = false) {
+  if (!g.reviewPercent) return '';
+  const label = english ? (g.reviewLabel || 'Reviews') : (REVIEW_AR[g.reviewLabel] || 'تقييم المستخدمين');
+  return `<span class="chip chip--ok">${esc(label)} · ${Number(g.reviewPercent).toLocaleString(english ? 'en-US' : 'ar-EG')}٪</span>`;
+}
+
+function bulkCard(g, { href = '', english = false } = {}) {
+  const s = STORES[g.store] || { short: g.store, color: '#777', name: g.store };
+  const link = href || g.url;
+  const target = href ? '' : ' target="_blank" rel="noopener"';
+  const media = g.cover
+    ? `<img src="${esc(g.cover)}" alt="" loading="lazy" width="460" height="215" referrerpolicy="no-referrer" onerror="this.remove()">`
+    : '';
+  return `<article class="cat-card">
+  <a class="cat-card__media" href="${esc(link)}"${target} tabindex="-1" aria-hidden="true">
+    <span class="deal-art"><span class="deal-art__mark">${esc(s.short)}</span><span class="deal-art__title">${esc(g.title)}</span></span>${media}
+    <span class="store" style="--c:${s.color}">${esc(s.short)}</span>
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="${esc(link)}"${target}>${esc(g.title)}</a></h3>
+    <p class="card__meta">${reviewChip(g, english)}${g.year ? `<span class="cat-year">${english ? g.year : Number(g.year).toLocaleString('ar-EG', { useGrouping: false })}</span>` : ''}</p>
+    <a class="btn btn--ghost" href="${esc(g.url)}" target="_blank" rel="noopener">${english ? 'Official store' : 'المتجر الرسمي'} ${EXT}</a>
+  </div>
+</article>`;
+}
+
+function bulkGamePage(g, related, english = false) {
+  const s = STORES[g.store] || { name: g.store, short: g.store };
+  const review = g.reviewPercent
+    ? (english
+      ? `${g.reviewLabel || 'User reviews'} · ${Number(g.reviewPercent)}% of ${Number(g.reviewCount || 0).toLocaleString('en-US')} reviews`
+      : `${REVIEW_AR[g.reviewLabel] || 'تقييم المستخدمين'} · ${Number(g.reviewPercent).toLocaleString('ar-EG')}٪ من ${Number(g.reviewCount || 0).toLocaleString('ar-EG')} تقييم`)
+    : '';
+  let releasedAr = '';
+  if (g.released) {
+    const d = new Date(g.released);
+    releasedAr = Number.isFinite(d.getTime()) ? arDate(d.toISOString()) : g.released;
+  }
+  const facts = [
+    [english ? 'Store' : 'المتجر', s.name],
+    [english ? 'Price' : 'السعر', english ? 'Free on the official store' : 'مجانية على المتجر الرسمي'],
+    ...(g.released ? [[english ? 'Released' : 'تاريخ الإصدار', english ? g.released : releasedAr]] : []),
+    ...(g.platforms && g.platforms.length ? [[english ? 'Platforms' : 'الأنظمة', g.platforms.join(english ? ', ' : '، ')]] : []),
+    ...(review ? [[english ? 'User reviews' : 'تقييم المستخدمين', review]] : []),
+  ];
+  const note = english
+    ? `${g.title} is listed at no charge on ${s.name} as of the last update. The store page is the only source for requirements, languages and current status. We do not host files or link to unofficial copies.`
+    : `${g.title} معروضة مجانًا على ${s.name} وقت آخر تحديث. صفحة المتجر هي المصدر الوحيد لمتطلبات التشغيل واللغات وحالة اللعبة. لا نستضيف ملفات ولا نربط بنسخ غير رسمية.`;
+  const body = `
+<div class="wrap">
+  <nav class="crumbs" aria-label="${english ? 'Breadcrumb' : 'مسار التنقل'}"><a href="../">${english ? 'Home' : 'الرئيسية'}</a> › <a href="${english ? '../en/catalog/' : '../catalog/'}">${english ? 'Catalogue' : 'كل الألعاب'}</a> › <span>${esc(g.title)}</span></nav>
+  <section class="gp">
+    <div class="gp__cover"><img src="${esc(g.cover)}" alt="${english ? 'Cover art for ' : 'غلاف '}${esc(g.title)}" width="960" height="540" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></div>
+    <div class="gp__content">
+      <p class="eyebrow">${esc(s.name)} · ${english ? 'Free on the store' : 'مجانية على المتجر'}</p>
+      <h1>${esc(g.title)}</h1>
+      <p class="game-summary">${esc(note)}</p>
+      <div class="cta"><a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${english ? 'Open the official store page' : 'افتح صفحة المتجر الرسمية'} ${EXT}</a></div>
+    </div>
+  </section>
+  <section class="sec"><div class="sec__head"><h2>${english ? 'Store facts' : 'بيانات من المتجر'}</h2><p class="sec__sub">${english ? 'Only what the store listing shows.' : 'ما تعرضه صفحة المتجر فقط.'}</p></div><ul class="facts facts--grid">${facts.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></section>
+  ${related.length ? `<section class="sec"><div class="sec__head"><h2>${english ? 'More free games' : 'ألعاب مجانية أخرى'}</h2></div><div class="grid">${related.map((x) => bulkCard(x, { href: `../${x.slug}/`, english })).join('\n')}</div></section>` : ''}
+</div>`;
+  const canonical = abs(`${english ? 'en/' : ''}game/${g.slug}/`);
+  return layout({
+    title: `${g.title} — ${english ? 'Download Free Games' : BRAND.name}`,
+    description: english
+      ? `${g.title}: free on ${s.name}. Store facts, review score and the direct official link.`
+      : `${g.title}: مجانية على ${s.name}. بيانات المتجر وتقييم المستخدمين ورابط رسمي مباشر.`,
+    canonical,
+    body,
+    ogImage: g.cover,
+    ogType: 'article',
+    language: english ? 'en' : 'ar',
+    direction: english ? 'ltr' : 'rtl',
+    english,
+    langHref: abs(`${english ? '' : 'en/'}game/${g.slug}/`),
+    jsonld: [{
+      '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: g.url,
+      inLanguage: 'en', applicationCategory: 'Game',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: g.url },
+    }],
+  });
+}
+
+// ------------------------------------------------------------------- deals
+function dealCard(d, fx, english = false) {
+  const rate = fx && fx.rate ? Number(fx.rate) : null;
+  const nf = (n) => Math.round(n).toLocaleString(english ? 'en-US' : 'ar-EG');
+  const cur = english ? 'EGP' : 'ج.م';
+  const prices = rate
+    ? `<p class="deal-prices"><strong class="egp">${nf(d.newPrice * rate)} ${cur}</strong><del>${nf(d.oldPrice * rate)} ${cur}</del><span class="usd" dir="ltr">US$ ${Number(d.newPrice).toFixed(2)}</span></p>`
+    : `<p class="deal-prices"><strong class="egp" dir="ltr">US$ ${Number(d.newPrice).toFixed(2)}</strong><del dir="ltr">US$ ${Number(d.oldPrice).toFixed(2)}</del></p>`;
+  return `<article class="card deal-card" data-deal-store="${esc(d.store)}" data-discount="${d.discount}" data-updated="${esc(d.updatedAt || '')}">
+  <div class="deal-card__media">
+    <span class="deal-art"><span class="deal-art__mark">${esc(d.store)}</span><span class="deal-art__title">${esc(d.title)}</span></span>
+    ${d.cover ? `<img src="${esc(d.cover)}" alt="" loading="lazy" width="460" height="215" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+  </div>
+  <div class="card__body">
+    <h3 class="card__title"><a href="${esc(d.url)}" rel="noopener" target="_blank">${esc(d.title)}</a></h3>
+    <p class="card__meta"><span class="chip chip--hot">${english ? `${d.discount}% off` : `خصم ${Number(d.discount).toLocaleString('ar-EG')}٪`}</span><span>${esc(d.store)}</span></p>
+    ${prices}
+    <a class="btn" href="${esc(d.url)}" rel="noopener" target="_blank">${english ? 'View deal' : 'شاهد العرض'}</a>
+  </div>
+</article>`;
+}
+
+function dealsSection(rows, fx, english = false) {
+  if (!rows.length) return '';
+  const rate = fx && fx.rate ? Number(fx.rate).toFixed(2) : null;
+  const sub = english
+    ? `Prices converted from USD at ${rate ? `1 USD ≈ ${rate} EGP` : 'the current rate'} · estimate, the store price is final`
+    : `الأسعار محوّلة تقديريًا من الدولار${rate ? ` بسعر ١ دولار ≈ ${rate} ج.م` : ''} · سعر المتجر هو النهائي`;
+  return `<section class="sec deals" id="deals"><div class="wrap"><div class="sec__head"><h2>${english ? 'Game deals' : 'أقوى التخفيضات'}</h2><p class="sec__sub">CheapShark · ${sub} · ${esc(english ? `${new Date(NOW).toLocaleString('en-US', { timeZone: 'Africa/Cairo', dateStyle: 'medium', timeStyle: 'short' })} Cairo time` : `${arDateTime(NOW.toISOString())} بتوقيت القاهرة`)}</p></div>
+  <div class="deal-filters"><label>${english ? 'Store' : 'المتجر'}<select id="deal-store"><option value="">${english ? 'All stores' : 'كل المتاجر'}</option>${[...new Set(rows.map((d) => d.store))].map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label><label>${english ? 'Minimum discount' : 'أقل خصم'}<select id="deal-cut"><option value="0">${english ? 'Any discount' : 'أي نسبة'}</option><option value="25">${english ? '25% or more' : '25٪ فأكثر'}</option><option value="50">${english ? '50% or more' : '50٪ فأكثر'}</option><option value="75">${english ? '75% or more' : '75٪ فأكثر'}</option></select></label><label>${english ? 'Sort' : 'الترتيب'}<select id="deal-sort"><option value="discount">${english ? 'Biggest discount' : 'أكبر خصم'}</option><option value="newest">${english ? 'Newest' : 'الأحدث'}</option></select></label></div>
+  <div class="grid deals-grid" id="deals-grid">${rows.map((d) => dealCard(d, fx, english)).join('')}</div><p class="result-count" id="deal-count">${english ? `${rows.length} deals` : `${rows.length} عرض`}</p></div></section>`;
+}
+
+// ------------------------------------------------------------------ catalogue
+const CATALOG_CLIENT = [
+  '<script>',
+  '(() => {',
+  '  const list = document.querySelector("#cat-list");',
+  '  const q = document.querySelector("#cat-q");',
+  '  const storeSel = document.querySelector("#cat-store");',
+  '  const sortSel = document.querySelector("#cat-sort");',
+  '  const more = document.querySelector("#cat-more");',
+  '  const countEl = document.querySelector("#cat-count");',
+  '  const isEn = document.documentElement.lang === "en";',
+  '  const PAGE = 60;',
+  '  const CTA = isEn ? "Official store" : "المتجر الرسمي";',
+  '  let rows = [], filtered = [], shown = 0;',
+  '  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");',
+  '  const nf = (n) => Number(n || 0).toLocaleString(isEn ? "en-US" : "ar-EG");',
+  '  const storeName = (k) => ({ steam: "Steam", gog: "GOG", itch: "itch.io" })[k] || k;',
+  '  const rowHtml = (r) => {',
+  '    const href = r.g ? "../game/" + r.g + "/" : r.u;',
+  '    const img = r.c ? \'<img src="\' + esc(r.c) + \'" alt="" loading="lazy" width="460" height="215" referrerpolicy="no-referrer" onerror="this.remove()">\' : "";',
+  '    const chips = (r.r ? \'<span class="chip chip--ok">\' + nf(r.r) + "%</span>" : "") + (r.y ? \'<span class="cat-year">\' + r.y + "</span>" : "");',
+  '    return \'<li class="cat-row"><a class="cat-row__media" href="\' + esc(href) + \'" tabindex="-1" aria-hidden="true"><span class="deal-art"><span class="deal-art__mark">\' + esc(storeName(r.s)) + "</span></span>" + img + "</a>"',
+  '      + \'<div class="cat-row__body"><a class="cat-row__title" href="\' + esc(href) + \'">\' + esc(r.t) + \'</a><p class="cat-row__meta"><span class="chip">\' + esc(storeName(r.s)) + "</span>" + chips + "</p></div>"',
+  '      + \'<a class="btn btn--ghost" href="\' + esc(r.u) + \'" target="_blank" rel="noopener">\' + CTA + "</a></li>";',
+  '  };',
+  '  const paint = (reset) => {',
+  '    if (reset) { list.innerHTML = ""; shown = 0; }',
+  '    const slice = filtered.slice(shown, shown + PAGE);',
+  '    list.insertAdjacentHTML("beforeend", slice.map(rowHtml).join(""));',
+  '    shown += slice.length;',
+  '    more.hidden = shown >= filtered.length;',
+  '    countEl.textContent = (isEn ? nf(shown) + " of " + nf(filtered.length) + " games" : nf(shown) + " من " + nf(filtered.length) + " لعبة");',
+  '  };',
+  '  const apply = () => {',
+  '    const term = (q.value || "").trim().toLowerCase();',
+  '    const st = storeSel.value;',
+  '    filtered = rows.filter((r) => (!term || r.t.toLowerCase().indexOf(term) >= 0) && (!st || r.s === st));',
+  '    const mode = sortSel.value;',
+  '    filtered.sort((a, b) => mode === "name" ? a.t.localeCompare(b.t) : mode === "new" ? (b.y || 0) - (a.y || 0) : (b.n || 0) - (a.n || 0));',
+  '    paint(true);',
+  '  };',
+  '  q.addEventListener("input", apply);',
+  '  storeSel.addEventListener("change", apply);',
+  '  sortSel.addEventListener("change", apply);',
+  '  more.addEventListener("click", () => paint(false));',
+  '  fetch("../data/catalog.json").then((r) => r.json()).then((d) => {',
+  '    rows = d.games || [];',
+  '    const stores = [...new Set(rows.map((r) => r.s))];',
+  '    storeSel.innerHTML = \'<option value="">\' + (isEn ? "All stores" : "كل المتاجر") + "</option>" + stores.map((s) => \'<option value="\' + esc(s) + \'">\' + esc(storeName(s)) + "</option>").join("");',
+  '    apply();',
+  '  }).catch(() => { countEl.textContent = isEn ? "The catalogue could not be loaded. Reload the page." : "تعذر تحميل الكتالوج. أعد تحميل الصفحة."; });',
+  '})();',
+  '</script>',
+].join('\n');
+
+function catalogPage({ english = false, total = 0 } = {}) {
+  const n = Number(total).toLocaleString(english ? 'en-US' : 'ar-EG');
+  const body = `<section class="sec"><div class="wrap">
+  <div class="sec__head"><h1>${english ? 'All free games' : 'كل الألعاب المجانية'}</h1>
+  <p class="sec__sub">${english
+    ? `${n} games listed free on Steam, GOG and itch.io as of the last update. Search, filter by store, open the official page.`
+    : `${n} لعبة مسجلة مجانًا على Steam وGOG وitch.io وقت آخر تحديث. ابحث، فلتر بالمتجر، وافتح الصفحة الرسمية.`}</p></div>
+  <div class="cat-controls">
+    <label class="search-field">${english ? 'Search' : 'بحث'}<div class="search-row"><input id="cat-q" type="search" placeholder="${english ? 'Game name' : 'اسم اللعبة'}" autocomplete="off"></div></label>
+    <label>${english ? 'Store' : 'المتجر'}<select id="cat-store"><option value="">${english ? 'All stores' : 'كل المتاجر'}</option></select></label>
+    <label>${english ? 'Sort' : 'الترتيب'}<select id="cat-sort"><option value="reviews">${english ? 'Most reviewed' : 'الأكثر تقييمًا'}</option><option value="new">${english ? 'Newest' : 'الأحدث'}</option><option value="name">${english ? 'Name' : 'الاسم'}</option></select></label>
+  </div>
+  <p class="result-count" id="cat-count" aria-live="polite"></p>
+  <ul class="cat-list" id="cat-list"></ul>
+  <p class="sec__more"><button class="btn" id="cat-more" type="button" hidden>${english ? 'Show more' : 'شوف المزيد'}</button></p>
+  <p class="note">${english
+    ? 'Every entry links to the store’s own page. We do not host game files and do not link to unofficial copies. Prices are zero on the store at the time of the last update.'
+    : 'كل لعبة هنا مربوطة بصفحة متجرها الرسمية. لا نستضيف ملفات ولا نربط بنسخ غير رسمية. السعر صفر على المتجر وقت آخر تحديث.'}</p>
+</div></section>${CATALOG_CLIENT}`;
+  return layout({
+    title: `${english ? 'All free games' : 'كل الألعاب المجانية'} — ${english ? 'Download Free Games' : BRAND.name}`,
+    description: english
+      ? `Browse ${n} PC games listed free on official stores. Search by name, filter by store.`
+      : `${n} لعبة كمبيوتر مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.`,
+    canonical: abs(english ? 'en/catalog/' : 'catalog/'),
+    body,
+    language: english ? 'en' : 'ar',
+    direction: english ? 'ltr' : 'rtl',
+    english,
+    langHref: abs(english ? 'catalog/' : 'en/catalog/'),
+  });
+}
+
 async function main() {
   let prev = [];
   try {
     prev = JSON.parse(await fs.readFile(path.join(OUT, 'data/games.json'), 'utf8')).games || [];
   } catch {}
   const data = await collect();
-  const previousDeals = (()=>{try{return JSON.parse(fsSync.readFileSync(path.join(OUT,'data/deals.json'),'utf8')).deals||[]}catch{return[]}})();
-  const deals = await fetchDeals();
+  const previousDealsFile = (()=>{try{return JSON.parse(fsSync.readFileSync(path.join(OUT,'data/deals.json'),'utf8'))}catch{return{}}})();
+  const previousDeals = previousDealsFile.deals||[];
+  const deals = await fetchDeals({ pages: Number(process.env.DEAL_PAGES || 3) });
   const dealRows = deals.length ? deals : previousDeals.filter(d=>!d.endsAt||new Date(d.endsAt)>NOW);
+  const fx = await usdEgpRate(previousDealsFile.fx || null);
   const hubs = await fetchFreeHubs();
   let previousNews=[]; try { previousNews=JSON.parse(await fs.readFile(path.join(OUT,'data/news.json'),'utf8')).feeds||[]; } catch {}
-  const newsSnapshot=await fetchNews(previousNews);
+  const newsSnapshot=await fetchNews(previousNews, { maxTranslate: Number(process.env.NEWS_TRANSLATE_MAX || 48) });
   const newsItems=newsSnapshot.feeds.flatMap(f=>f.items).sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));
+  const catalogData = await collectCatalog({
+    steamPages: Number(process.env.STEAM_PAGES || 45),
+    itchPages: Number(process.env.ITCH_PAGES || 15),
+    gogPages: Number(process.env.GOG_PAGES || 8),
+  });
   const all = [];
   const seen = new Set();
   const push = (g) => {
@@ -226,6 +458,25 @@ async function main() {
 
   const enriched = await enrichGames(all, prev);
   all.splice(0, all.length, ...enriched);
+
+  // Bulk catalogue: every game the stores list as free, minus what the curated set already covers.
+  const catalogGames = [];
+  {
+    const seenUrl = new Set(all.map((g) => g.url));
+    const seenSlug = new Set(all.map((g) => g.slug));
+    for (const g of [...catalogData.steam.items, ...catalogData.gog.items, ...catalogData.itch.items]) {
+      if (!g.title || !g.url || seenUrl.has(g.url)) continue;
+      seenUrl.add(g.url);
+      const base = `${g.store}-${slugify(g.title)}`;
+      let slug = base, i = 2;
+      while (seenSlug.has(slug)) slug = `${base}-${i++}`;
+      seenSlug.add(slug);
+      catalogGames.push({ ...g, slug, page: `game/${slug}/` });
+    }
+    catalogGames.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
+  }
+  const pageGames = catalogGames.slice(0, CATALOG_PAGES);
+  const pageSlugs = new Set(pageGames.map((g) => g.slug));
   const nowGames = all.filter((g) => g.kind === 'claim');
   const soon = all.filter((g) => g.kind === 'soon');
   const forever = all.filter((g) => g.kind === 'permanent');
@@ -270,7 +521,9 @@ async function main() {
   const f2pSection = `<section class="sec" id="free-to-play"><div class="wrap"><div class="sec__head"><h2>مجاني للعب</h2><p class="sec__sub">ألعاب مجانية للتنزيل واللعب، وقد تتضمن مشتريات اختيارية داخل اللعبة. ليست عروض احتفاظ مجانية.</p></div><div class="grid">${f2pCards}</div></div></section>`;
 
 
-  const indexBody = hero + filters + (dealRows.length ? `<section class="sec deals" id="deals"><div class="wrap"><div class="sec__head"><h2>أقوى التخفيضات</h2><p class="sec__sub">CheapShark · أسعار بالدولار الأمريكي · آخر قراءة: ${esc(arDateTime(NOW.toISOString()))}</p></div><div class="deal-filters"><label>المتجر<select id="deal-store"><option value="">كل المتاجر</option>${[...new Set(dealRows.map(d=>d.store))].map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label><label>أقل خصم<select id="deal-cut"><option value="0">أي نسبة</option><option value="25">25٪ فأكثر</option><option value="50">50٪ فأكثر</option><option value="75">75٪ فأكثر</option></select></label><label>الترتيب<select id="deal-sort"><option value="discount">أكبر خصم</option><option value="newest">الأحدث</option></select></label></div><div class="grid deals-grid" id="deals-grid">${dealRows.map(d=>`<article class="card deal-card" data-deal-store="${esc(d.store)}" data-discount="${d.discount}" data-updated="${esc(d.updatedAt||'')}"><div class="card__body"><h3 class="card__title">${esc(d.title)}</h3><p class="card__meta"><span class="chip chip--hot">خصم ${Number(d.discount).toLocaleString('ar-EG')}٪</span><span>${esc(d.store)}</span></p><p class="deal-prices"><del>${`$${Number(d.oldPrice).toFixed(2)}`}</del> <strong>${`$${Number(d.newPrice).toFixed(2)}`}</strong></p><a class="btn" href="${esc(d.url)}" rel="noopener" target="_blank">شاهد العرض</a></div></article>`).join('')}</div><p class="result-count" id="deal-count">${dealRows.length} عرض</p></div></section>` : '') + listSections + permanentSection + f2pSection + catalog + faqMarkup + code + dealScript + (hubs.length ? `<section class="sec hubs"><div class="wrap"><div class="sec__head"><h2>مصادر رسمية أخرى</h2><p class="sec__sub">صفحات المتاجر، لا تعني أن الألعاب متاحة مجانًا دون شروط.</p></div><div class="grid">${hubs.map(h=>`<article class="card"><div class="card__body"><h3>${esc(h.title)}</h3><p>تحقق من شروط التوفر في بلدك وحسابك.</p><a class="btn btn--ghost" href="${esc(h.url)}" target="_blank" rel="noopener">زيارة المتجر الرسمي</a></div></article>`).join('')}</div></div></section>` : '');
+  const catalogPromo = `<section class="sec" id="all-games"><div class="wrap"><div class="sec__head"><h2>كل الألعاب المجانية</h2><p class="sec__sub">${Number(catalogGames.length).toLocaleString('ar-EG')} لعبة مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر والتقييم.</p></div><div class="grid">${pageGames.slice(0, 12).map((g) => bulkCard(g, { href: g.page })).join('\n')}</div><p class="sec__more"><a class="btn" href="${rel('catalog/')}">افتح كل الألعاب (${Number(catalogGames.length).toLocaleString('ar-EG')})</a></p></div></section>`;
+  const hubsSection = hubs.length ? `<section class="sec hubs"><div class="wrap"><div class="sec__head"><h2>مصادر رسمية أخرى</h2><p class="sec__sub">صفحات المتاجر، لا تعني أن الألعاب متاحة مجانًا دون شروط.</p></div><div class="grid">${hubs.map(h=>`<article class="card"><div class="card__body"><h3>${esc(h.title)}</h3><p>تحقق من شروط التوفر في بلدك وحسابك.</p><a class="btn btn--ghost" href="${esc(h.url)}" target="_blank" rel="noopener">زيارة المتجر الرسمي</a></div></article>`).join('')}</div></div></section>` : '';
+  const indexBody = hero + filters + dealsSection(dealRows.slice(0, 45), fx) + listSections + permanentSection + f2pSection + catalogPromo + catalog + faqMarkup + code + dealScript + hubsSection;
 
 
   const indexJsonLd = [
@@ -286,7 +539,7 @@ async function main() {
   const enFeatured = featured ? `<section class="featured"><div class="featured__eyebrow">${esc(STORES[featured.store]?.name || featured.store)} · Free now</div><img class="featured__art" src="${esc(featured.cover || '')}" alt="" onerror="this.remove()"><div class="featured__shade"></div><div class="featured__inner"><h1>${esc(featured.title)}</h1><p class="featured__copy">${esc(EN[featured.title] || 'Check the official store page for details.')}</p><div class="featured__meta"><span>${esc(featured.kind === 'permanent' ? 'Free forever' : 'Limited-time offer')}</span><span>Get it free from the official store</span></div><a class="btn" href="${esc(featured.url)}" rel="noopener" target="_blank">Get it from the official store ${EXT}</a></div></section>` : '';
   const genreLabelsEn = {'ألغاز ومغامرات':'Puzzle & adventure','أكشن وقصة':'Action & story','رواية مرئية':'Visual novel','منصات وألغاز':'Platformer & puzzle','كوميديا ورواية مرئية':'Comedy & visual novel','رواية مرئية ورعب نفسي':'Visual novel & psychological horror','ملاكمة وقتال':'Boxing & fighting','مغامرة وحكاية':'Adventure & story','محاكاة ورعب':'Simulation & horror','استكشاف وألغاز':'Exploration & puzzle','رعب ورواية مرئية':'Horror visual novel','رواية مرئية ورومانسية':'Romance visual novel','كوميديا ومحاكاة':'Comedy & simulation','تصويب ورعب':'Shooter & horror','منصات واستكشاف':'Platformer & exploration','مغامرة ورعب':'Adventure & horror','تصويب وخيال علمي':'Sci-fi shooter','أكشن ومنصات':'Action platformer','مغامرة وأدوار':'Adventure & RPG','تصويب وبقاء':'Shooter & survival','مغامرة ورواية مرئية':'Adventure & visual novel','رعب وألغاز':'Horror & puzzle','أكشن ورعب':'Action & horror','استكشاف ومنصات':'Exploration & platformer','رعب':'Horror','مغامرة':'Adventure','ألغاز':'Puzzle'};
   const enFilters = `<section class="finder" aria-label="Search and filters"><div class="wrap"><div class="finder__heading"><h2>Find a game</h2><p>Search by title or filter by store, genre, size and play mode.</p></div><div class="filter-grid"><label class="search-field">Game<div class="search-row"><input id="game-search" type="search" placeholder="Game title or genre" autocomplete="off"><button id="game-search-button" class="btn" type="button">Search</button></div></label><label>Store<select id="filter-store"><option value="">All stores</option>${storeOptions.map(x=>`<option value="${esc(x)}">${esc(storeLabel(x))}</option>`).join('')}</select></label><label>Genre<select id="filter-genre"><option value="">All genres</option>${categories.map(x=>`<option value="${esc(genreLabelsEn[x] || 'Other')}" data-key="${esc(x)}">${esc(genreLabelsEn[x] || 'Other')}</option>`).join('')}</select></label><label>Size<select id="filter-size"><option value="">Any size</option><option value="small">Under 1 GB</option><option value="medium">1–10 GB</option><option value="large">Over 10 GB</option><option value="unknown">Unknown</option></select></label><label>Play mode<select id="filter-mode"><option value="">Any mode</option><option value="offline">Offline</option><option value="online">Online</option><option value="both">Single & multiplayer</option><option value="unknown">Unspecified</option></select></label><label>Sort<select id="sort-games"><option value="default">Default</option><option value="rating">Top rated</option><option value="popularity">Most rated</option></select></label></div><p id="result-count" class="result-count" aria-live="polite"></p></div></section>`;
-  const enDeal = false && dealRows.length ? `<section class="sec deals" id="deals"><div class="wrap"><div class="sec__head"><h2>Game deals</h2><p class="sec__sub">CheapShark · USD · Updated ${esc(enDate)} Cairo time</p></div><div class="deal-filters"><label>Store<select id="deal-store"><option value="">All stores</option>${[...new Set(dealRows.map(d=>d.store))].map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label><label>Minimum discount<select id="deal-cut"><option value="0">Any discount</option><option value="25">25% or more</option><option value="50">50% or more</option><option value="75">75% or more</option></select></label><label>Sort<select id="deal-sort"><option value="discount">Biggest discount</option><option value="newest">Newest</option></select></label></div><div class="grid deals-grid" id="deals-grid">${dealRows.map(d=>`<article class="card deal-card" data-deal-store="${esc(d.store)}" data-discount="${d.discount}" data-updated="${esc(d.updatedAt||'')}"><div class="card__body"><h3 class="card__title">${esc(d.title)}</h3><p class="card__meta"><span class="chip chip--hot">${d.discount}% off</span><span>${esc(d.store)}</span></p><p class="deal-prices"><del>$${Number(d.oldPrice).toFixed(2)}</del> <strong>$${Number(d.newPrice).toFixed(2)}</strong></p><a class="btn" href="${esc(d.url)}" rel="noopener" target="_blank">View deal</a></div></article>`).join('')}</div><p class="result-count" id="deal-count">${dealRows.length} deals</p></div></section>` : '';
+  const enDeal = dealsSection(dealRows.slice(0, 45), fx, true);
   const enCatalog = `<section class="sec" id="catalog"><div class="wrap"><div class="sec__head"><h2>All games</h2><p class="sec__sub">Concise game pages with direct official-store links.</p></div><div class="grid" id="games-grid">${all.map(g=>card(g,0,true)).join('\n')}</div><p id="no-results" class="empty" hidden>No catalog matches. Check the Free to play section below for the matching title.</p></div></section>`;
   const enHero = enFeatured + `<section class="hero"><div class="wrap"><p>Free games to download for PC from official stores.</p><div class="stamp"><span class="dot"></span><span>Updated ${esc(enDate)} Cairo time</span><span class="pill">${all.length} games</span><span class="pill">Refreshes every 6 hours</span></div></div></section>`;
   const enSections = section({id:'now',title:'Free now',sub:`Limited-time offers · Updated ${enDate} Cairo time`,games:[...nowGames,...soon],shelf:true,english:true}) + section({id:'forever',title:'Free forever',sub:'Games that are permanently free',games:forever,shelf:true,english:true});
@@ -303,12 +556,12 @@ async function main() {
   const truncateWords=(text,max=220)=>{const clean=String(text||'').replace(/\s+/g,' ').trim();if(clean.length<=max)return clean;const boundary=clean.lastIndexOf(' ',max);if(boundary<=0)return '…';return `${clean.slice(0,boundary).trimEnd()}…`;};
   const newsMarkup = (english=false) => {
     const arabicOutlets=new Set(['True Gaming','IGN Middle East']);
-    const newsCard=x=>`<article class="card news-card">${x.image?`<div class="card__media news-card__media"><img src="${esc(x.image)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')"></div>`:`<div class="card__media news-card__media placeholder"><span class="news-placeholder__mark">${esc(x.outlet)}</span><span class="news-placeholder">${english?'Summary':'ملخّص'}</span></div>`}<div class="card__body"><p class="card__meta"><span class="chip">${esc(x.outlet)}</span><time datetime="${esc(x.publishedAt)}">${new Date(x.publishedAt).toLocaleString(english?'en-US':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short',numberingSystem:english?'latn':'arab'})}</time></p><h2 class="card__title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></h2><p>${esc(truncateWords(x.summary,220))}</p><a class="btn btn--ghost" href="${esc(x.link)}" target="_blank" rel="noopener">${english?'Read at source':'اقرأ في المصدر'} ${EXT}</a></div></article>`;
+    const newsCard=x=>{const useAr=!english&&x.titleAr;const cardTitle=useAr?x.titleAr:x.title;const cardSummary=useAr?(x.summaryAr||x.summary):x.summary;return `<article class="card news-card">${x.image?`<div class="card__media news-card__media"><img src="${esc(x.image)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')"></div>`:`<div class="card__media news-card__media placeholder"><span class="news-placeholder__mark">${esc(x.outlet)}</span><span class="news-placeholder">${english?'Summary':'ملخّص'}</span></div>`}<div class="card__body"><p class="card__meta"><span class="chip">${esc(x.outlet)}</span>${useAr?'<span class="chip chip--soon">مترجم آليًا</span>':''}<time datetime="${esc(x.publishedAt)}">${new Date(x.publishedAt).toLocaleString(english?'en-US':'ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short',numberingSystem:english?'latn':'arab'})}</time></p><h2 class="card__title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(cardTitle)}</a></h2>${useAr?`<p class="news-orig" dir="ltr" lang="en">${esc(x.title)}</p>`:''}<p>${esc(truncateWords(cardSummary,220))}</p><a class="btn btn--ghost" href="${esc(x.link)}" target="_blank" rel="noopener">${english?'Read at source':'اقرأ في المصدر'} ${EXT}</a></div></article>`};
     const arabicItems=newsItems.filter(x=>arabicOutlets.has(x.outlet)).map(newsCard).join('');
     const globalItems=newsItems.filter(x=>!arabicOutlets.has(x.outlet)).map(newsCard).join('');
     const title=english?'Gaming news':'أخبار الألعاب'; const date=english?'Updated':'آخر تحديث';
     const arabicBlock=english?'Arabic outlets':'من مواقع عربية';
-    const globalBlock=english?'International outlets (English)':'من مواقع عالمية (بالإنجليزية)';
+    const globalBlock=english?'International outlets (English)':'من مواقع عالمية (مترجمة للعربية)';
     const groups=english
       ? `<section class="news-group"><h2>${globalBlock}</h2><div class="grid news-grid">${globalItems}</div></section><section class="news-group"><h2>${arabicBlock}</h2><div class="grid news-grid">${arabicItems}</div></section>`
       : `<section class="news-group"><h2>${arabicBlock}</h2><div class="grid news-grid">${arabicItems}</div></section><section class="news-group"><h2>${globalBlock}</h2><div class="grid news-grid">${globalItems}</div></section>`;
@@ -322,6 +575,28 @@ async function main() {
     files.set(`en/game/${g.slug}/index.html`, gamePage(g, related, true));
   }
   for (const g of GUIDES) files.set(`guides/${g.slug}/index.html`, guidePage(g, GUIDES));
+  pageGames.forEach((g, idx) => {
+    const related = [pageGames[idx + 1], pageGames[idx + 2], pageGames[idx + 3]].filter(Boolean);
+    files.set(`game/${g.slug}/index.html`, bulkGamePage(g, related));
+    files.set(`en/game/${g.slug}/index.html`, bulkGamePage(g, related, true));
+  });
+  files.set('catalog/index.html', catalogPage({ total: catalogGames.length }));
+  files.set('en/catalog/index.html', catalogPage({ english: true, total: catalogGames.length }));
+  files.set('deals/index.html', layout({
+    title: `عروض وتخفيضات الألعاب | ${SITE.name}`,
+    description: 'أقوى تخفيضات الألعاب على Steam وGOG وEpic Games Store بأسعار محوّلة تقديريًا إلى الجنيه المصري.',
+    canonical: abs('deals/'),
+    body: `<div class="wrap"><nav class="crumbs" aria-label="مسار التنقل"><a href="${rel('')}">الرئيسية</a> › <span>العروض</span></nav><div class="prose" style="padding:18px 0"><h1>عروض وتخفيضات الألعاب</h1><p>${Number(dealRows.length).toLocaleString('ar-EG')} عرض من المتاجر الرسمية، مرتّبة بأكبر خصم. الأسعار محوّلة تقديريًا إلى الجنيه المصري، وسعر المتجر هو النهائي.</p></div></div>` + dealsSection(dealRows, fx) + dealScript,
+    langHref: abs('en/deals/'),
+  }));
+  files.set('en/deals/index.html', layout({
+    title: 'Game deals',
+    description: 'Current game discounts on Steam, GOG and Epic Games Store, with an estimated EGP price.',
+    canonical: abs('en/deals/'),
+    language: 'en', direction: 'ltr', english: true,
+    body: `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> › <span>Deals</span></nav><div class="prose" style="padding:18px 0"><h1>Game deals</h1><p>${dealRows.length} current discounts from official stores, sorted by the biggest cut.</p></div></div>` + dealsSection(dealRows, fx, true) + dealScript,
+    langHref: abs('deals/'),
+  }));
 
   files.set('guides/index.html', layout({
     title: `أدلة الحصول على الألعاب المجانية | ${SITE.name}`,
@@ -354,16 +629,18 @@ async function main() {
     body: `<div class="wrap" style="padding:60px 0"><h1>الصفحة غير موجودة</h1><p>قد يكون العرض انتهى وأُزيلت صفحته. عد إلى <a href="${rel('')}">قائمة الألعاب المجانية</a>.</p></div>`,
   }));
 
-  const urls = [['', '1.0', 'hourly'], ['guides/', '0.6', 'weekly'], ['about/', '0.4', 'monthly']]
+  const urls = [['', '1.0', 'hourly'], ['catalog/', '0.9', 'daily'], ['en/catalog/', '0.9', 'daily'], ['deals/', '0.7', 'hourly'], ['en/deals/', '0.7', 'hourly'], ['guides/', '0.6', 'weekly'], ['about/', '0.4', 'monthly']]
     .concat(GUIDES.map((g) => [`guides/${g.slug}/`, '0.6', 'weekly']))
-    .concat(all.flatMap((g) => [[`game/${g.slug}/`, '0.8', 'daily'], [`en/game/${g.slug}/`, '0.8', 'daily']]), [['news/','0.7','hourly'],['en/news/','0.7','hourly'],['en/','1.0','hourly']]);
+    .concat(all.flatMap((g) => [[`game/${g.slug}/`, '0.8', 'daily'], [`en/game/${g.slug}/`, '0.8', 'daily']]))
+    .concat(pageGames.flatMap((g) => [[`game/${g.slug}/`, '0.6', 'weekly'], [`en/game/${g.slug}/`, '0.6', 'weekly']]), [['news/','0.7','hourly'],['en/news/','0.7','hourly'],['en/','1.0','hourly']]);
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString().slice(0, 10)}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n')}
 </urlset>`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
-  files.set('data/news.json', JSON.stringify({updatedAt:NOW.toISOString(),feeds:newsSnapshot.feeds,feedErrors:newsSnapshot.errors},null,1));
-  files.set('data/deals.json', JSON.stringify({ updatedAt: NOW.toISOString(), deals: dealRows }, null, 1));
+  files.set('data/news.json', JSON.stringify({updatedAt:NOW.toISOString(),feeds:newsSnapshot.feeds,feedErrors:newsSnapshot.errors,translation:newsSnapshot.translation},null,1));
+  files.set('data/deals.json', JSON.stringify({ updatedAt: NOW.toISOString(), fx, deals: dealRows }, null, 1));
+  files.set('data/catalog.json', JSON.stringify({ updatedAt: NOW.toISOString(), count: catalogGames.length, games: catalogGames.map((g) => ({ t: g.title, s: g.store, c: g.cover || '', r: g.reviewPercent || 0, n: g.reviewCount || 0, y: g.year || 0, u: g.url, g: pageSlugs.has(g.slug) ? g.slug : '' })) }));
   files.set('data/games.json', JSON.stringify({ updatedAt: NOW.toISOString(), games: all, errors: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.error || null])) }, null, 1));
 
   await fs.rm(OUT, { recursive: true, force: true });
@@ -380,7 +657,8 @@ ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString()
   await fs.writeFile(path.join(OUT, '.nojekyll'), '');
   // Search Console HTML verification file: must survive every rebuild.
   await fs.writeFile(path.join(OUT, 'google0039c70bc75e616c.html'), 'google-site-verification: google0039c70bc75e616c.html\n');
-  console.log(`built ${files.size} files | now=${nowGames.length} soon=${soon.length} forever=${forever.length} total=${all.length}`);
+  console.log(`built ${files.size} files | now=${nowGames.length} soon=${soon.length} forever=${forever.length} curated=${all.length} catalog=${catalogGames.length} pages=${pageGames.length*2} deals=${dealRows.length} newsTranslated=${newsSnapshot.translation?.items ?? 0} fx=${fx?.rate ?? 'n/a'}`);
+  for (const e of catalogData.errors) console.log('CATALOG SOURCE ERROR', e);
   for (const [k, v] of Object.entries(data)) if (v.error) console.log('SOURCE ERROR', k, v.error);
 }
 main().catch((e) => { console.error('BUILD FAILED', e); process.exit(1); });

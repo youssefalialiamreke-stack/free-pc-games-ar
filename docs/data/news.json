@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T04:41:55.245Z",
+ "updatedAt": "2026-12-07T15:23:52.626Z",
  "feeds": [
   {
    "outlet": "IGN",
@@ -7,12 +7,69 @@
    "items": [
     {
      "outlet": "IGN",
+     "title": "Best Buy Kicks Off 12 Days of Gaming Event Sale With Assassin’s Creed Black Flag Resynced for $30",
+     "link": "https://www.ign.com/articles/best-buy-kicks-off-12-days-of-gaming-event-sale-with-assassins-creed-black-flag-resynced-for-30",
+     "publishedAt": "2026-12-07T14:46:28.000Z",
+     "summary": "Best Buy has kicked off its 12 Days of Gaming sale event, which features Assassin’s Creed Black Flag Resynced on sale for $30 across PS5 and Xbox Series X. The deal is only available through today, though.",
+     "image": "https://assets-prd.ignimgs.com/2026/07/07/assassinscreedblackflagresynced-review-blogroll-1783462366214.jpg",
+     "lang": "en",
+     "titleAr": "تبدأ Best Buy مبيعات حدث الألعاب لمدة 12 يومًا مع إعادة مزامنة Assassin's Creed Black Flag مقابل 30 دولارًا",
+     "summaryAr": "بدأت Best Buy حدث البيع لمدة 12 يومًا من الألعاب، والذي يعرض Assassin’s Creed Black Flag Resynced للبيع مقابل 30 دولارًا عبر PS5 وXbox Series X. لكن الصفقة متاحة حتى اليوم فقط."
+    },
+    {
+     "outlet": "IGN",
+     "title": "December's Holiday Sales Kick Off With Steep Discounts on 2026 Video Games and More",
+     "link": "https://www.ign.com/articles/december-video-game-deals-holiday-sales-ps5-switch-2-xbox",
+     "publishedAt": "2026-12-07T14:21:18.000Z",
+     "summary": "December's Holiday sales have started, and there's a whole bunch of great video games, consoles, and controllers discounted right now.",
+     "image": "https://assets-prd.ignimgs.com/2026/12/07/best-video-game-deals-today-ign-dec-7-1796653120330.png",
+     "lang": "en",
+     "titleAr": "تبدأ مبيعات العطلات لشهر ديسمبر بخصومات كبيرة على ألعاب الفيديو لعام 2026 والمزيد",
+     "summaryAr": "بدأت مبيعات العطلات لشهر ديسمبر، وهناك مجموعة كاملة من ألعاب الفيديو ووحدات التحكم ووحدات التحكم الرائعة بسعر مخفض الآن."
+    },
+    {
+     "outlet": "IGN",
+     "title": "What to Expect from The Game Awards 2026",
+     "link": "https://www.ign.com/articles/what-to-expect-from-the-game-awards-2026",
+     "publishedAt": "2026-12-07T12:05:04.000Z",
+     "summary": "What new game reveals, announcements, and trailers might we see on December 10? Here's what to expect at The Game Awards 2026.",
+     "image": "https://assets-prd.ignimgs.com/2026/12/07/tga-2026-expect-blog-1796644538623.jpg",
+     "lang": "en",
+     "titleAr": "ما يمكن توقعه من جوائز اللعبة 2026",
+     "summaryAr": "ما هي الألعاب الجديدة التي تكشف عنها والإعلانات والعروض الترويجية التي قد نراها في 10 ديسمبر؟ إليك ما يمكن توقعه في The Game Awards 2026."
+    },
+    {
+     "outlet": "IGN",
+     "title": "Amazon Restocks Pokémon TCG: 30th Celebration Mini Tins, But There's a Catch",
+     "link": "https://www.ign.com/articles/pokemon-tcg-30th-celebration-mini-tins-amazon-restock",
+     "publishedAt": "2026-12-07T11:19:57.000Z",
+     "summary": "Amazon has restocked Pokémon TCG: 30th Celebration Mini Tins for $22.25, down from $29.99, though beware, buyers will receive one of 10 designs at random.",
+     "image": "https://assets-prd.ignimgs.com/2026/12/07/pokemon-tcg-30th-tins-ign-1796642383714.png",
+     "lang": "en",
+     "titleAr": "أمازون تعيد تخزين Pokémon TCG: علب الاحتفال الثلاثين الصغيرة، ولكن هناك مشكلة",
+     "summaryAr": "أعادت أمازون تخزين Pokémon TCG: 30th Celebration Mini Tins مقابل 22.25 دولارًا، بانخفاض عن 29.99 دولارًا، على الرغم من الحذر، سيحصل المشترون على واحد من 10 تصميمات بشكل عشوائي."
+    },
+    {
+     "outlet": "IGN",
+     "title": "Switch 2 Consoles Down to $459 at Woot, But the Deal Ends Today",
+     "link": "https://www.ign.com/articles/switch-2-consoles-down-to-459-at-woot-but-the-deal-ends-today",
+     "publishedAt": "2026-12-07T10:42:00.000Z",
+     "summary": "Nintendo Switch 2 consoles are $40 off in a limited time sale at Woot. This deal will expire at 11:58 CT on December 7.",
+     "image": "https://assets-prd.ignimgs.com/2026/07/21/best-switch-2-deal-before-september-price-hike-ign-2026-1778239120054-1784625798675.png",
+     "lang": "en",
+     "titleAr": "قم بتبديل وحدتي التحكم إلى 459 دولارًا في Woot، لكن الصفقة تنتهي اليوم",
+     "summaryAr": "تتوفر خصم 40 دولارًا على وحدات تحكم Nintendo Switch 2 في فترة بيع محدودة في Woot. ستنتهي هذه الصفقة عند الساعة 11:58 بالتوقيت المركزي يوم 7 ديسمبر."
+    },
+    {
+     "outlet": "IGN",
      "title": "Halo Co-Creator Marcus Lehto Says He's Open to Helping Methodical Games With the Franchise's Next Chapter",
      "link": "https://www.ign.com/articles/halo-co-creator-marcus-lehto-says-hes-open-to-helping-methodical-games-with-the-franchises-next-chapter",
      "publishedAt": "2026-12-07T03:51:13.000Z",
      "summary": "The next Halo game is being overseen by Xbox and Activision's Methodical Games, and franchise co-creator Marcus Lehto said he's willing to lend a hand if it wants the help.",
      "image": "https://assets-prd.ignimgs.com/2026/09/29/assets-2026-06-1780857686-3b-hce-energy-sword-no-logo-3840x2180-1790710842204.png",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "يقول ماركوس ليتو، أحد مؤسسي لعبة Halo، إنه منفتح على مساعدة الألعاب المنهجية في الفصل التالي من السلسلة",
+     "summaryAr": "يتم الإشراف على لعبة Halo التالية بواسطة Xbox و Activision's Methodical Games، وقال ماركوس ليتو، منشئ الامتياز المشارك، إنه على استعداد لتقديم المساعدة إذا أراد المساعدة."
     },
     {
      "outlet": "IGN",
@@ -21,7 +78,9 @@
      "publishedAt": "2026-12-06T22:14:21.000Z",
      "summary": "A terminally ill Skyrim fan was worried they wouldn't make it to the launch of The Elder Scrolls 6: Sentinel, so Bethesda flew them out to play it early.",
      "image": "https://assets-prd.ignimgs.com/2026/12/06/bethesda-helps-terminally-ill-fan-1796595102179.png",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "Bethesda تدعو Sick Fan للعب لعبة The Elder Scrolls 6: Sentinel مبكرًا بعد أن كانوا يخشون عدم إمكانية إطلاقها",
+     "summaryAr": "كان أحد مشجعي Skyrim المصابين بمرض عضال يشعر بالقلق من أنهم لن يتمكنوا من الوصول إلى إطلاق The Elder Scrolls 6: Sentinel، لذلك نقلتهم Bethesda للعبها مبكرًا."
     },
     {
      "outlet": "IGN",
@@ -30,7 +89,9 @@
      "publishedAt": "2026-12-06T19:51:16.000Z",
      "summary": "Although Black Friday and Cyber Monday have passed, you can still find plenty of great deals this weekend. Today, you can save big on Pragmata, AirPods Pro 3, Onimusha: Way of the Sword, Metaphor: ReFantazio, and more. Check out our top picks for Sunday, December 6, below. Onimusha: Way of the Sword for $54.99 Onimusha: Way of the Sword is $54.99 at Amazon. This excellent action game has everything you'd want from a new Onimusha entry, with Miyamoto Musashi serving as a brilliant protagonist for this next chapter of the storied series. Way of the Sword earned a rare 10/10 in our review , where we called it \"an incredible action game with an excellent story to match\". Apple AirPods Pro 3 for $149.99 AirPods Pro 3 are some of the best wireless earbuds you can get right now, and Amazon has these on sale for $100 off today. I continue to be impressed by the noise cancellation on my launch pair, and the sound overall is very good. Plus, there's no beating the easy transfer between my iPhone and Macbook. Resident Evil 7 Gold Edition for $12.99 There is not much better in the gaming deals world than seeing one of the best horror games in recent memory available for $12.99. Physical PS5…",
      "image": "https://assets-prd.ignimgs.com/2026/12/06/dd-12-7-1796586663429.png",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "أفضل العروض اليوم: Pragmata وAirPods Pro 3 وKirby وthe World Beyond والمزيد",
+     "summaryAr": "على الرغم من مرور الجمعة السوداء وCyber ​​Monday، لا يزال بإمكانك العثور على الكثير من الصفقات الرائعة في نهاية هذا الأسبوع. اليوم، يمكنك توفير الكثير على Pragmata، وAirPods Pro 3، وOnimusha: Way of the Sword، وMetaphor: ReFantazio، والمزيد. تحقق من أعلى الموافقة المسبقة عن علم لدينا"
     },
     {
      "outlet": "IGN",
@@ -39,7 +100,9 @@
      "publishedAt": "2026-12-06T19:51:10.000Z",
      "summary": "007 director Denis Villeneuve has responded to Florence Pugh after she expressed interest in playing the next James Bond villain. After Robert Pattinson was confirmed to play the next incarnation of the legendary secret service agent last month, online discussion surrounding the new movie has shifted to focus on who will fill out the supporting cast. The only thing more iconic than Bond himself is his villains, and given Pugh and Villeneuve have now worked together on two Dune movies, she took the opportunity to throw her hat into the ring . During Elle 's Women in Hollywood event, the actress mentioned a recent text she had sent the director: \"Congratulations on finding your Bond, nice catch. Any villains the size of a 5ft 4in female?\" As others vie for the opportunity to face off against Pattinson's James Bond, we haven't known how Villeneuve actually felt about giving Pugh a shot – until now. Responding to an additional question she recorded, he told Time that there's still much work to be done before any villain roles are cast. That said, he's promised to keep her in mind. \"I know Florence expressed to me, very clearly, her desire to be in Her Majesty's Secret Services,\" he…",
      "image": "https://assets-prd.ignimgs.com/2026/12/06/florence-pugh-1796586532311.png",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "دينيس فيلنوف يخبر فلورنس بوغ أنه \"يفكر في الأمر\" بعد أن طلبت لعب دور الشرير التالي",
+     "summaryAr": "استجاب مخرج فيلم 007، دينيس فيلنوف، لفلورنس بوغ بعد أن أعربت عن اهتمامها بلعب دور الشرير التالي لجيمس بوند. بعد أن تم تأكيد أن روبرت باتينسون سيلعب دور التجسيد التالي لعميل الخدمة السرية الأسطوري في الشهر الماضي"
     },
     {
      "outlet": "IGN",
@@ -139,51 +202,6 @@
      "summary": "From an animated noir adventure to a true crime docudrama and a new Jane Austen adaptation, here are our picks for what to stream this month.",
      "image": "https://assets-prd.ignimgs.com/2026/11/20/themanwiththebagbagwasstolenclip-ign-blogroll-1795190323069.jpg",
      "lang": "en"
-    },
-    {
-     "outlet": "IGN",
-     "title": "Level 5 Boss Promises to Relax Professor Layton and the New World of Steam Streaming Restrictions Over Time Amid Backlash",
-     "link": "https://www.ign.com/articles/level-5-boss-promises-to-relax-professor-layton-and-the-new-world-of-steam-streaming-restrictions-over-time-amid-backlash",
-     "publishedAt": "2026-12-05T00:15:44.000Z",
-     "summary": "Level 5 has come under fire for imposing strict spoiler guidelines on Professor Layton and The New World of Steam. Now, the boss of the company has responded.",
-     "image": "https://assets-prd.ignimgs.com/2026/12/05/professorlaytonandthenewworldofsteam-gben-02-1796429714612.jpg",
-     "lang": "en"
-    },
-    {
-     "outlet": "IGN",
-     "title": "Brian's Voice Actor Recorded 15,000 Lines of Dialogue for GTA 6",
-     "link": "https://www.ign.com/articles/brians-voice-actor-recorded-15000-lines-of-dialogue-for-gta-6",
-     "publishedAt": "2026-12-05T00:06:34.000Z",
-     "summary": "Emmy-award winning actor Stephen Root, now best known as the voice of Brian Heder in GTA 6, says he recorded a jaw-dropping 15,000 lines of ADR for Rockstar’s record-breaking game.",
-     "image": "https://assets-prd.ignimgs.com/2026/12/05/stephen-root-brian-gta-6-voice-actor-1796429022223.jpg",
-     "lang": "en"
-    },
-    {
-     "outlet": "IGN",
-     "title": "Spider-Man: Beyond the Spider-Verse Teaser Suggests Brand New Day Post-Credits Scene Was Pointing to Miles Morales All Along",
-     "link": "https://www.ign.com/articles/spider-man-beyond-the-spider-verse-teaser-suggests-brand-new-day-post-credits-scene-was-pointing-to-miles-morales-all-along",
-     "publishedAt": "2026-12-04T22:48:18.000Z",
-     "summary": "A new teaser trailer for Spider-Man: Beyond the Spider-Verse suggests that Spider-Man: Brand New Day's Spidey Tracker post-credits scene was pointing at Miles Morales all along — and has sparked speculation that Miles may end up in the MCU.",
-     "image": "https://assets-prd.ignimgs.com/2026/12/04/screenshot-2026-12-04-230045-1796425299244.png",
-     "lang": "en"
-    },
-    {
-     "outlet": "IGN",
-     "title": "Above the Below Review",
-     "link": "https://www.ign.com/articles/above-the-below-review",
-     "publishedAt": "2026-12-04T22:47:25.000Z",
-     "summary": "Review: Idris Elba's Above the Below is a kind of odd, kind of boring, but not necessarily bad survival adventure story.",
-     "image": "https://assets-prd.ignimgs.com/2026/12/04/above-the-below-thumb-1796424264570.jpg",
-     "lang": "en"
-    },
-    {
-     "outlet": "IGN",
-     "title": "Marvel's Iron Man Was Reportedly Removed From The Game Awards Following Gameplay Leak",
-     "link": "https://www.ign.com/articles/marvels-iron-man-was-reportedly-removed-from-the-game-awards-following-gameplay-leak",
-     "publishedAt": "2026-12-04T21:34:32.000Z",
-     "summary": "A report from Bloomberg suggests the debut trailer for EA’s Iron Man was originally intended to air at The Game Awards next week but was removed from the event’s programming after a gameplay leak surfaced in August.",
-     "image": "https://assets-prd.ignimgs.com/2026/12/02/iron-man-1796229948938.jpg",
-     "lang": "en"
     }
    ]
   },
@@ -193,12 +211,47 @@
    "items": [
     {
      "outlet": "PC Gamer",
+     "title": "If you're still looking for a new rig for the holiday season, these are the three best gaming PC deals I've found after the big sales",
+     "link": "https://www.pcgamer.com/hardware/gaming-pcs/if-youre-still-looking-for-a-new-rig-for-the-holiday-season-these-are-the-three-best-gaming-pc-deals-ive-found-after-the-big-sales/",
+     "publishedAt": "2026-12-07T15:05:28.000Z",
+     "summary": "These discounts are still chugging in the wake of Black Friday.",
+     "image": "https://cdn.mos.cms.futurecdn.net/Edmd7T7FRxto43gwZ8y7ES-1920-80.jpg",
+     "lang": "en",
+     "titleAr": "إذا كنت لا تزال تبحث عن جهاز جديد لموسم العطلات، فهذه هي أفضل ثلاث عروض لأجهزة الكمبيوتر المخصصة للألعاب وجدتها بعد التخفيضات الكبيرة",
+     "summaryAr": "لا تزال هذه الخصومات مستمرة في أعقاب الجمعة السوداء."
+    },
+    {
+     "outlet": "PC Gamer",
+     "title": "Maono PD200W review",
+     "link": "https://www.pcgamer.com/hardware/microphones/maono-pd200w-review/",
+     "publishedAt": "2026-12-07T12:45:58.000Z",
+     "summary": "Who knew a wireless mic could sound this good? Or be this reasonably priced?",
+     "image": "https://cdn.mos.cms.futurecdn.net/LZQgXhaaXUqL2TifN3C5DT-1920-80.jpg",
+     "lang": "en",
+     "titleAr": "مراجعة ماونو PD200W",
+     "summaryAr": "من كان يعلم أن الميكروفون اللاسلكي يمكن أن يبدو بهذه الجودة؟ أو يكون هذا بأسعار معقولة؟"
+    },
+    {
+     "outlet": "PC Gamer",
+     "title": "WoW: Forever has bugged talents that can be accessed via chat commands, because they're just tucked away 10,000 pixels off-screen",
+     "link": "https://www.pcgamer.com/games/world-of-warcraft/wow-forever-has-removed-bugged-talents-that-can-be-accessed-via-chat-commands-because-theyre-just-tucked-away-10-000-pixels-off-screen/",
+     "publishedAt": "2026-12-07T12:00:06.000Z",
+     "summary": "\"This is obviously not intended.\"",
+     "image": "https://cdn.mos.cms.futurecdn.net/M468cwcQutVSyhiQd5AcBA-1920-80.png",
+     "lang": "en",
+     "titleAr": "WoW: Forever يحتوي على مواهب تنصت يمكن الوصول إليها عبر أوامر الدردشة، لأنها مخفية على بعد 10000 بكسل من الشاشة",
+     "summaryAr": "\"من الواضح أن هذا غير مقصود.\""
+    },
+    {
+     "outlet": "PC Gamer",
      "title": "Co-op card game Arkham Horror is getting a digital edition that 'fully implements the award-winning tabletop game, card for card and ruling for ruling'",
      "link": "https://www.pcgamer.com/games/card-games/co-op-card-game-arkham-horror-is-getting-a-digital-edition-that-fully-implements-the-award-winning-tabletop-game-card-for-card-and-ruling-for-ruling/",
      "publishedAt": "2026-12-07T01:41:42.000Z",
      "summary": "Yep, you can play it solo too.",
      "image": "https://cdn.mos.cms.futurecdn.net/4KwAaLtU2NfV6UySFU8eLf-1920-80.jpg",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "لعبة البطاقات التعاونية Arkham Horror تحصل على إصدار رقمي \"ينفذ بشكل كامل لعبة الطاولة الحائزة على جوائز، بطاقة مقابل بطاقة وحكم للحكم\"",
+     "summaryAr": "نعم، يمكنك اللعب منفردًا أيضًا."
     },
     {
      "outlet": "PC Gamer",
@@ -207,7 +260,9 @@
      "publishedAt": "2026-12-06T23:17:36.000Z",
      "summary": "\"I know a lot of the complaints have been that 'Maybe they don't care about the game' but this team of people really take pride in and love the stuff they're making.\"",
      "image": "https://cdn.mos.cms.futurecdn.net/Tvs3inu4TfiWKkqjFdZc4Q-1920-80.jpg",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "طارت Bethesda أحد مشجعي Elder Scrolls المصاب بالسرطان للعب نسخة مبكرة من Sentinel: \"كل سؤال طرحته حول ما أريده، تم التخطيط له بالفعل ليكون فيه أو فيه\"",
+     "summaryAr": "\"أعلم أن الكثير من الشكاوى كانت مفادها أنهم ربما لا يهتمون باللعبة، لكن هذا الفريق من الأشخاص يفخرون حقًا بالأشياء التي يصنعونها ويحبونها.\""
     },
     {
      "outlet": "PC Gamer",
@@ -216,7 +271,9 @@
      "publishedAt": "2026-12-06T19:39:10.000Z",
      "summary": "It's a weird time for enjoying games on the personal computer.",
      "image": "https://cdn.mos.cms.futurecdn.net/LYQ9euGgaqKzBnya6b3R4b-1920-80.jpg",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "أعطت GTA 6 شهر نوفمبر أضعف لـ Steam مقارنة بالعام السابق للمرة الأولى على الإطلاق وفشلت 83٪ من ألعاب Steam الجديدة في كسر 10 لاعبين متزامنين، لكنها لا تزال في طريقها لتحقيق رقم قياسي في عام 2026",
+     "summaryAr": "إنه وقت غريب للاستمتاع بالألعاب على الكمبيوتر الشخصي."
     },
     {
      "outlet": "PC Gamer",
@@ -388,33 +445,6 @@
      "summary": "Offline modes will still be playable for those who own nWay's fighter.",
      "image": "https://cdn.mos.cms.futurecdn.net/t43eSnrHrgRvHFB4yn3WvK-1920-80.jpg",
      "lang": "en"
-    },
-    {
-     "outlet": "PC Gamer",
-     "title": "Nightdive Studios wanted to integrate Thief's best mod into its superb remaster, but was stopped by Silent Hill sound effects: 'It was immediately not very feasible for us'",
-     "link": "https://www.pcgamer.com/games/sim/nightdive-studios-wanted-to-integrate-thiefs-best-mod-into-its-superb-remaster-but-was-stopped-by-silent-hill-sound-effects-it-was-immediately-not-very-feasible-for-us/",
-     "publishedAt": "2026-12-05T13:53:04.000Z",
-     "summary": "\"The next question was, well, could we approach them about creating something new?\"",
-     "image": "https://cdn.mos.cms.futurecdn.net/UmXn7GB6fZw97kbHjw9zNW-1920-80.jpg",
-     "lang": "en"
-    },
-    {
-     "outlet": "PC Gamer",
-     "title": "Crusader Kings 3 game director admits to using AI in writing its latest DLC, but claims the bigger problem is he didn't let anyone check the results: 'A portion of the events have writing that is significantly below our quality standards'",
-     "link": "https://www.pcgamer.com/games/strategy/crusader-kings-3-game-director-admits-to-using-ai-in-writing-its-latest-dlc-but-claims-the-bigger-problem-is-he-didnt-let-anyone-check-the-results-a-portion-of-the-events-have-writing-that-is-significantly-below-our-quality-standards/",
-     "publishedAt": "2026-12-05T12:39:45.000Z",
-     "summary": "\"My personal taste in writing is very close to how AI sounds.\"",
-     "image": "https://cdn.mos.cms.futurecdn.net/KnMdGwd3NGtjAtBQThgyZX-1920-80.jpg",
-     "lang": "en"
-    },
-    {
-     "outlet": "PC Gamer",
-     "title": "A new technology 'that will literally change your future' will be revealed at The Game Awards, says Geoff Keighley",
-     "link": "https://www.pcgamer.com/gaming-industry/events-conferences/a-new-technology-that-will-literally-change-your-future-will-be-revealed-at-the-game-awards-says-geoff-keighley/",
-     "publishedAt": "2026-12-05T00:41:02.000Z",
-     "summary": "Something called \"Soul\" will supposedly put all of our lives on a new trajectory.",
-     "image": "https://cdn.mos.cms.futurecdn.net/DhEnqf9GXJjQe4EvNVtoQj-1920-80.jpg",
-     "lang": "en"
     }
    ]
   },
@@ -422,6 +452,61 @@
    "outlet": "Eurogamer",
    "url": "https://www.eurogamer.net/feed",
    "items": [
+    {
+     "outlet": "Eurogamer",
+     "title": "PlayStation 5 console stock is seemingly so low that Sony is currently taking pre-orders on refurbished consoles",
+     "link": "https://www.eurogamer.net/playstation-5-refurbished-pre-orders-sony-direct-store",
+     "publishedAt": "2026-12-07T11:38:50.000Z",
+     "summary": "In what's no doubt a sign of the time, Sony has seemingly run out of PlayStation 5 consoles to sell - new ones that is. The company's own, official Direct hardware store has all new consoles listed simply as 'currently unavailable'. Read more",
+     "image": "https://assetsio.gnwcdn.com/refurb-ps5.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "يبدو أن مخزون وحدة التحكم PlayStation 5 منخفض جدًا لدرجة أن شركة Sony تتلقى حاليًا طلبات مسبقة على وحدات التحكم المُجددة",
+     "summaryAr": "في ما لا شك فيه علامة على ذلك الوقت، يبدو أن شركة Sony قد نفدت وحدات تحكم PlayStation 5 للبيع - وهي أجهزة جديدة. يحتوي متجر الأجهزة المباشر الرسمي الخاص بالشركة على جميع وحدات التحكم الجديدة المدرجة ببساطة على أنها \"غير متوفرة حاليًا\". اقرأ مو"
+    },
+    {
+     "outlet": "Eurogamer",
+     "title": "Bethesda flies terminally ill Elder Scrolls fan to play in-development version of The Elder Scrolls 6: Sentinel",
+     "link": "https://www.eurogamer.net/bethesda-terminally-ill-fan-tes-6-elder-scrolls-sentinel",
+     "publishedAt": "2026-12-07T11:24:50.000Z",
+     "summary": "Bethesda appears to have flown a terminally ill fan of The Elder Scrolls series to its studio to play an in-development version of TES 6 Sentinel, making them possibly the first person outside of the company to have done so. This is following a heavily upvoted Reddit post which revealed the fan may not see the game's full release. Read more",
+     "image": "https://assetsio.gnwcdn.com/es-6-header.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "تسافر Bethesda إلى أحد مشجعي Elder Scrolls المصابين بمرض عضال لتلعب النسخة قيد التطوير من The Elder Scrolls 6: Sentinel",
+     "summaryAr": "يبدو أن Bethesda قد نقلت أحد المعجبين المصابين بمرض عضال من سلسلة The Elder Scrolls إلى الاستوديو الخاص بها للعب نسخة قيد التطوير من TES 6 Sentinel، مما يجعلها على الأرجح أول شخص من خارج الشركة يفعل ذلك. هذا تابع"
+    },
+    {
+     "outlet": "Eurogamer",
+     "title": "No, the next Mortal Kombat game isn't another reboot, confirms NetherRealm boss Ed Boon",
+     "link": "https://www.eurogamer.net/next-mortal-kombat-game-netherrealm-ed-boon-not-a-reboot",
+     "publishedAt": "2026-12-07T11:23:30.000Z",
+     "summary": "It's been a few years since we've had a new Mortal Kombat game from developer NetherRealm, leading fans of the fighting series to speculate about what's next - another reboot? Apparently not. Read more",
+     "image": "https://assetsio.gnwcdn.com/mortal-kombat-1-trailer-crop.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "لا، لعبة Mortal Kombat القادمة ليست بمثابة إعادة تشغيل أخرى، كما يؤكد رئيس NetherRealm Ed Boon",
+     "summaryAr": "لقد مرت بضع سنوات منذ أن حصلنا على لعبة Mortal Kombat جديدة من المطور NetherRealm، مما دفع محبي سلسلة القتال إلى التكهن بما هو التالي - إعادة تشغيل أخرى؟ على ما يبدو لا. اقرأ المزيد"
+    },
+    {
+     "outlet": "Eurogamer",
+     "title": "Fire Emblem: Fortune's Weave gets its second bit of Expansion Pass content - and a free update which lets you play as a classic series character - next week",
+     "link": "https://www.eurogamer.net/fortunes-weave-wave-2-dlc-free-update-anna",
+     "publishedAt": "2026-12-07T11:22:20.000Z",
+     "summary": "In a new post over on its dedicated website, Nintendo has announced the release date for Wave 2 of the Fire Emblem: Fortune's Weave Expansion Pass. The downloadable content, complete with a free version 1.2.0 update, will come to Nintendo Switch 2 on 16th December. Read more",
+     "image": "https://assetsio.gnwcdn.com/FE-FW-Anna.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "Fire Emblem: Fortune's Weave تحصل على الجزء الثاني من محتوى Expansion Pass - وتحديث مجاني يتيح لك اللعب كشخصية سلسلة كلاسيكية - الأسبوع المقبل",
+     "summaryAr": "في منشور جديد على موقعها الإلكتروني المخصص، أعلنت Nintendo عن تاريخ إصدار Wave 2 of the Fire Emblem: Fortune's Weave Expansion Pass. سيأتي المحتوى القابل للتنزيل، مع تحديث الإصدار المجاني 1.2.0، إلى Nintendo S"
+    },
+    {
+     "outlet": "Eurogamer",
+     "title": "GTA 6 already has snow, modders discover, sparking even more speculation there's a festive holiday event waiting to happen",
+     "link": "https://www.eurogamer.net/grand-theft-auto-6-snow-weather-tech-modder",
+     "publishedAt": "2026-12-07T09:21:20.000Z",
+     "summary": "Of all the different weather scenarios possible in Grand Theft Auto 6 , snow is not among them. That is, in part, because it doesn't snow in Florida, the real-world American state the game's Leonida is based on. But that doesn't mean GTA 6's engine isn't capable of creating snow, as some modders have found. Read more",
+     "image": "https://assetsio.gnwcdn.com/gta-6-headline-launch-gallery-10.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "اكتشف المعدِّلون أن لعبة GTA 6 بها ثلج بالفعل، مما أثار المزيد من التكهنات بوجود حدث احتفالي في العطلة ينتظر حدوثه",
+     "summaryAr": "من بين جميع سيناريوهات الطقس المختلفة الممكنة في Grand Theft Auto 6، الثلج ليس من بينها. ويرجع ذلك جزئيًا إلى عدم تساقط الثلوج في فلوريدا، وهي الولاية الأمريكية الواقعية التي استندت إليها ليونيدا في اللعبة. ولكن هذا لا يعني GTA 6"
+    },
     {
      "outlet": "Eurogamer",
      "title": "Rockstar's past is key to understanding GTA 6's present: its message on America is more clear than ever",
@@ -601,51 +686,6 @@
      "summary": "One of Grand Theft Auto 6 's early big missions takes place at the end of Chapter 3. This is the game's first major heist, requiring a multi-step setup process before you could even attempt it, but one particular detail about the mission has left players confused. Read more",
      "image": "https://assetsio.gnwcdn.com/gta-6-nicole-cartel-heist-outcome-1.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
      "lang": "en"
-    },
-    {
-     "outlet": "Eurogamer",
-     "title": "Why is Nintendo reportedly pushing for digital versions of games? Because boxed releases are far \"less profitable\", apparently",
-     "link": "https://www.eurogamer.net/nintendo-game-key-cards-profit-digital-kirby",
-     "publishedAt": "2026-12-03T14:45:00.000Z",
-     "summary": "Nintendo is currently facing an ongoing battle with how it chooses to distribute games. As major platform-holders like Sony ready themselves for a controversial 'all digital future' , Nintendo is experimenting with a variety of methods to thread the needle between physical and digital distribution. Over the past few days, Nintendo attracted the fury of online commenters by confirming the first of its 2027 Switch 2 exclusives, Kirby and the World Beyond, will ship only on a Game-Key Card. Read more",
-     "image": "https://assetsio.gnwcdn.com/game-key-card-s2-kirby.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Eurogamer",
-     "title": "Amid ongoing legal troubles, Build a Rocket Boy quietly removes controversial influencer-hunting mission from MindsEye",
-     "link": "https://www.eurogamer.net/build-a-rocket-boy-mindseye-blacklisted-mission-cyberboi-lawsuit",
-     "publishedAt": "2026-12-03T14:13:20.000Z",
-     "summary": "A controversial mission in MindsEye called Blacklisted has suddenly been removed from the game. The mission, which tasks you with hunting down an influencer who is supposedly part of a sabotage plot, mimics a narrative the game's developer has repeatedly pushed in real-life to explain the game's failures. Read more",
-     "image": "https://assetsio.gnwcdn.com/MindsEye-header-showing-a-male-character-bathed-in-a-red-light.jfif?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Eurogamer",
-     "title": "Love and destruction in Vice City: the captivating dynamic at the heart of GTA 6",
-     "link": "https://www.eurogamer.net/gta-6-love-and-destruction-captivating-dynamic-at-heart",
-     "publishedAt": "2026-12-03T11:58:00.000Z",
-     "summary": "GTA is legendary for enabling players to indulge in spectacular destruction. In Grand Theft Auto 6 , however, that famous sense of destruction has a counterpart - an equally mighty form of creation - and it's a match that only makes it better. While the familiar implements of destruction are easy to unleash, instantaneous, and flamboyant, the heavy artillery of creation is quite the opposite: annoyingly incremental, mundane, and sometimes tedious. But as we come to find out, it's also extremely powerful. Read more",
-     "image": "https://assetsio.gnwcdn.com/gta-hug-header.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Eurogamer",
-     "title": "Xbox cracks down on Achievement stacking, implementing changes to prevent duplicated shovelware games being used to boost Gamerscore",
-     "link": "https://www.eurogamer.net/xbox-achievement-stacking-gamerscore-changes-microsoft",
-     "publishedAt": "2026-12-03T11:52:20.000Z",
-     "summary": "\"Achievement stacking\" is a term that means unlocking the same Achievements in the same game, multiple times across different Xbox platforms. It's an easily exploitable way to inflate an Achievement tally or Gamerscore. But Microsoft is doing something about it. Read more",
-     "image": "https://assetsio.gnwcdn.com/XBOX-SITE_ChXumiv.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Eurogamer",
-     "title": "Rockstar employees reportedly \"spooked\" by fears their GTA 6 bonuses could be impacted by voting to recognise union",
-     "link": "https://www.eurogamer.net/rockstar-union-vote-gta-6-bonuses-iwgb",
-     "publishedAt": "2026-12-03T11:47:00.000Z",
-     "summary": "A new investigation into the failed vote for union recognition at Rockstar Games has discovered that staff were \"spooked\" from supporting the union by suggestions their Grand Theft Auto 6 -related bonuses would be in jeopardy if they did. Read more",
-     "image": "https://assetsio.gnwcdn.com/rockstar-union-gta-6.webp?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
     }
    ]
   },
@@ -653,6 +693,50 @@
    "outlet": "GamesIndustry.biz",
    "url": "https://www.gamesindustry.biz/feed",
    "items": [
+    {
+     "outlet": "GamesIndustry.biz",
+     "title": "More than 200 game studios have closed in the past four years, with 89% in North America and Europe",
+     "link": "https://www.gamesindustry.biz/more-than-200-studios-have-closed-in-the-past-four-years-with-89-in-north-america-and-europe",
+     "publishedAt": "2026-12-07T15:04:50.000Z",
+     "summary": "More than 200 studios have closed in the past four years, with 89% of those located in North America and Europe. By comparison, only 58 studios shuttered between 2017 and 2021. Read more",
+     "image": "https://assetsio.gnwcdn.com/bernd-dittrich-pYlBAu3de0w-unsplash.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "تم إغلاق أكثر من 200 استوديو ألعاب في السنوات الأربع الماضية، 89% منها في أمريكا الشمالية وأوروبا",
+     "summaryAr": "تم إغلاق أكثر من 200 استوديو في السنوات الأربع الماضية، 89% منها تقع في أمريكا الشمالية وأوروبا. وبالمقارنة، تم إغلاق 58 استوديو فقط بين عامي 2017 و2021. اقرأ المزيد"
+    },
+    {
+     "outlet": "GamesIndustry.biz",
+     "title": "Epic says Drake's Fortnite concert attracted over 19m concurrent users, becoming largest event in game's history",
+     "link": "https://www.gamesindustry.biz/epic-says-drakes-fortnite-concert-attracted-over-19m-concurrent-users-becoming-largest-event-in-games-history",
+     "publishedAt": "2026-12-07T12:26:00.000Z",
+     "summary": "Fortnite set new records over the weekend, drawing more than 19 million concurrent users to its Out of Time event , which concluded with a digital concert by Drake. Read more",
+     "image": "https://assetsio.gnwcdn.com/image001_aCDrhfW.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "تقول Epic إن حفل Drake's Fortnite اجتذب أكثر من 19 مليون مستخدم متزامن، ليصبح أكبر حدث في تاريخ اللعبة",
+     "summaryAr": "سجلت لعبة Fortnite أرقامًا قياسية جديدة خلال عطلة نهاية الأسبوع، حيث اجتذبت أكثر من 19 مليون مستخدم متزامن إلى حدث Out of Time، والذي اختتم بحفل موسيقي رقمي لـ Drake. اقرأ المزيد"
+    },
+    {
+     "outlet": "GamesIndustry.biz",
+     "title": "Rockstar donates \"unique body\" of GTA 6 development archive to National Library of France",
+     "link": "https://www.gamesindustry.biz/rockstar-donates-unique-body-of-gta-6-development-documents-to-national-library-of-france",
+     "publishedAt": "2026-12-07T09:28:20.000Z",
+     "summary": "Rockstar has donated a collection of documents, sketches, music, and development-related materials from Grand Theft Auto 6 to the National Library of France. Read more",
+     "image": "https://assetsio.gnwcdn.com/gta6-3_jBREOTl.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "تتبرع Rockstar بـ \"الجسم الفريد\" من أرشيف تطوير GTA 6 إلى مكتبة فرنسا الوطنية",
+     "summaryAr": "تبرعت Rockstar بمجموعة من الوثائق والرسومات والموسيقى والمواد المتعلقة بالتطوير من Grand Theft Auto 6 إلى المكتبة الوطنية الفرنسية. اقرأ المزيد"
+    },
+    {
+     "outlet": "GamesIndustry.biz",
+     "title": "UK Employment Rights Act 2025: Unfair dismissal reform is almost here – and it will change how games companies hire, manage, and part ways with staff",
+     "link": "https://www.gamesindustry.biz/uk-employment-rights-act-2025-unfair-dismissal-reform-is-almost-here-and-it-will-change-how-games-companies-hire-manage-and-part-ways-with-staff",
+     "publishedAt": "2026-12-07T09:00:00.000Z",
+     "summary": "This is the third and final article in our series analysing the impact of the Employment Rights Act 2025 (ERA) on games businesses operating within the UK. Read more",
+     "image": "https://assetsio.gnwcdn.com/pexels-mikhail-nilov-8297216.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "قانون حقوق التوظيف في المملكة المتحدة 2025: إصلاح الفصل غير العادل على وشك الانتهاء - وسيغير كيفية توظيف شركات الألعاب وإدارتها وفصل الموظفين عنها",
+     "summaryAr": "هذه هي المقالة الثالثة والأخيرة في سلسلتنا التي تحلل تأثير قانون حقوق التوظيف لعام 2025 (ERA) على شركات الألعاب العاملة داخل المملكة المتحدة. اقرأ المزيد"
+    },
     {
      "outlet": "GamesIndustry.biz",
      "title": "\"They're making entertainment in a factory, not a studio\" – veteran execs Bing Gordon and Danny Bilson on AI tools, education, and the benefits of the Hollywood model",
@@ -841,42 +925,6 @@
      "summary": "For much of my adult life, I found myself lucky enough to be doing something I genuinely loved doing. I spent over 20 years helping to create one of the largest gaming franchises in the world, Call of Duty. I worked alongside some incredibly talented people, and together, we built worlds that millions of people all over the world explored. Read more",
      "image": "https://assetsio.gnwcdn.com/pexels-mikhail-nilov-9301822.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
      "lang": "en"
-    },
-    {
-     "outlet": "GamesIndustry.biz",
-     "title": "Dan Houser's Absurd Ventures developing another AAA game with South Korean developer Smilegate",
-     "link": "https://www.gamesindustry.biz/dan-housers-absurd-ventures-developing-another-aaa-game-with-south-korean-developer-smilegate",
-     "publishedAt": "2026-12-02T14:00:00.000Z",
-     "summary": "Dan Houser's Absurd Ventures is developing another open-world AAA game with South Korean developer Smilegate based on its Absurdaverse comedy IP. Read more",
-     "image": "https://assetsio.gnwcdn.com/GioGqDhWsAA1wO3.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "GamesIndustry.biz",
-     "title": "Xbox reportedly finds buyer for Arkane Studios following consultation period",
-     "link": "https://www.gamesindustry.biz/xbox-reportedly-finds-buyer-for-arkane-studios-following-consultation-period",
-     "publishedAt": "2026-12-02T11:09:40.000Z",
-     "summary": "Xbox has reportedly found a buyer for Arkane Studios, after beginning a consultation period in July 2026 as part of broader restructuring. Read more",
-     "image": "https://assetsio.gnwcdn.com/arkane-logo.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "GamesIndustry.biz",
-     "title": "GameMaker adopts Godot Engine Project's AI contribution guidelines to \"protect the ongoing stability and maintainability\" of its engine",
-     "link": "https://www.gamesindustry.biz/gamemaker-adopts-godot-engine-projects-ai-contribution-guidelines-to-protect-the-ongoing-stability-and-maintainability-of-its-engine",
-     "publishedAt": "2026-12-02T08:50:20.000Z",
-     "summary": "Cross-platform game engine GameMaker is adopting the Godot Engine Project's AI contribution guidelines . Read more",
-     "image": "https://assetsio.gnwcdn.com/capsule_616x353-(1).jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "GamesIndustry.biz",
-     "title": "\"They cut off everyone else's legs instead of dealing with the actual problem\" –  The industry reacts to Valve cancelling Steam Next Fest",
-     "link": "https://www.gamesindustry.biz/they-cut-off-everyone-elses-legs-instead-of-dealing-with-the-actual-problem-the-industry-reacts-to-valve-cancelling-steam-next-fest",
-     "publishedAt": "2026-12-01T17:53:20.000Z",
-     "summary": "On Monday, Valve announced that it was cancelling its upcoming Next Fest showcase event on Steam , which was scheduled to take place in February. Read more",
-     "image": "https://assetsio.gnwcdn.com/next-fest-cancellation.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
     }
    ]
   },
@@ -886,12 +934,58 @@
    "items": [
     {
      "outlet": "Rock Paper Shotgun",
+     "title": "Skyrim mod Sjolthryn adds a Morrowindy new island to Solstheim and tasks you with unpicking the mysterious fate of a missing House Redoran expedition",
+     "link": "https://www.rockpapershotgun.com/skyrim-mod-sjolthryn-adds-a-morrowindy-new-island-to-solstheim-and-tasks-you-with-unpicking-the-mysterious-fate-of-a-missing-house-redoran-expedition",
+     "publishedAt": "2026-12-07T13:30:00.000Z",
+     "summary": "The latest mod to take on the task of tempting me to fire up Skyrim again, despite my best efforts to play other games, involves an adventure on a mysterious island near Dragonborn expansion setting Solstheim. Both the mod and the new island it adds to Bethesda's RPG/land of a million mods are called Sjolthryn. This scenic isle's home to wandering corpses and is the place where an expedition organised by the Dunmer House Redoran met a mysterious end. Read more",
+     "image": "https://assetsio.gnwcdn.com/skyrim-mod-sjolthryn-new-land-01.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "يضيف Skyrim mod Sjolthryn جزيرة Morrowindy الجديدة إلى Solstheim ويكلفك بكشف المصير الغامض لبعثة House Redoran المفقودة",
+     "summaryAr": "أحدث تعديل يتولى مهمة إغرائي بإطلاق Skyrim مرة أخرى، على الرغم من بذل قصارى جهدي للعب ألعاب أخرى، يتضمن مغامرة على جزيرة غامضة بالقرب من منطقة توسعة Dragonborn Solstheim. كل من الوضع والجزيرة الجديدة"
+    },
+    {
+     "outlet": "Rock Paper Shotgun",
+     "title": "This week in PC games: sail Silksong's Sea of Sorrow, play a plant in Caves of Qud: Diaspora, and sharpshoot with six hands in Guns of Eschaton",
+     "link": "https://www.rockpapershotgun.com/this-week-in-pc-games-sail-silksongs-sea-of-sorrow-play-a-plant-in-caves-of-qud-diaspora-and-sharpshoot-with-six-hands-in-guns-of-eschaton",
+     "publishedAt": "2026-12-07T13:05:00.000Z",
+     "summary": "Happy this week, all! It's my great pleasure to report that we've started a new megaproject to seal off the Maw, once and for all. It's basically a massive zip fastener, with teeth 50 metres tall, each fashioned from an alloy of meteoritic iron, moustachium and unicorn jelly. The zipper itself is a huge, pan-dimensional scarab beetle named Percy. Once the structure is complete, we will entice Percy into closing the zip by placing a mountain of horseshit at the far end. We tend to have plenty of horseshit on offer, round these parts. Construction will be slow, for the teeth must be forged in at least seven planes of existence simultaneously, and each plane has different labour laws. The workers down in Earth-78 get half-days on Wednesdays and free doughnuts every crescent moon (Earth-78 has 23 moons). I ask you! While the various union reps bicker, we must keep plying the Maw with new PC games to stop it e.g. devouring Swansea again. Here are a few out this week that have earned my curiosity, if not necessarily my attention. Read more",
+     "image": "https://assetsio.gnwcdn.com/Screenshot-2026-12-07-125834.png?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "هذا الأسبوع في ألعاب الكمبيوتر الشخصي: أبحر في Sea of ​​Sorrow في Silksong، والعب في نبتة في Caves of Qud: Diaspora، وقم بالتصويب بستة أيادي في Guns of Eschaton.",
+     "summaryAr": "سعيد هذا الأسبوع، جميعا! إنه لمن دواعي سروري البالغ أن أبلغكم أننا بدأنا مشروعًا ضخمًا جديدًا لإغلاق جزيرة ماو مرة واحدة وإلى الأبد. إنه في الأساس عبارة عن سحاب ضخم، بأسنان يبلغ طولها 50 مترًا، كل منها مصنوع من سبيكة من النيزك"
+    },
+    {
+     "outlet": "Rock Paper Shotgun",
+     "title": "Tearing down Virtue and a Sledgehammer's dystopia is neither big nor clever, but it sure makes me feel better",
+     "link": "https://www.rockpapershotgun.com/tearing-down-virtue-and-a-sledgehammers-dystopia-is-neither-big-nor-clever-but-it-sure-makes-me-feel-better",
+     "publishedAt": "2026-12-07T12:01:00.000Z",
+     "summary": "Another door? Stand aside, I’ll handle this. Got this little beauty from Screwfix for twenty-five quid. Carbon steel, non-slip handle. Apparently it helps with unresolved feelings of betrayal and outcasting. For a door, though, just needs a little tap, and... well, look, now there’s a much bigger door. Will leave you to it. It’s Virtue and a Sledgehammer ! Read more",
+     "image": "https://assetsio.gnwcdn.com/Virtue-and-a-Sledgehammer-Advent-Calendar-2026.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "إن هدم \"الفضيلة\" و\"ديستوبيا المطرقة الثقيلة\" ليس أمرًا كبيرًا ولا ذكيًا، ولكنه بالتأكيد يجعلني أشعر بالتحسن",
+     "summaryAr": "باب آخر؟ تنحي جانبًا، سأتولى هذا الأمر. حصلت على هذا الجمال الصغير من سكروبكس مقابل خمسة وعشرين جنيهًا إسترلينيًا. فولاذ كربوني، مقبض غير قابل للانزلاق. من الواضح أنه يساعد في التخلص من مشاعر الخيانة والنبذ ​​التي لم يتم حلها. بالنسبة للباب، على الرغم من ذلك، يحتاج فقط إلى"
+    },
+    {
+     "outlet": "Rock Paper Shotgun",
+     "title": "Star Wars Galactic Racer's first major update, Speed Legends, adds two new podracers Sebulba merked in episode one and private multiplayer lobbies",
+     "link": "https://www.rockpapershotgun.com/star-wars-galactic-racers-first-major-update-speed-legends-adds-two-new-podracers-sebulba-merked-in-episode-one-and-private-multiplayer-lobbies",
+     "publishedAt": "2026-12-07T10:08:30.000Z",
+     "summary": "It's first thing on a Monday morning and the first major Star Wars: Galactic Racer update is what's going scrib doon. Dubbed Speed Legends, the update adds two new playable podracers from that one race in the Phantom Menace, a bunch of new podracing scenarios, and private lobbies in multiplayer. Those three additions are all free, and there are also some extra craft from or inspired by the movies arriving as paid DLC. Read more",
+     "image": "https://assetsio.gnwcdn.com/star-wars-galactic-racer-review-05.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
+     "lang": "en",
+     "titleAr": "يضيف التحديث الرئيسي الأول للعبة Star Wars Galactic Racer، Speed ​​Legends، اثنين من متسابقي البودرة الجدد Sebulba الذين تم دمجهم في الحلقة الأولى وردهات خاصة متعددة اللاعبين",
+     "summaryAr": "إنه أول شيء في صباح يوم الاثنين وأول تحديث رئيسي لـ Star Wars: Galactic Racer هو ما سيتم كتابته. يضيف التحديث، الذي يطلق عليه اسم Speed ​​Legends، اثنين من سيارات السباق الجديدة القابلة للعب من ذلك السباق في Phantom Menace، وهي مجموعة من الألعاب الجديدة"
+    },
+    {
+     "outlet": "Rock Paper Shotgun",
      "title": "Skarven is a Danish folkloric take on the turn of the millenium and Half-Life filled with nightmarish plant and giant, key-wielding horse men",
      "link": "https://www.rockpapershotgun.com/skarven-is-a-danish-folkloric-take-on-the-turn-of-the-millenium-and-half-life-filled-with-nightmarish-plant-and-giant-key-wielding-horse-men",
      "publishedAt": "2026-12-06T22:58:30.000Z",
      "summary": "There is a borderline obsession with the idea of openness in games that I can occasionally find frustrating because the particularity of concentrated, linear design is something that really shouldn't be ignored. Don't get me wrong, I like having some options, I enjoy when a game decides to be a bit imsimy, I just also like having a notably curated experience. So, unsurprisingly, I'm quite fond of how Skarven is looking and sounding, a Half-Life inspired FPS set in an alternate Danish past filled with nasty plant beasties and an enticing mix of folklore and retro-futurism. Read more",
      "image": "https://assetsio.gnwcdn.com/skarven.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "Skarven هو فيلم فولكلوري دنماركي يدور حول مطلع الألفية وHalf-Life المليء بالنباتات الكابوسية ورجال الخيول العملاقة الذين يحملون المفاتيح.",
+     "summaryAr": "هناك هوس حدودي بفكرة الانفتاح في الألعاب التي يمكن أن أجدها أحيانًا محبطة لأن خصوصية التصميم الخطي المركز هو شيء لا ينبغي تجاهله حقًا. لا تفهموني خطأ، أنا أحب h"
     },
     {
      "outlet": "Rock Paper Shotgun",
@@ -900,7 +994,9 @@
      "publishedAt": "2026-12-06T21:27:00.000Z",
      "summary": "My number one rule when it comes to creature collectors is that I have to like the guys. Nothing else matters! Okay maybe the mechanics do a little bit, but they really are secondary to having guys that I actually want to spend time with. On a first look, Who's Aller might have some guys I could clown with, as well as some 2000s era, borderline Y2K vibes that I'm keen to see more of. Read more",
      "image": "https://assetsio.gnwcdn.com/whos-aller.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "Who's Aller هو أحد أفراد عائلة Y2K، وهو يتحدى جامع المخلوقات الذي يستخدم مطرقة على شكل Into the Breach في قتال البوكيمون القائم على الأدوار",
+     "summaryAr": "قاعدتي الأولى عندما يتعلق الأمر بجامعي المخلوقات هي أنني يجب أن أحب الرجال. لا شىئ اخر يهم! حسنًا، ربما يقوم الميكانيكيون بذلك قليلًا، لكنهم في الواقع ثانويون بالنسبة لوجود الرجال الذين أرغب في قضاء الوقت معهم. يا"
     },
     {
      "outlet": "Rock Paper Shotgun",
@@ -1072,42 +1168,6 @@
      "summary": "Vintage PC stealth series Thief has broken out of retro gaming prison, slipped the grasp of the Looking Glass modding community and re-emerged as... a tactical deckbuilder. The game in question is Thief: Reign of Ash , a top-down turn and card-based sneak 'em up created by former Looking Glass devs Randy Smith Evergreen and Daniel Thron in collaboration with Eidos Montr&eacute;al, who still own the license. Read more",
      "image": "https://assetsio.gnwcdn.com/Thief_ROA_KeyArt_NoLogo_3840-x-2160.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
      "lang": "en"
-    },
-    {
-     "outlet": "Rock Paper Shotgun",
-     "title": "Warhammer 40,000: Dawn of War 4 gets a day one patch that makes painting your fidgety units easier, appeals to the ultrawide monitor crowd, and fixes some bugs",
-     "link": "https://www.rockpapershotgun.com/warhammer-40000-dawn-of-war-4-gets-a-day-one-patch-that-makes-painting-your-fidgety-units-easier-appeals-to-the-ultrawide-mointor-crowd-and-fixes-some-bugs",
-     "publishedAt": "2026-12-03T20:09:20.000Z",
-     "summary": "Over the course of my almost three decades on this planet, I have only acquired an incredibly humble four Warhammer 40,000 minifigures. It's a hobby I've been curious about since I was a young'un, it's just so damn costly, and I suck at painting. So learning that Warhammer 40,000: Dawn of War 4 lets you paint your units with ease , I was certainly intrigued! I don't have time for that right now is the only problem, but that's ok, that means there's more time for updates. And as it so happens, the RTS has received a day one patch today adding in some useful improvements. Read more",
-     "image": "https://assetsio.gnwcdn.com/warhammer-40k-dawn-of-war-4-01.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Rock Paper Shotgun",
-     "title": "German Ubisoft employees pen scathing open letter over the studio's RTO mandate, claiming staff were \"discouraged from taking legal action against\" the company",
-     "link": "https://www.rockpapershotgun.com/german-ubisoft-employees-pen-scathing-open-letter-over-the-studios-rto-mandate-claiming-staff-were-discouraged-from-taking-legal-action-against-the-company",
-     "publishedAt": "2026-12-03T19:07:00.000Z",
-     "summary": "Ubisoft are obviously trying to put themselves in everyone's good books this year. That's why there's been layoffs more times this year than you can shake a stick at! Not to mention a return-to-office mandate that led to mass strikes at multiple studios . Now, Ubisoft employees in Germany have released an open letter directed at their employers criticising this mandate, claiming that it violates their contracts. Read more",
-     "image": "https://assetsio.gnwcdn.com/rayman-legends-retold_0000_heroes-on-a-walk.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Rock Paper Shotgun",
-     "title": "Motive Studio's Iron Man flies towards a 2027 release date with a reveal trailer full of neat flying and groan-worthy quips",
-     "link": "https://www.rockpapershotgun.com/motive-studios-iron-man-flies-towards-a-2027-release-date-with-a-reveal-trailer-full-of-neat-flying-and-groan-worthy-quips",
-     "publishedAt": "2026-12-03T17:30:00.000Z",
-     "summary": "It feels like a millenia ago that Motive Studio's Iron Man game was announced (or, I guess four years ago ), but here we are with an actual trailer. One that even has gameplay! And a release date! In this game industry? Unthinkable. Read more",
-     "image": "https://assetsio.gnwcdn.com/marvels-iron-man.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
-    },
-    {
-     "outlet": "Rock Paper Shotgun",
-     "title": "Activision QA worker union secure guaranteed pay rises, limits on mandatory crunch and \"guardrails on unilateral AI implementations\" in first contract",
-     "link": "https://www.rockpapershotgun.com/activision-qa-worker-union-secure-guaranteed-pay-rises-limits-on-mandatory-crunch-and-guardrails-on-unilateral-ai-implementations-in-first-contract",
-     "publishedAt": "2026-12-03T16:59:50.000Z",
-     "summary": "Unionised QA workers at Call of Duty makers Activision have voted to ratify their first union contract after two years of negotiations. The collective bargaining agreement they've locked in will apply to more than 260 quality assurance testers, locking in the likes of guaranteed pay rises and limitations on mandatory overtime. Read more",
-     "image": "https://assetsio.gnwcdn.com/call-of-duty-modern-warfare-4-beta-dates-01.jpg?width=690&amp;quality=85&amp;format=jpg&amp;auto=webp",
-     "lang": "en"
     }
    ]
   },
@@ -1115,6 +1175,50 @@
    "outlet": "GameSpot",
    "url": "https://www.gamespot.com/feeds/mashup/",
    "items": [
+    {
+     "outlet": "GameSpot",
+     "title": "Nintendo Takes $30 Off Switch 2 Bundle For The Holidays And $20 Off A Bunch Of Games",
+     "link": "https://www.gamespot.com/articles/nintendo-takes-30-off-switch-2-bundle-for-the-holidays-and-20-off-a-bunch-of-games/",
+     "publishedAt": "2026-12-07T15:01:10.000Z",
+     "summary": "Nintendo's Black Friday Switch 2 bundle may be gone, but the company has now announced another holiday bundle for the console, and it's coming very soon. From December 13-19, Nintendo will offer a bundle that includes a Switch 2 and Nintendo Switch Sports Resort for $500, which is $30 off its normal price. Nintendo is offering a range of discounts this holiday. The bundle includes a digital copy of the game and a three-month Nintendo Switch Online individual membership. You can buy it directly from Nintendo or from your preferred retailer. Walmart Best Buy Target GameStop Nintendo is holding a new holiday sale on Switch 2 games. Over the same December 13-19 period, Nintendo is also offering $20 off digital and physical games for the Switch 2 and the original Switch. Switch 2 games on sale for $20 off (December 13-19) Animal Crossing: New Horizons - Nintendo Switch 2 Edition Hyrule Warriors: Age of Imprisonment Kirby and the Forgotten Land - Nintendo Switch 2 Edition + Star-Crossed World Super Mario Bros. Wonder - Nintendo Switch 2 Edition + Meetup in Bellabel Park Hades 2 (physical version only) Switch 1 games on sale for $20 off (December 13-19) Animal Crossing: New Horizons…",
+     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/Switch-2-special.jpg?w=300",
+     "lang": "en",
+     "titleAr": "Nintendo تحصل على خصم بقيمة 30 دولارًا على حزمة Switch 2 لقضاء العطلات و20 دولارًا على مجموعة من الألعاب",
+     "summaryAr": "قد تكون حزمة Black Friday Switch 2 من Nintendo قد اختفت، لكن الشركة أعلنت الآن عن حزمة عطلة أخرى لوحدة التحكم، وستأتي قريبًا جدًا. في الفترة من 13 إلى 19 ديسمبر، ستقدم Nintendo حزمة تتضمن Switch 2 وNintend"
+    },
+    {
+     "outlet": "GameSpot",
+     "title": "The Most Exciting New And Upcoming Board Games",
+     "link": "https://www.gamespot.com/articles/the-most-exciting-new-and-upcoming-board-games/",
+     "publishedAt": "2026-12-07T14:38:57.000Z",
+     "summary": "As far as places to find the best new and upcoming board games, Spiel 2026 was where to find them. It was, perhaps, the biggest one yet, according to the friends I went with and everyone I spoke to who had attended previous events. This was my first time attending Europe’s premier board-game convention, with eight massive halls packed with vendors ranging from the largest players in the world, such as Asmodee, Hasbro, and Ravensburger, to smaller publishers of all shapes and sizes. It was fantastic fun, and I caught up with familiar faces, tried a whole bunch of unreleased, playtest-stage board games, and even bought a handful (one at a great personal cost). Below are my top games from the convention that I either bought or played on the show floor, all with an imminent release date. Sadly, I still haven’t played Greenwood, one of the big four games of Spiel 2026, as of writing this article. I do hope to get around to it soon, though, as one member of my party did snag a copy. I also played Concept Stories, but it’s unavailable until at least February 2027 in Europe and has no projected release date elsewhere. However, there were plenty of games, big and small, light and heavy, to…",
+     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/best-new-and-upcoming-board-games.jpg?w=300",
+     "lang": "en",
+     "titleAr": "ألعاب الطاولة الجديدة والقادمة الأكثر إثارة",
+     "summaryAr": "فيما يتعلق بالأماكن التي يمكنك العثور فيها على أفضل ألعاب الطاولة الجديدة والقادمة، فإن Spiel 2026 هي المكان الذي يمكنك العثور عليها. ربما كان هذا الحدث هو الأكبر حتى الآن، وفقًا للأصدقاء الذين ذهبت معهم وكل من تحدثت إليهم والذين حضروا الأحداث السابقة. كان هذا"
+    },
+    {
+     "outlet": "GameSpot",
+     "title": "Epic Games Boss Doubles Down On AI Use In Fortnite Amid Growing Backlash And Record Player Numbers",
+     "link": "https://www.gamespot.com/articles/epic-games-boss-doubles-down-on-ai-use-in-fortnite-amid-growing-backlash-and-record-player-numbers/",
+     "publishedAt": "2026-12-07T14:05:19.000Z",
+     "summary": "Epic Games CEO Tim Sweeney has responded to a rumor that the Fortnite studio is planning to change its pro-AI stance for game development, saying that's not true whatsoever. He made these comments as more people speak out to voice their displeasure with Epic's stance on AI. At the same time, Fortnite just hit an all-time peak concurrent player count on December 5. Sweeney said on social media, \"No, we're not\" changing the company's policies on AI. He added , \"Epic is all-in on AI, as we've said many times in recent months. Anything we can make better and faster with AI, we'll do it.\" Sweeney has been one of the most vocal supporters of using AI technologies in game development, and beyond. Recently, Epic Games senior director Chris Yu said in a livestream , \"On the topic of AI, that is the company's prerogative to respond and it is being discussed internally.\" People took this to mean that Epic was internally discussing its plans for AI going forward, but another reading of the comment is that Epic is discussing internally how or if it wants to release a statement about AI use in Fortnite. Sweeney's response makes it very clear that AI will continue to be used. For Fortnite…",
+     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fortnite-Large.jpeg?w=300",
+     "lang": "en",
+     "titleAr": "يضاعف Epic Games Boss من استخدام الذكاء الاصطناعي في Fortnite وسط تزايد ردود الفعل العنيفة وتسجيل أرقام اللاعبين",
+     "summaryAr": "رد تيم سويني، الرئيس التنفيذي لشركة Epic Games، على شائعة مفادها أن استوديو Fortnite يخطط لتغيير موقفه المؤيد للذكاء الاصطناعي في تطوير اللعبة، قائلًا إن هذا غير صحيح على الإطلاق. لقد أدلى بهذه التعليقات بينما يتحدث المزيد من الناس للتعبير عن معارضتهم"
+    },
+    {
+     "outlet": "GameSpot",
+     "title": "Mortal Kombat’s Next Game Could Go In Four Very Different Directions",
+     "link": "https://www.gamespot.com/articles/mortal-kombat-next-game-could-go-in-four-very-different-directions/",
+     "publishedAt": "2026-12-07T11:56:13.000Z",
+     "summary": "NetherRealm Studios boss and Mortal Kombat co-creator Ed Boon has teased what's next for the fighting game franchise, shooting down rumors that the violent brawler could be rebooted again. In his initial post, Boon said the next Mortal Kombat will not be \" another reboot ,\" and in a follow-up, he added more clarification. \"Yikes! 2.1 million views and more speculation than clarity. My bad,\" Boon wrote online . \"For what it's worth, 'not another reboot' can mean a number of things.\" According to Boon, the next Mortal Kombat could continue the story of the current Mortal Kombat 1 timeline, return to the original Mortal Kombat timeline that essentially ended in Mortal Kombat 11, a \"what if\" timeline, or even be a remake/remaster of a previous Mortal Kombat game--here's hoping Mortal Kombat Shaolin Monks can enter the conversation. Focusing on the current Mortal Kombat timeline, the narrative is kind of messy right now. Mortal Kombat 1 offered a clean slate for the core cast, giving them fresh dynamics and new backstories--while keeping every previous game, ending, and character version canonically alive as parallel timelines across the Mortal Kombat multiverse. Fire God Liu Kang…",
+     "image": "https://www.gamespot.com/wp-content/uploads/original/1823/18237460/4194675-review_mk1_site.jpg?w=300",
+     "lang": "en",
+     "titleAr": "لعبة Mortal Kombat القادمة يمكن أن تسير في أربعة اتجاهات مختلفة للغاية",
+     "summaryAr": "أثار Ed Boon، رئيس NetherRealm Studios والمبدع المشارك لـ Mortal Kombat، ما هو التالي في سلسلة ألعاب القتال، مما أدى إلى إسقاط الشائعات القائلة بأنه يمكن إعادة تشغيل المشاجرة العنيفة مرة أخرى. في أول مشاركة له، قال بون عن Mortal Komb التالي"
+    },
     {
      "outlet": "GameSpot",
      "title": "My Favorite Part Of Marathon Is The Part I Used To Hate",
@@ -1213,42 +1317,6 @@
      "summary": "It's not just Fortnite Chapter 8, Epic says, but a \"new era\" entirely for Fortnite's Battle Royale. We could spend the rest of the year arguing about whether that's really true or just overblown marketingspeak--Fortnite changes so much so regularly as it is--but the point is that there are some big changes in Fortnite Infinite. For example: you can shoot while sprinting now! That's not one of the bigger changes, of course. Fortnite Infinite has gimmicks coming out the wazoo. But, at the same time, it is still Fortnite. We still have 100 players dropping into a big arena to battle it out--though for the first time it's not an island, but a walled-off section of a larger continent. And we've got new weapons, a new battle pass, and, of course, a new slate of collabs that include Shakira and Avengers: Doomsday. Start off by checking out this launch trailer: How the game is changing – Infinite Royale This chapter, when you win a round of Fortnite BR, it'll allow you and your squad to start a Run, where you drop into your next match as an \"Infinite\" with your loadout intact. This new round will drop you mid-match, rather than from the beginning, so you don't worry about going up against…",
      "image": "https://www.gamespot.com/wp-content/uploads/2026/11/fortnite-infinite.jpg?w=300",
      "lang": "en"
-    },
-    {
-     "outlet": "GameSpot",
-     "title": "Forget Starfighter, Star Wars: Galactic Racer Lets You Become An Action Star For Its Lowest Price Yet",
-     "link": "https://www.gamespot.com/articles/forget-starfighter-star-wars-galactic-racer-lets-you-become-an-action-star-for-its-lowest-price-yet/",
-     "publishedAt": "2026-12-05T11:00:00.000Z",
-     "summary": "I’m a bit of a Star Wars nerd. No, not one who argues about which trilogy is best or whether the shows are good enough—I’ve just always loved the galaxy far, far away. It’s much bigger than the Skywalkers, and when it comes to the games, moving away from the iconic family has often proven to be for the better. For example, Star Wars: Galactic Racer is a sci-fi-loving racing fan’s dream, especially at a lower price than ever. It combines the adrenaline rush of the best racing games with roguelite mechanics that make each monumental race feel impactful. You play as Shade, a human racer who aims to become the champion after dealing with an arrogant Kestar Bool, the reigning champ. Trust me, he’s a real piece of work. The goal is to rise through the Galactic League, earning upgrades for your vehicle of choice, whether that means spinning around in a podracer or drifting on a knife’s edge around corners with the Skim Speeder. Each win rewards you with currency and enhancements, but one wrong move can send you back to square one. It’s a brilliant twist on the typical racing experience that makes every lap feel intense. And while Shade’s voice is customizable, you can imagine that Ryan…",
-     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/fanatical-star-wars-galactic-racer-deal.jpg?w=300",
-     "lang": "en"
-    },
-    {
-     "outlet": "GameSpot",
-     "title": "There’s A Fortune Teller In GTA 6 Who Knows All Your Secrets",
-     "link": "https://www.gamespot.com/articles/gta-6-fortune-teller-psychic-rita-mystery/",
-     "publishedAt": "2026-12-05T01:02:32.000Z",
-     "summary": "Do you still remember Psycho Mantis from Metal Gear Solid? Although that game came out in 1998, the boss encounter against him remains memorable to this day. That's due to his surreal powers; he can predict your every move and even break the fourth wall by reading save files on your memory card. Grand Theft Auto 6 has a fortune teller or psychic NPC that’s somewhat similar. No, you won’t be fighting her as Jason or Lucia, but she does delve deeply into what you’ve experienced so far in the campaign. This includes mysteries and secrets that you’ve discovered so far. We’ve got the details for you right here in our guide, but bear in mind that there are spoilers ahead, too. In This Article Where to find Rita the fortune teller in GTA 6 Basic readings: Campaign progression and relationship status Mystery readings: Paranormal encounters and Easter eggs “Manifesting in the graveyard…” “They died long ago” / “A spirit beneath the earth… prowling… don’t go back to that place.” “Those ‘effers’ at the lighthouse, maybe now they’ll shut up at last…” “You went deep. They got inside your head. Do not go to the pool…” “That’s a hell of an energy. What did you find in the swamp?” “Milk… fire……",
-     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/gta-6-fortune-teller-psychic-secrets-.jpg?w=300",
-     "lang": "en"
-    },
-    {
-     "outlet": "GameSpot",
-     "title": "GTA 6 Has The Best Public Transit In Video Game History",
-     "link": "https://www.gamespot.com/videos/gta-6-has-the-best-public-transit-in-video-game-history/",
-     "publishedAt": "2026-12-05T01:00:00.000Z",
-     "summary": "Rockstar’s Grand Theft Auto VI has a long list of standout features, but the public transportation system might be its coolest.",
-     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/GTAVI_PublicTransit3.jpg?w=300",
-     "lang": "en"
-    },
-    {
-     "outlet": "GameSpot",
-     "title": "All GTA 6 Collectible Cards In Vice-Dale County And Vice City",
-     "link": "https://www.gamespot.com/articles/gta-6-collectible-cards-vice-dale-county-vice-city/",
-     "publishedAt": "2026-12-05T00:58:23.000Z",
-     "summary": "The sprawling megapolis of Vice City awaits you in Grand Theft Auto 6 . From clothing stores and robbery opportunities to towering skyscrapers and hotels with surreal Easter eggs, there are plenty of places that keep you preoccupied. And if you’re in the hunt for collectible cards, just know that you have to break into so many homes and buildings that multiple firefights and police chases are highly expected. In This Article Collectible cards in Hamlet and South Vice-Dale County Collectible card #1 Collectible card #2 Collectible card #3 Collectible card #4 Collectible card #5 Collectible card #6 Collectible card #7 Collectible card #8 Collectible card #9 Collectible card #10 Collectible card #11 Collectible card #12 Collectible card #13 Collectible card #14 Collectible card #15 Collectible card #16 Collectible card #17 Collectible card #18 Collectible card #19 Collectible card #20 Collectible cards in Hamlet and South Vice-Dale County We start things off at the southwestern section of Vice-Dale County at the town of Hamlet. Collectible card #1 Name: General Surgeon (Orange) Set: ED Comics Universe Location: In the office of the gas station/convenience store at the western edge of…",
-     "image": "https://www.gamespot.com/wp-content/uploads/2026/12/gta-6-collectible-cards-vice-city-vice-dale-county-.jpg?w=300",
-     "lang": "en"
     }
    ]
   },
@@ -1258,93 +1326,113 @@
    "items": [
     {
      "outlet": "True Gaming",
-     "title": "ملخّص أهم أخبار الأسبوع (29 نوفمبر – 5 ديسمبر)",
-     "link": "https://www.true-gaming.net/home/645225/%d9%85%d9%84%d8%ae%d9%91%d8%b5-%d8%a3%d9%87%d9%85-%d8%a3%d8%ae%d8%a8%d8%a7%d8%b1-%d8%a7%d9%84%d8%a3%d8%b3%d8%a8%d9%88%d8%b9-29-%d9%86%d9%88%d9%81%d9%85%d8%a8%d8%b1-5-%d8%af%d9%8a%d8%b3%d9%85%d8%a8-2/",
-     "publishedAt": "2026-12-06T18:04:12.000Z",
-     "summary": "موعدنا الأسبوع المقبل مع حفل توزيع الجوائز السنوي The Game Awards وسنرى ما إن كان سيشمل أي إعلانات مفائجة ستشغل الحماس للعام المقبل، إليكم ملخّص أهم أخبار الأسبوع (29 نوفمبر – 5 ديسمبر): نلقاكم الأسبوع المقبل مع ملخّص أخر بإذن الله.",
+     "title": "S.T.A.L.K.E.R. 2: Heart of Chornobyl تحتفل بمرور عامين على الإطلاق مع عرض جديد",
+     "link": "https://www.true-gaming.net/home/645270/s-t-a-l-k-e-r-2-heart-of-chornobyl-%d8%aa%d8%ad%d8%aa%d9%81%d9%84-%d8%a8%d9%85%d8%b1%d9%88%d8%b1-%d8%b9%d8%a7%d9%85%d9%8a%d9%86-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%a5%d8%b7%d9%84%d8%a7%d9%82-%d9%85/",
+     "publishedAt": "2026-12-07T14:18:33.000Z",
+     "summary": "يحتفل فريق التطوير GSC Game World بمرور عامين على إطلاق لعبة البقاء S.T.A.L.K.E.R. 2: Heart of Chornobyl من خلال عرض دعائي جديد يلقي نظرة على عالم اللعبة ويشوّق لكون الدعم لا زال مستمراً، اللعبة متوفرة على الحاسب الشخصي وأجهزة مايكروسوفت وسوني المنزلية.",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "مترصد. 2: قلب تشيرنوبيل تحتفل بمرور الذكرى السنوية مع عرض جديد",
+     "summaryAr": "وبعد مرور عامين على تطوير لعبة GSC Game World، تم تخصيص لعبة S.T.A.L.K.E.R. 2: Heart of Chornobyl من خلال عرض دعائي جديد يلقي نظرة على عالم اللعبة ويشوّق لكون الدعم لا يمكن الوصول إليها، اللعبة بسيطة على الحاسب الشخصي وأجهزة مايكروسوفت وخدمات"
     },
     {
      "outlet": "True Gaming",
-     "title": "Atomic Heart: The CUBE تحصل على عرضها التشويقي الخامس",
-     "link": "https://www.true-gaming.net/home/645239/atomic-heart-the-cube-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d8%b9%d8%b1%d8%b6%d9%87%d8%a7-%d8%a7%d9%84%d8%aa%d8%b4%d9%88%d9%8a%d9%82%d9%8a-%d8%a7%d9%84%d8%ae%d8%a7%d9%85%d8%b3/",
-     "publishedAt": "2026-12-06T18:03:58.000Z",
-     "summary": "يواصل فريق التطوير Mundfish التشويق للعبة التصويب والأر بي جي الجماعية ذات الأعداد الضخمة من اللاعبين Atomic Heart: THE CUBE من خلال العروض التشويقية القصيرة ونشاهد في الأعلى العرض التشويقي الخامس الذي كسابقه من العروض لا يطلعنا على الكثير حول اللعبة التي من المتوقع أن يتم استعراضها في حفل توزيع الجوائز The Game Awards في […]",
+     "title": "Sony تسجّل براءة اختراع لتقنية جديدة لرفع دقة الوضوح",
+     "link": "https://www.true-gaming.net/home/645263/sony-%d8%aa%d8%b3%d8%ac%d9%91%d9%84-%d8%a8%d8%b1%d8%a7%d8%a1%d8%a9-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9-%d9%84%d8%aa%d9%82%d9%86%d9%8a%d8%a9-%d8%ac%d8%af%d9%8a%d8%af%d8%a9-%d9%84%d8%b1%d9%81%d8%b9/",
+     "publishedAt": "2026-12-07T14:01:26.000Z",
+     "summary": "قامت سوني للتسلية التفاعلية مؤخراً بتسجيل براءة اختراع جديدة في أمريكا لتقنية تخص النسخة الجديدة من تقنيات PSSR لرفع الدقة والتي تحمل اسم Adaptive Super Resolution وهي تقنية تستفيد من الذكاء الاصطناعي تساعد على الرفع من دقة الوضوح وجودة التفاصيل في المناطق في العالم المحيط باللاعب التي قد ينظر نحوها في أي لحظة مع توقّع […]",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "سجلت سوني براءة اختراع لتقنية جديدة عالية الوضوح",
+     "summaryAr": "قامت سوني للتسلية التفاعلية اليوم حيث سجلت براءة اختراع جديدة في أمريكا لتقنية تخص النسخة الجديدة من تقنيات PSSR برج الدقة والتي تحمل اسم Adaptive Supersolution وهي تقنية تستفيد من الذكاء الاصطناعي تساعد على الرفع من الوضوح وجودة الت."
     },
     {
      "outlet": "True Gaming",
-     "title": "مطوّر ARC Raiders يساعد Nexon في تطوير NAKWON: Last Paradise",
-     "link": "https://www.true-gaming.net/home/645227/%d9%85%d8%b7%d9%88%d9%91%d8%b1-arc-raiders-%d9%8a%d8%b3%d8%a7%d8%b9%d8%af-nexon-%d9%81%d9%8a-%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-nakwon-last-paradise/",
-     "publishedAt": "2026-12-06T17:33:17.000Z",
-     "summary": "تعمل Nexon منذ فترة على لعبة Extraction Shooter جديدة بعناصر ألعاب الزومبي والبقاء في عالم ما بعد الكارثة والتي تحمل العنوان NAKWON: Last Paradise وقد تمّ الإعلان عن أنّ فريق التطوير Embark Studios الواقف خلف ألعاب ARC Raiders و The Finals يعمل مع Nexon على تطوير اللعبة الجديدة. اللعبة ستحصل على عرض جديد خلال حفل […]",
+     "title": "Inazuma Eleven: Victory Road تحصل على نسخة تجريبية بمحتوى ضخم الأسبوع المقبل",
+     "link": "https://www.true-gaming.net/home/645262/inazuma-eleven-victory-road-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d9%86%d8%b3%d8%ae%d8%a9-%d8%aa%d8%ac%d8%b1%d9%8a%d8%a8%d9%8a%d8%a9-%d8%a8%d9%85%d8%ad%d8%aa%d9%88%d9%89-%d8%b6%d8%ae%d9%85/",
+     "publishedAt": "2026-12-07T13:55:39.000Z",
+     "summary": "أعلنت LEVEL-5 عن أنّها ستقوم بإصدار نسخة تجريبية للعبة Inazuma Eleven: Victory Road والتي ستكون مليئة بالمحتوى وستمكّنكم من لعب أول ثلاث فصول من طور القصة مع تقديم طور Chronicle Mode أيضاً والمواجهات ضدّ الذكاء الاصطناعي. اللعبة متوفرة مسبقاً على الحاسب الشخصي وجميع الأجهزة المنزلية وهذه النسخة التجريبية الجديدة ستتوفّر للتحميل من خلال المتاجر الرقمية […]",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "Inazuma Eleven: Victory Road يحصل على نسخة رخيصة من محتوى الأسبوع القادم",
+     "summaryAr": "أعلم LEVEL-5 أنها مهتمة بإصدار النسخة المعدلة للعبة Inazuma Eleven: Victory Road والتي ستكون مليئة بالمحتوى وسلسكم من لعب أول ثلاثة فصول من القصة مع تقديم طور Chronicle Mode وكذلك والمواجهات ضدّ الذكاء الاصطناعي. اللعبةبسيطة جدا"
     },
     {
      "outlet": "True Gaming",
-     "title": "Warhammer 40,000: Dawn of War IV تتجاوز حاجز الـ70 ألف لاعب متزامن على متجر Steam",
-     "link": "https://www.true-gaming.net/home/645228/warhammer-40000-dawn-of-war-iv-%d8%aa%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-%d8%ad%d8%a7%d8%ac%d8%b2-%d8%a7%d9%84%d9%8070-%d8%a3%d9%84%d9%81-%d9%84%d8%a7%d8%b9%d8%a8-%d9%85%d8%aa%d8%b2%d8%a7%d9%85%d9%86/",
-     "publishedAt": "2026-12-06T17:14:59.000Z",
-     "summary": "صدرت اللعبة الاستراتيجية Warhammer 40,000: Dawn of War IV مؤخراً على الحاسب الشخصي وقد تمكّنت اللعبة من جذب أكثر من 71 ألف لاعب متزامن على متجر Steam الرقمي وهو أداء ممتاز للعبة استراتيجية من هذا النوع وللمقارنة فإنّ Age of Empires 4 قد وصلت في أفضل أحوالها إلى أكثر من 73 ألف لاعب متزامن. […]",
+     "title": "Duskfade تحصل على تحديث Coliseum المجاني",
+     "link": "https://www.true-gaming.net/home/645261/duskfade-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-coliseum-%d8%a7%d9%84%d9%85%d8%ac%d8%a7%d9%86%d9%8a/",
+     "publishedAt": "2026-12-07T13:52:43.000Z",
+     "summary": "أعلنت Fireshine Games وفريق التطوير Weird Beluga Studios عن حصول لعبة الأكشن والمغامرات Duskfade على تحديث Coliseum المجاني لنسخة الحاسب الشخصي مع التشويق لوصوله إلى نسخة الأجهزة المنزلية قريباً جداً. هذا التحديث يضيف 8 تحديات قتالية جديدة و8 تحديات جديدة للقفز ما بين المنصات مع تقديم 4 مواجهات زعماء جديدة وإمكانية إعادة مواجهة زعماء التجربة […]",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "Duskfade يحصل على تحديث Coliseum مجاني",
+     "summaryAr": "أعلن Fireshine Games وفريق التطوير Weird Beluga Studios عن الحصول على لعبة الأكشن والمغامرات Duskfade على تحديث Coliseum المجاني لنسخة الحاسب الشخصي مع التشويق لوصوله إلى نسخة الأجهزة المنزلية قريبًا جدًا. هذا التحميل للتحميل 8 قتال تحديات جديدة"
     },
     {
      "outlet": "True Gaming",
-     "title": "Stage Fright من مطوّري Overcooked تحصل على عرض لعب جديد",
-     "link": "https://www.true-gaming.net/home/645224/stage-fright-%d9%85%d9%86-%d9%85%d8%b7%d9%88%d9%91%d8%b1%d9%8a-overcooked-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d8%b9%d8%b1%d8%b6-%d9%84%d8%b9%d8%a8-%d8%ac%d8%af%d9%8a%d8%af/",
-     "publishedAt": "2026-12-06T17:06:20.000Z",
-     "summary": "تشاركنا Hello Games وفريق التطوير Ghost Town Games بعرض دعائي جديد للعبة المغامرات الجماعية التعاونية Stage Fright والذي يكشف لنا عن تجربة اللعب، هذه التجربة تأتي بنفس مفهوم الـEscape Room حيث أنّكم ستحاولون التغلّب على الألغاز والعوائق التي أمامكم للهرب من المنزل الذي تدور فيه الأحداث، اللعبة قادمة إلى الحاسب الشخصي والننتندو سويتش الأول والثاني […]",
+     "title": "Marathon تستعرض تجربة اللعب من طور Expedition الجديد",
+     "link": "https://www.true-gaming.net/home/645260/marathon-%d8%aa%d8%b3%d8%aa%d8%b9%d8%b1%d8%b6-%d8%aa%d8%ac%d8%b1%d8%a8%d8%a9-%d8%a7%d9%84%d9%84%d8%b9%d8%a8-%d9%85%d9%86-%d8%b7%d9%88%d8%b1-expedition-%d8%a7%d9%84%d8%ac%d8%af%d9%8a%d8%af/",
+     "publishedAt": "2026-12-07T13:15:24.000Z",
+     "summary": "يشاركنا فريق التطوير Bungie بعرض لعب جديد للعبة Marathon والذي يعرّفنا على تجربة اللعب من طور Expedition الجديدة وهو طور من نوع PvE، الطور يتوفّر غداً من خلال تحديث مجاني على الحاسب الشخصي، البلايستيشن 5 والإكس بوكس سيريس.",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "Marathon يستعرض تجربة اللعب من Expedition الجديد",
+     "summaryAr": "يشاركنا فريق التطوير Bungie عرض اللعب الجديد للعبة Marathon والذي تم تعريفنا به على تجربة اللعب من عبارة Expedition الجديدة وهي من نوع PvE، والطور الذي يمكن غداً من خلال تحديث مجاني على الحاسب الشخصي، البلايستيشن 5 والإكس بوكس ​​سيريس."
     },
     {
      "outlet": "True Gaming",
-     "title": "لعبة المغامرات Waltz and Jam تحصل على عرض الإطلاق",
-     "link": "https://www.true-gaming.net/home/645216/%d9%84%d8%b9%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%ba%d8%a7%d9%85%d8%b1%d8%a7%d8%aa-waltz-and-jam-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d8%b9%d8%b1%d8%b6-%d8%a7%d9%84%d8%a5%d8%b7%d9%84%d8%a7%d9%82/",
-     "publishedAt": "2026-12-06T16:58:59.000Z",
-     "summary": "يشاركنا فريق التطوير Flyway Games بعرض الإطلاق للعبة المغامرات والألغاز Waltz and Jam التي صدرت مؤخراً على الحاسب الشخصي، البلايستيشن 5 والسويتش 2، في هذه المغامرة نلعب دور الشبح البريء Waltz الذي يتلقّى المساعدة من جروه الوفي لهزيمة التحديات التي ستواجهه.",
+     "title": "STAR WARS: Galactic Racer تحصل على تحديث Speed Legends",
+     "link": "https://www.true-gaming.net/home/645259/star-wars-galactic-racer-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-speed-legends/",
+     "publishedAt": "2026-12-07T13:13:13.000Z",
+     "summary": "أعلنت Secret Mode وفريق التطوير Fuse Games عن حصول لعبة السباقات الأركيدية Star Wars: Galactic Racer على تحديث Speed Legends المجاني والذي يضيف مجموعة جديدة من المحتويات التي نتعرّف عليها في الأعلى كما يضيف مركبات مدفوعة جديدة، اللعبة متوفرة على الحاسب الشخصي وأجهزة مايكروسوفت وسوني المنزلية.",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "STAR WARS: Galactic Racer تحصل على تحديث Speed ​​Legends",
+     "summaryAr": "أعلن Secret Mode وفريق التطوير Fuse Games عن اكتساب لعبة السباقات الأركيدية Star Wars: Galactic Racer على تحديث Speed ​​Legends مجاني والذي يحمل مجموعة جديدة من المحتويات التي نشتمل عليها في الجزء العلوي كما بالإضافة إلى دفع جديدة، اللعبة متوفرة"
     },
     {
      "outlet": "True Gaming",
-     "title": "Zero Hour متوفرة الآن على الإكس بوكس سيريس والبلايستيشن 5",
-     "link": "https://www.true-gaming.net/home/645215/zero-hour-%d9%85%d8%aa%d9%88%d9%81%d8%b1%d8%a9-%d8%a7%d9%84%d8%a2%d9%86-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d8%a5%d9%83%d8%b3-%d8%a8%d9%88%d9%83%d8%b3-%d8%b3%d9%8a%d8%b1%d9%8a%d8%b3-%d9%88%d8%a7%d9%84/",
-     "publishedAt": "2026-12-06T16:57:08.000Z",
-     "summary": "يشاركنا فريق التطوير AttritoM7 Productions بعرض الإطلاق لنسخة الأجهزة المنزلية من لعبة التصويب التكتيكية من منظور الشخص الأول Zero Hour التي توفّرت مؤخراً بعد عامين من صدور نسختها الكاملة على الحاسب الشخصي، اللعبة متوفرة مقابل 24.99 دولار.",
+     "title": "فريق التطوير Grasshopper Manufacture يسجل حقوق عنوان “Remote Control Dandy”",
+     "link": "https://www.true-gaming.net/home/645255/%d9%81%d8%b1%d9%8a%d9%82-%d8%a7%d9%84%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-grasshopper-manufacture-%d9%8a%d8%b3%d8%ac%d9%84-%d8%ad%d9%82%d9%88%d9%82-%d8%b9%d9%86%d9%88%d8%a7%d9%86-remote-control-dandy/",
+     "publishedAt": "2026-12-07T10:56:37.000Z",
+     "summary": "لعبة الاكشن الكلاسيكية Remote Control Dandy من استوديوهات Human Entertainment والتي صدرت بالعام 1999 هل تعود لنا بإصدار جديد؟ فريق التطوير Grasshopper Manufacture قام بتسجيل حقوق الاسم التجاري في اليابان بتاريخ 26 نوفمبر الماضي! فريق التطوير خلف النسخة الأصلية من اللعبة كان قد أشهر إفلاسه بالعام 2000 وخرج معظم العاملين فيه لتطوير سلسلة العاب Earth […]",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "قام فريق التطوير Grasshopper Manufacture بتسجيل حقوق عنوان “Remote Control Dandy”",
+     "summaryAr": "لعبة الاكشن الكلاسيكية Remote Control Dandy من استوديوهات Human Entertainment والتي صدرت بالعام 1999 هل تعود إلينا بإصدار جديد؟ لقد قام فريق التطوير Grasshopper Manufacture بالاسم التجاري في اليابان بتاريخ 26 نوفمبر الماضي! فريق التطوير"
     },
     {
      "outlet": "True Gaming",
-     "title": "Amazon تقدّم 6 ألعاب مجانية لمشتركي Prime هذا الشهر",
-     "link": "https://www.true-gaming.net/home/645214/amazon-%d8%aa%d9%82%d8%af%d9%91%d9%85-6-%d8%a3%d9%84%d8%b9%d8%a7%d8%a8-%d9%85%d8%ac%d8%a7%d9%86%d9%8a%d8%a9-%d9%84%d9%85%d8%b4%d8%aa%d8%b1%d9%83%d9%8a-prime-%d9%87%d8%b0%d8%a7-%d8%a7%d9%84%d8%b4%d9%87/",
-     "publishedAt": "2026-12-06T16:32:23.000Z",
-     "summary": "كشفت Amazon عن قائمة الألعاب المجانية لمشتركي Amazon Prime لشهر ديسمبر والتي تشمل 6 ألعاب لعلّ أبرزها هو الجزء الأول من Space Marine، القائمة الكاملة كالتالي: Bloodshed (December 3, Epic Games Store) Warhammer 40,000: Space Marine – Master Crafted Edition (December 3, Epic Games Store) Abriss: Build to Destroy (December 10, Epic Games Store) The […]",
+     "title": "Capcom لديها استفتاء يخص لعبة Onimusha: Way of the Sword للاستفادة منها بتطوير مشاريع مستقبلية",
+     "link": "https://www.true-gaming.net/home/645253/capcom-%d9%84%d8%af%d9%8a%d9%87%d8%a7-%d8%a7%d8%b3%d8%aa%d9%81%d8%aa%d8%a7%d8%a1-%d9%8a%d8%ae%d8%b5-%d9%84%d8%b9%d8%a8%d8%a9-onimusha-way-of-the-sword-%d9%84%d9%84%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af/",
+     "publishedAt": "2026-12-07T10:52:34.000Z",
+     "summary": "أطلقت شركة كابكوم اليوم استفتاء للاعبين يخص لعبة الاكشن Onimusha: Way of the Sword التي صدرت هذا العام وأعلنت معها عودة هذا العنوان بعد غياب طويل وتشير كابكوم بأن الاستفتاء سيفيد الشركة بالعمل على مشاريع مستقبلية. ربما يكون الامر مؤشرا جيدا بأننا قد نحصل على المزيد من العاب عنوان اونوموشا بالمضي قدما ولن ننتظر لسنوات […]",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "Capcom لديها استفتاء خاص بلعبة Onimusha: Way of the Sword، منها باستثناء المشاريع المستقبلية",
+     "summaryAr": "أعلنت شركة كابكوم اليوم استفتاء لسبب يخص لعبة الاكشن Onimusha: Way of the Sword التي صدرت هذا العام وتمكنوا من العودة لهذا العنوان بعد غياب وكابكوم ذلك الاستفتاء سيفيد الشركة للعمل على مشاريع مستقبلية. ربما يكون الأمر جيدا"
     },
     {
      "outlet": "True Gaming",
-     "title": "Sean Murray يؤكّد بأنّ Light No Fire لا زالت قيد التطوير ولن نحصل على أي تحديثات جديدة قريباً",
-     "link": "https://www.true-gaming.net/home/645213/sean-murray-%d9%8a%d8%a4%d9%83%d9%91%d8%af-%d8%a8%d8%a3%d9%86%d9%91-light-no-fire-%d9%84%d8%a7-%d8%b2%d8%a7%d9%84%d8%aa-%d9%82%d9%8a%d8%af-%d8%a7%d9%84%d8%aa%d8%b7%d9%88%d9%8a%d8%b1-%d9%88%d9%84%d9%86/",
-     "publishedAt": "2026-12-06T16:28:33.000Z",
-     "summary": "ظهر Sean Murray الاسم الشهير في فريق التطوير Hello Games في بث PC Gaming Show الأخير للحديث بشكل سريع عن مشروع الفريق التالي Light No Fire مؤكداً بأنّ اللعبة لا زالت قيد التطوير وبأنّها أكثر مشاريع الفريق طموحاً حتى الآن. Murray ذكر بأنّ الفريق ليس مستعداً لمشاركتنا بأي جديد حول اللعبة بعد ولكنّه يشوّق لحصولنا […]",
+     "title": "إشاعة: الكشف عن لعبة Final Fantasy XVII بحفل الجوائز The Game Awards",
+     "link": "https://www.true-gaming.net/home/645250/%d8%a5%d8%b4%d8%a7%d8%b9%d8%a9-%d8%a7%d9%84%d9%83%d8%b4%d9%81-%d8%b9%d9%86-%d9%84%d8%b9%d8%a8%d8%a9-final-fantasy-xvii-%d8%a8%d8%ad%d9%81%d9%84-%d8%a7%d9%84%d8%ac%d9%88%d8%a7%d8%a6%d8%b2-the-game-awa/",
+     "publishedAt": "2026-12-07T10:49:11.000Z",
+     "summary": "كما جرت العادة قبل انطلاق حفل الجوائز نسمع الكثير من الشائعات حول ألعاب قد نراها بالحفل وأحدثها يشير لكوننا سنشهد الكشف الرسمي عن الجزء السابع عشر من سلسلة العاب فاينل فانتسي من سكوير اينكس وإليكم معلومات اللعبة بحسب الإشاعة: اللعبة ستكون مختلفة عن العاب السلسلة الأخيرة بتوجهها الفني وحجم عالمها و سنخوض المغامرة هذه المرة […]",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "إشاعة: الكشف عن لعبة Final Fantasy XVII بحفل جوائز The Game Awards",
+     "summaryAr": "كما جرت العادة قبل انطلاق حفل الجوائز نسمع الكثير من الشائعات حول ألعاب قد نراها بالحفل وأحدثها يشير لكوننا سنشهد الكشف الرسمي عن الجزء السابع عشر من سلسلة العاب فاينل فانتسي من سكوير اينكس وإليكم معلومات اللعبة بحسب الإشاعة: اللعبة ستكون م"
     },
     {
      "outlet": "True Gaming",
-     "title": "Ubisoft تكشف عن خارطة الطريق للعبة Rayman Legends Retold",
-     "link": "https://www.true-gaming.net/home/645212/ubisoft-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d9%86-%d8%ae%d8%a7%d8%b1%d8%b7%d8%a9-%d8%a7%d9%84%d8%b7%d8%b1%d9%8a%d9%82-%d9%84%d9%84%d8%b9%d8%a8%d8%a9-rayman-legends-retold/",
-     "publishedAt": "2026-12-06T16:23:55.000Z",
-     "summary": "صدر ريميك لعبة المغامرات والمنصات Rayman Legends قبل بضعة أيام على الحاسب الشخصي وجميع الأجهزة المنزلية وقد كشفت Ubisoft عن خارطة الطريق للعبة التي ستحصل قريباً على أول تحديثاتها والذي يقدّم عدد من التحسينات العامة على تجربة اللعب مع عدد من المراحل الجديدة بتصميم الـ8 بت. اللعبة ستحصل في الربع الأول من العام المقبل على […]",
+     "title": "إعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time “بطل الزمن”",
+     "link": "https://www.true-gaming.net/home/645248/%d8%a5%d8%b9%d9%84%d8%a7%d9%86-%d8%aa%d9%84%d9%81%d8%b2%d9%8a%d9%88%d9%86%d9%8a-%d8%ac%d8%af%d9%8a%d8%af-%d9%84%d9%84%d8%b9%d8%a8%d8%a9-the-legend-of-zelda-ocarina-of-time-%d8%a8%d8%b7%d9%84-%d8%a7/",
+     "publishedAt": "2026-12-07T10:44:38.000Z",
+     "summary": "تشاركنا نتنندو اليابان اليوم بإعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time التي صدرت بشهر نوفمبر الماضي لجهاز الننتندو سويتش2 ولاقت الكثير من الإعجاب وهي نسخة الريميك للنسخة الأصلية التي صدرت لجهاز الننتندو64 بالعام 1998. الإعلان التلفزيوني بعنوان “بطل الزمن” وهي إشارة لبطل اللعبة “لينك” الذي ينتقل بين الزمن بهذه المغامرة.",
      "image": "",
-     "lang": "ar"
+     "lang": "ar",
+     "titleAr": "إعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time “بطل الزمن”",
+     "summaryAr": "تشاركنا نتنندو اليابان اليوم بإعلان تلفزيوني جديد للعبة The Legend of Zelda: Ocarina of Time التي صدرت بشهر نوفمبر الماضي لننتندو سويتش2 ولاقت الكثير من الإعجاب وهي نسخة الريميك للنسخة الأصلية التي صدرت للننتندو64 بالعام 1998."
     }
    ]
   },
@@ -1354,12 +1442,47 @@
    "items": [
     {
      "outlet": "IGN Middle East",
+     "title": "Spider-Man: Beyond the Spider-Verse Official Trailer",
+     "link": "https://me.ign.com/en/spider-man-beyond-the-spider-verse/250285/spider-man-beyond-the-spider-verse-official-trailer",
+     "publishedAt": "2026-12-07T08:41:58.000Z",
+     "summary": "Miles Morales returns for the final chapter of Sony Pictures Animation's Oscar-winning Spider-Verse saga, Spider-Man: Beyond the Spider-Verse. Hunted by Miguel O’Hara’s Spider Society and uncertain whether he can trust the friends who once stood beside him, Miles finds himself trapped in a universe where he comes face-to-face with the Prowler - an alternate version of himself who never became Spider-Man. With his father’s life at stake, Miles has to find his way home and fight to change a future he refuses to believe is already written. Once again stretching the boundaries of what’s possible with animation, Beyond the Spider-Verse is directed by Bob Persichetti and Justin K. Thompson, and is being produced by Phil Lord, Christopher Miller, Amy Pascal, Avi Arad, and Jinko Gotoh from a screenplay by Lord, Miller, and David Callaham.Spider-Man: Beyond the Spider-Verse opens in theaters on June 18, 2027.",
+     "image": "https://sm.ign.com/ign_me/video/s/spider-man/spider-man-beyond-the-spider-verse-official-trailer_86vh.jpg",
+     "lang": "en",
+     "titleAr": "Spider-Man: Beyond the Spider-Verse العرض الرسمي",
+     "summaryAr": "يعود مايلز موراليس في الفصل الأخير من ملحمة Spider-Verse الحائزة على جائزة الأوسكار من شركة Sony Pictures Animation، Spider-Man: Beyond the Spider-Verse. يتم مطاردته من قبل جمعية العنكبوت التابعة لميغيل أوهارا وهو غير متأكد مما إذا كان يمكنه الوثوق بالأصدقاء الذين كانوا في السابق"
+    },
+    {
+     "outlet": "IGN Middle East",
+     "title": "Halo Co-Creator Marcus Lehto Says He's Open to Helping Methodical Games With the Franchise's Next Chapter",
+     "link": "https://me.ign.com/en/halo-campaign-evolved/250283/halo-co-creator-marcus-lehto-says-hes-open-to-helping-methodical-games-with-the-franchises-next-chap",
+     "publishedAt": "2026-12-07T03:51:13.000Z",
+     "summary": "Full circle. The next Halo game is being overseen by Xbox and Activision's Methodical Games , and franchise co-creator Marcus Lehto said he's willing to lend a hand if it wants the help. The flagship Xbox franchise has been in a rough patch the last few years. It's been almost …",
+     "image": "https://sm.ign.com/ign_me/news/h/halo-co-cr/halo-co-creator-marcus-lehto-says-hes-open-to-helping-method_vv5a.jpg",
+     "lang": "en",
+     "titleAr": "يقول ماركوس ليتو، أحد مؤسسي لعبة Halo، إنه منفتح على مساعدة الألعاب المنهجية في الفصل التالي من السلسلة",
+     "summaryAr": "دائرة كاملة. يتم الإشراف على لعبة Halo التالية بواسطة Xbox و Activision's Methodical Games، وقال ماركوس ليتو، منشئ الامتياز المشارك، إنه على استعداد لتقديم المساعدة إذا أراد المساعدة. لقد كان امتياز Xbox الرائد في مرحلة صعبة"
+    },
+    {
+     "outlet": "IGN Middle East",
+     "title": "Bethesda Invites Sick Fan to Play The Elder Scrolls 6: Sentinel Early After They Feared They Wouldn't Make It to Launch",
+     "link": "https://me.ign.com/en/the-elder-scrolls-vi-sentinel/250284/bethesda-invites-sick-fan-to-play-the-elder-scrolls-6-sentinel-early-after-they-feared-they-wouldnt",
+     "publishedAt": "2026-12-06T22:14:21.000Z",
+     "summary": "\"…this team of people really take pride in and love the stuff they're making.\" A terminally ill Skyrim fan was worried they wouldn't make it to the launch of The Elder Scrolls 6: Sentinel , so Bethesda flew them out to play it early. The story started when Reddit user kingvince1512 took the time to vent about their position in early …",
+     "image": "https://sm.ign.com/ign_me/news/b/bethesda-i/bethesda-invites-sick-fan-to-play-the-elder-scrolls-6-sentin_7p4d.jpg",
+     "lang": "en",
+     "titleAr": "Bethesda تدعو Sick Fan للعب لعبة The Elder Scrolls 6: Sentinel مبكرًا بعد أن كانوا يخشون عدم إمكانية إطلاقها",
+     "summaryAr": "\"...هذا الفريق من الأشخاص يفخر حقًا بالأشياء التي يصنعونها ويحبونها.\" كان أحد مشجعي Skyrim المصابين بمرض عضال يشعر بالقلق من أنهم لن يتمكنوا من الوصول إلى إطلاق The Elder Scrolls 6: Sentinel، لذلك نقلتهم Bethesda للعبها مبكرًا. الحادي والعشرين"
+    },
+    {
+     "outlet": "IGN Middle East",
      "title": "Denis Villeneuve Tells Florence Pugh He's 'Thinking About It' After She Asked to Play the Next Bond Villain",
      "link": "https://me.ign.com/en/dune-part-three/250266/denis-villeneuve-tells-florence-pugh-hes-thinking-about-it-after-she-asked-to-play-the-next-bond-vil",
      "publishedAt": "2026-12-06T19:51:10.000Z",
      "summary": "In his sights. 007 director Denis Villeneuve has responded to Florence Pugh after she expressed interest in playing the next James Bond villain. After Robert Pattinson was confirmed to play the next incarnation of the legendary secret service agent last month, online discussion surrounding the new movie has shifted to focus …",
      "image": "https://sm.ign.com/ign_me/news/d/denis-vill/denis-villeneuve-tells-florence-pugh-hes-thinking-about-it-a_m4mh.jpg",
-     "lang": "en"
+     "lang": "en",
+     "titleAr": "دينيس فيلنوف يخبر فلورنس بوغ أنه \"يفكر في الأمر\" بعد أن طلبت لعب دور الشرير التالي",
+     "summaryAr": "في مشاهده. استجاب مخرج فيلم 007، دينيس فيلنوف، لفلورنس بوغ بعد أن أعربت عن اهتمامها بلعب دور الشرير التالي لجيمس بوند. بعد أن تم تأكيد أن روبرت باتينسون سيلعب التجسيد التالي للخدمة السرية الأسطورية"
     },
     {
      "outlet": "IGN Middle East",
@@ -1534,11 +1657,11 @@
     },
     {
      "outlet": "IGN Middle East",
-     "title": "Arkham Horror: The Card Game - Digital Announcement Trailer",
-     "link": "https://me.ign.com/en/tabletop-1/250274/arkham-horror-the-card-game-digital-announcement-trailer",
+     "title": "Arkham Horror: The Card Game Is Coming to PC and Mac in 2027",
+     "link": "https://me.ign.com/en/arkham-horror-the-card-game/250272/arkham-horror-the-card-game-is-coming-to-pc-and-mac-in-2027",
      "publishedAt": "2026-12-04T20:30:00.000Z",
-     "summary": "A co-op Lovecraftian roleplaying card game. Fight eldritch monsters, gather clues, and build a deck around your investigator's past. Every wound follows you to the end of the campaign. Play solo or with up to three friends. Based on the award-winning tabletop game from Fantasy Flight Games.",
-     "image": "https://sm.ign.com/ign_me/video/a/arkham-hor/arkham-horror-the-card-game-digital-announcement-trailer_trhu.png",
+     "summary": "From tabletop to digital. Announced today during Fantasy Flight Games’ “In-Flight Report” at PAX Unplugged, the popular cooperative Arkham Horror: The Card Game is making the jump from the tabletop and bringing all the cults, demons, and eldritch horrors fans love to PC and Mac next year. Originally released a decade ago,",
+     "image": "https://sm.ign.com/ign_me/news/a/arkham-hor/arkham-horror-the-card-game-is-coming-to-pc-and-mac-in-2027_z4dw.png",
      "lang": "en"
     },
     {
@@ -1549,36 +1672,17 @@
      "summary": "",
      "image": "https://sm.ign.com/ign_me/gallery/a/arkham-hor/arkham-horror-the-card-game-digital-screenshots_qv1e.png",
      "lang": "en"
-    },
-    {
-     "outlet": "IGN Middle East",
-     "title": "Arkham Horror: The Card Game Is Coming to PC and Mac in 2027",
-     "link": "https://me.ign.com/en/arkham-horror-the-card-game/250272/arkham-horror-the-card-game-is-coming-to-pc-and-mac-in-2027",
-     "publishedAt": "2026-12-04T20:30:00.000Z",
-     "summary": "From tabletop to digital. Announced today during Fantasy Flight Games’ “In-Flight Report” at PAX Unplugged, the popular cooperative Arkham Horror: The Card Game is making the jump from the tabletop and bringing all the cults, demons, and eldritch horrors fans love to PC and Mac next year. Originally released a decade ago,",
-     "image": "https://sm.ign.com/ign_me/news/a/arkham-hor/arkham-horror-the-card-game-is-coming-to-pc-and-mac-in-2027_z4dw.png",
-     "lang": "en"
-    },
-    {
-     "outlet": "IGN Middle East",
-     "title": "Denis Villeneuve Prays Dunesday Will Be a 'Celebration of Cinema' After Dune: Part 3's Release Date Was Crashed by Avengers: Doomsday",
-     "link": "https://me.ign.com/en/avengers-the-kang-dynasty/250251/denis-villeneuve-prays-dunesday-will-be-a-celebration-of-cinema-after-dune-part-3s-release-date-was",
-     "publishedAt": "2026-12-04T18:51:34.000Z",
-     "summary": "Lisan al-Gaib. Director Denis Villeneuve has made peace with Dune: Part 3 sharing a release date with Marvel's Avengers: Doomsday , saying he's at least hoping that the \"weekend will be a celebration of cinema.\" The filmmaker behind the Timothée Chalamet-starring sci-fi series made his feelings on the matter …",
-     "image": "https://sm.ign.com/ign_me/news/d/denis-vill/denis-villeneuve-prays-dunesday-will-be-a-celebration-of-cin_gnfs.jpg",
-     "lang": "en"
-    },
-    {
-     "outlet": "IGN Middle East",
-     "title": "Game Scoop! 881: GTA 6 Feels 10 Years Ahead of Its Time",
-     "link": "https://me.ign.com/en/kirby-and-the-world-beyond/250256/game-scoop-881-gta-6-feels-10-years-ahead-of-its-time",
-     "publishedAt": "2026-12-04T17:42:41.000Z",
-     "summary": "Welcome back to IGN Game Scoop!, the #1 video game podcast! This week your Omega Cops -- Daemon Hatfield, Justin Davis, Nick Limon, and Sam Claiborne -- are discussing Grand Theft Auto 6, Kirby and the World Beyond, Iron Man, Elden Ring, and more. And, of course, they play Video Game 20 Questions.Watch the video above or hit the link below to your favorite podcast service.Listen on:Apple PodcastsYouTubeSpotify Find previous episodes here!",
-     "image": "https://sm.ign.com/ign_me/video/g/game-scoop/game-scoop-881-gta-6-feels-10-years-ahead-of-its-time_ah2k.jpg",
-     "lang": "en"
     }
    ]
   }
  ],
- "feedErrors": []
+ "feedErrors": [],
+ "translation": {
+  "items": 48,
+  "cached": 48,
+  "chars": 14096,
+  "googleRequests": 95,
+  "googleFailures": 0,
+  "myMemoryRequests": 0
+ }
 }

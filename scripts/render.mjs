@@ -110,9 +110,9 @@ ${ld}
     <a class="brand" href="${homeHref}">${LOGO}<span>${esc(english ? 'Download Free Games' : SITE.name)}</span></a>
     <nav class="nav" aria-label="${english ? 'Main navigation' : 'تنقل رئيسي'}">
       <a href="${homeHref}#now">${english ? 'Free now' : 'متاحة الآن'}</a>
-      <a href="${homeHref}#soon">${english ? 'Coming soon' : 'قريبًا'}</a>
+      <a href="${english ? '/en/catalog/' : rel('catalog/')}">${english ? 'All games' : 'كل الألعاب'}</a>
+      <a href="${english ? '/en/deals/' : rel('deals/')}">${english ? 'Deals' : 'العروض'}</a>
       <a href="${homeHref}#forever">${english ? 'Free forever' : 'مجانية دائمًا'}</a>
-      <a href="${english ? '/en/#stores' : rel('guides/') }">${english ? 'Stores' : 'أدلة'}</a>
       <a href="${english ? '/en/news/' : rel('news/')}">${english ? 'Gaming news' : 'أخبار الألعاب'}</a>
       ${langHref ? `<a class="lang-switch" href="${esc(langHref)}" hreflang="${english ? 'ar' : 'en'}">${english ? 'العربية' : 'English'}</a>` : ''}
     </nav>

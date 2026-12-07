@@ -5,7 +5,7 @@
   --r:16px; --wrap:1080px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
 body{
   margin:0; background:var(--bg); color:var(--text);
   font-family:"Noto Sans Arabic","Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;
@@ -15,15 +15,15 @@ img{max-width:100%; display:block}
 a{color:inherit}
 .wrap{width:100%; max-width:var(--wrap); margin-inline:auto; padding-inline:18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:99}
-.skip:focus{inset-inline-start:8px;top:8px}
+.skip{position:absolute;inset-inline-start:8px;inset-block-start:-140px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:99}
+.skip:focus{inset-block-start:8px}
 
 /* header */
 .topbar{position:sticky;top:0;z-index:20;background:rgba(8,11,16,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .topbar__in{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:0}
 .logo{width:24px;height:24px;color:var(--accent);flex:none}
-.nav{display:flex;gap:16px;margin-inline-start:auto;font-size:.9rem;overflow-x:auto;scrollbar-width:none}
+.nav{display:flex;gap:16px;margin-inline-start:auto;font-size:.9rem;overflow-x:auto;scrollbar-width:none;contain:paint}
 .nav::-webkit-scrollbar{display:none}
 .nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 0}
 .nav a:hover,.nav a:focus-visible{color:var(--text)}
@@ -143,7 +143,7 @@ input::placeholder{color:#9a9aa3!important;opacity:1}
 .featured__shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,6,.96),rgba(5,5,6,.58) 45%,rgba(5,5,6,.04))}
 .featured__inner{position:relative;z-index:1;width:min(var(--wrap),100%);margin-inline:auto;padding:clamp(24px,6vw,72px);color:#fff}
 .featured .eyebrow{color:#ddd}.featured h1{font-size:clamp(2.1rem,6vw,4.5rem);line-height:1.08;margin:0 0 12px;max-width:18ch}.featured__copy{margin:0 0 12px;max-width:60ch;color:#ddd}.featured__meta{display:flex;gap:12px;flex-wrap:wrap;color:#ddd;margin-bottom:18px}.featured .btn{width:max-content;max-width:100%}
-.shelf{display:flex!important;gap:14px!important;overflow-x:auto;overflow-y:hidden;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.shelf{display:flex!important;gap:14px!important;overflow-x:auto;overflow-y:hidden;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#555 transparent;contain:paint}
 .shelf>.card{flex:0 0 clamp(180px,22vw,250px);scroll-snap-align:start}.shelf .card__media{aspect-ratio:3/4}.shelf .card__media img{object-fit:cover}
 .card__media.placeholder{display:grid;place-items:center;aspect-ratio:3/4;color:#aaa;background:linear-gradient(140deg,#19191d,#09090b)}.card__media.placeholder::after{content:"▧";font-size:2rem}
 @media(max-width:600px){.featured{min-height:54vh}.featured__inner{padding:24px 18px 28px}.featured__copy{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.shelf>.card{flex-basis:68vw;max-width:250px}}
@@ -182,3 +182,32 @@ html[lang="en"] .search-row{direction:ltr}
 .news-placeholder__glyph{font-size:2.4rem;color:#7d95b4;text-shadow:0 3px 16px #000}
 
 .news-card__media.placeholder::after{content:none!important;display:none!important}
+
+/* --- catalogue, deal artwork and EGP prices --- */
+.cat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.deal-card__media,.cat-card__media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#17243a,#0a0e14)}
+.deal-card__media img,.cat-card__media img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.deal-art{position:absolute;inset:0;z-index:0;display:grid;align-content:center;justify-items:center;gap:6px;padding:14px;text-align:center;background:radial-gradient(ellipse at 50% 20%,rgba(46,230,168,.16),transparent 70%),linear-gradient(135deg,#17243a,#0a0e14)}
+.deal-art__mark{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8fa5bf;font-weight:700}
+.deal-art__title{font-weight:800;font-size:.95rem;line-height:1.3;color:#e9f1fb;text-shadow:0 2px 10px #000}
+.deal-card__media .store,.cat-card__media .store{position:absolute;z-index:2;inset-block-start:8px;inset-inline-start:8px}
+.deal-prices .egp{font-size:1.05rem;font-weight:800;color:#f4f4f6}
+.deal-prices .usd{color:#93a4bb;font-size:.76rem;font-weight:600}
+.cat-controls{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 8px}
+.cat-controls label{display:grid;gap:5px;font-size:.8rem;color:var(--muted)}
+.cat-controls input,.cat-controls select{width:100%;min-height:44px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;padding:8px 11px}
+@media(min-width:620px){.cat-controls{grid-template-columns:2fr 1fr 1fr;align-items:end}}
+.cat-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cat-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:10px}
+.cat-row__media{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0d1420}
+.cat-row__media img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.cat-row__media .deal-art{padding:6px}
+.cat-row__media .deal-art__title{display:none}
+.cat-row__body{min-width:0}
+.cat-row__title{display:block;font-weight:700;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-row__meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;align-items:center;font-size:.78rem;color:var(--muted)}
+.cat-row>.btn{grid-column:1/-1;justify-self:start}
+@media(min-width:620px){.cat-row{grid-template-columns:150px minmax(0,1fr) auto;gap:14px}.cat-row>.btn{grid-column:auto;justify-self:end}}
+.cat-year{color:var(--muted);font-size:.78rem}
+.news-orig{color:var(--muted);font-size:.78rem;margin:0 0 6px;direction:ltr;text-align:left}
+.sec__more{margin:16px 0 0}

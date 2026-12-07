@@ -1,4 +1,5 @@
 import { editorialFor } from './editorial.mjs';
+import { translateMany, translationStats } from './translate.mjs';
 
 const UA = 'FreeGamesArabic/1.0';
 const strip = (s = '') => String(s).replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ').trim();
@@ -28,7 +29,7 @@ const xmlDecode = s => decodeEntities(String(s||'').replace(/<!\[CDATA\[([\s\S]*
 const truncateSummary=(text,max=1200)=>{if(text.length<=max)return text;const boundary=text.lastIndexOf(' ',max);return `${text.slice(0,boundary>0?boundary:max).trimEnd()}…`;};
 const xmlMediaUrl = value => { const raw=String(value||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').trim(); return /^https?:\/\//i.test(raw)?raw:''; };
 const xmlTag = (block, tag) => { const safe=tag.replace(':','\\:'); const m=block.match(new RegExp(`<${safe}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${safe}>`,'i')); return m ? xmlDecode(m[1]) : ''; };
-export async function fetchNews(previous=[]) {
+export async function fetchNews(previous=[], { translate = true, maxTranslate = Number(process.env.NEWS_TRANSLATE_MAX || 48) } = {}) {
  const old=new Map(previous.map(x=>[x.outlet,x])); const errors=[];
  const results=await Promise.all(NEWS_FEEDS.map(async feed=>{
    const xml=await getText(feed.url); if(!xml || !/<(?:rss|feed)\b/i.test(xml)) { errors.push(feed.outlet); return old.get(feed.outlet) || null; }
@@ -45,7 +46,32 @@ export async function fetchNews(previous=[]) {
    }).filter(Boolean);
    if(!items.length) errors.push(feed.outlet); return items.length?{outlet:feed.outlet,url:feed.url,items}:old.get(feed.outlet)||null;
  }));
- return {feeds:results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25).map(i=>({...i,summary:truncateSummary(cleanSummary(i.summary),1200),image:xmlMediaUrl(i.image)}))})),errors};
+ const feeds=results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25).map(i=>({...i,summary:truncateSummary(cleanSummary(i.summary),1200),image:xmlMediaUrl(i.image)}))}));
+
+ // Arabic translation for the English-language outlets. Cached by article link so a
+ // headline is never translated twice across builds when the previous snapshot survives.
+ const cache=new Map();
+ for(const f of previous||[]) for(const it of (f.items||[])) if(it.link&&it.titleAr) cache.set(it.link,{titleAr:it.titleAr,summaryAr:it.summaryAr||''});
+ const fresh=[];
+ for(const f of feeds){ if(f.lang==='ar') continue; for(const it of f.items){ if(cache.has(it.link)) continue; fresh.push({feed:f,item:it}); } }
+ fresh.sort((a,b)=>new Date(b.item.publishedAt)-new Date(a.item.publishedAt));
+ const picked=fresh.slice(0,Math.max(0,maxTranslate));
+ let translated=0;
+ if(translate&&picked.length){
+   const titleInputs=picked.map(x=>x.item.title);
+   const summaryInputs=picked.map(x=>String(x.item.summary||'').replace(/\s+/g,' ').trim().slice(0,240));
+   const [titles,summaries]=await Promise.all([translateMany(titleInputs,{concurrency:4}),translateMany(summaryInputs,{concurrency:4})]);
+   picked.forEach((x,i)=>{
+     const titleAr=titles[i];
+     if(!titleAr) return;
+     const summaryAr=summaries[i]||'';
+     x.item.titleAr=titleAr; x.item.summaryAr=summaryAr;
+     cache.set(x.item.link,{titleAr,summaryAr});
+     translated++;
+   });
+ }
+ for(const f of feeds){ for(const it of f.items){ const c=cache.get(it.link); if(c){it.titleAr=c.titleAr; if(c.summaryAr) it.summaryAr=c.summaryAr;} } }
+ return {feeds,errors,translation:{items:translated,cached:cache.size,...translationStats()}};
 }
 
 const itchCache = new Map();
@@ -96,22 +122,39 @@ async function enrichGames(games,previous=[]){
 }
 
 const allowedDealStores=new Set(['Steam','GOG','Epic Games Store','Epic Games','EA Play','EA App','Xbox','Microsoft Store','Ubisoft Store','Ubisoft Connect']);
-export async function fetchDeals(){
+export async function fetchDeals({ pages = 3, perStore = 60 } = {}){
   const deals={
     Steam:['1'], GOG:['7'], 'Epic Games Store':['25'],
   };
   const result=[];
+  const seen=new Set();
   for (const [store, ids] of Object.entries(deals)) {
-    const url=`https://www.cheapshark.com/api/1.0/deals?storeID=${ids.join(',')}&upperPrice=50&pageSize=60&sortBy=Savings&onSale=1`;
-    const rows=await fetchJson(url);
-    if(!Array.isArray(rows))continue;
-    for(const x of rows){
-      const sale=Number(x.salePrice),normal=Number(x.normalPrice),savings=Number(x.savings);
-      if(!(sale>0&&Number.isFinite(normal)&&normal>sale&&savings>0&&x.dealID))continue;
-      result.push({title:x.title,store,oldPrice:normal,newPrice:sale,discount:Math.round(savings),url:`https://www.cheapshark.com/redirect?dealID=${x.dealID}`,thumb:x.thumb||'',updatedAt:x.lastChange?new Date(Number(x.lastChange)*1000).toISOString():null});
+    for (let page = 0; page < pages; page++) {
+      const url=`https://www.cheapshark.com/api/1.0/deals?storeID=${ids.join(',')}&upperPrice=50&pageSize=60&sortBy=Savings&onSale=1&pageNumber=${page}`;
+      const rows=await fetchJson(url);
+      if(!Array.isArray(rows)||!rows.length)break;
+      for(const x of rows){
+        const sale=Number(x.salePrice),normal=Number(x.normalPrice),savings=Number(x.savings);
+        if(!(sale>0&&Number.isFinite(normal)&&normal>sale&&savings>0&&x.dealID))continue;
+        const key=`${store}:${x.title}`;
+        if(seen.has(key))continue;
+        seen.add(key);
+        const appid=Number(x.steamAppID||0);
+        result.push({
+          title:x.title,store,oldPrice:normal,newPrice:sale,discount:Math.round(savings),
+          url:`https://www.cheapshark.com/redirect?dealID=${x.dealID}`,
+          thumb:x.thumb||'',
+          cover: appid ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg` : (x.thumb||''),
+          steamAppID: appid||null,
+          steamRating: x.steamRatingText||null,
+          metacritic: Number(x.metacriticScore||0)||null,
+          updatedAt:x.lastChange?new Date(Number(x.lastChange)*1000).toISOString():null,
+        });
+      }
+      await new Promise(r=>setTimeout(r,300));
     }
   }
-  return Object.entries(Object.groupBy(result,d=>d.store)).flatMap(([store,rows])=>rows.sort((a,b)=>b.discount-a.discount).slice(0,10)).sort((a,b)=>b.discount-a.discount);
+  return Object.entries(Object.groupBy(result,d=>d.store)).flatMap(([store,rows])=>rows.sort((a,b)=>b.discount-a.discount).slice(0,perStore)).sort((a,b)=>b.discount-a.discount);
 }
 export async function fetchFreeHubs(){
  return Promise.all(Object.entries(storefrontPages).map(async([store,url])=>{

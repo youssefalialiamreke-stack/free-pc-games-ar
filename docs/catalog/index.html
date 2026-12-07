@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل الألعاب المجانية — تحميل ألعاب مجانية</title>
+<meta name="description" content="٤٬٨٥٤ لعبة كمبيوتر مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.">
+<link rel="canonical" href="https://tahmil-al3ab.pages.dev/catalog/">
+<link rel="alternate" hreflang="en" href="https://tahmil-al3ab.pages.dev/en/catalog/"><link rel="alternate" hreflang="x-default" href="https://tahmil-al3ab.pages.dev/catalog/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0e14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="تحميل ألعاب مجانية">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="كل الألعاب المجانية — تحميل ألعاب مجانية">
+<meta property="og:description" content="٤٬٨٥٤ لعبة كمبيوتر مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.">
+<meta property="og:url" content="https://tahmil-al3ab.pages.dev/catalog/">
+<meta property="og:image" content="https://tahmil-al3ab.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كل الألعاب المجانية — تحميل ألعاب مجانية">
+<meta name="twitter:description" content="٤٬٨٥٤ لعبة كمبيوتر مجانية من المتاجر الرسمية، ببحث فوري وفلترة بالمتجر.">
+<meta name="twitter:image" content="https://tahmil-al3ab.pages.dev/assets/og.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3 6.8 3.8L12 11.9 5.2 8.1 12 4.3ZM5 9.9l6 3.4v6.4l-6-3.4V9.9Zm8 9.8v-6.4l6-3.4v6.4l-6 3.4Z" fill="currentColor"/></svg><span>تحميل ألعاب مجانية</span></a>
+    <nav class="nav" aria-label="تنقل رئيسي">
+      <a href="/#now">متاحة الآن</a>
+      <a href="/catalog/">كل الألعاب</a>
+      <a href="/deals/">العروض</a>
+      <a href="/#forever">مجانية دائمًا</a>
+      <a href="/news/">أخبار الألعاب</a>
+      <a class="lang-switch" href="https://tahmil-al3ab.pages.dev/en/catalog/" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="sec"><div class="wrap">
+  <div class="sec__head"><h1>كل الألعاب المجانية</h1>
+  <p class="sec__sub">٤٬٨٥٤ لعبة مسجلة مجانًا على Steam وGOG وitch.io وقت آخر تحديث. ابحث، فلتر بالمتجر، وافتح الصفحة الرسمية.</p></div>
+  <div class="cat-controls">
+    <label class="search-field">بحث<div class="search-row"><input id="cat-q" type="search" placeholder="اسم اللعبة" autocomplete="off"></div></label>
+    <label>المتجر<select id="cat-store"><option value="">كل المتاجر</option></select></label>
+    <label>الترتيب<select id="cat-sort"><option value="reviews">الأكثر تقييمًا</option><option value="new">الأحدث</option><option value="name">الاسم</option></select></label>
+  </div>
+  <p class="result-count" id="cat-count" aria-live="polite"></p>
+  <ul class="cat-list" id="cat-list"></ul>
+  <p class="sec__more"><button class="btn" id="cat-more" type="button" hidden>شوف المزيد</button></p>
+  <p class="note">كل لعبة هنا مربوطة بصفحة متجرها الرسمية. لا نستضيف ملفات ولا نربط بنسخ غير رسمية. السعر صفر على المتجر وقت آخر تحديث.</p>
+</div></section><script>
+(() => {
+  const list = document.querySelector("#cat-list");
+  const q = document.querySelector("#cat-q");
+  const storeSel = document.querySelector("#cat-store");
+  const sortSel = document.querySelector("#cat-sort");
+  const more = document.querySelector("#cat-more");
+  const countEl = document.querySelector("#cat-count");
+  const isEn = document.documentElement.lang === "en";
+  const PAGE = 60;
+  const CTA = isEn ? "Official store" : "المتجر الرسمي";
+  let rows = [], filtered = [], shown = 0;
+  const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const nf = (n) => Number(n || 0).toLocaleString(isEn ? "en-US" : "ar-EG");
+  const storeName = (k) => ({ steam: "Steam", gog: "GOG", itch: "itch.io" })[k] || k;
+  const rowHtml = (r) => {
+    const href = r.g ? "../game/" + r.g + "/" : r.u;
+    const img = r.c ? '<img src="' + esc(r.c) + '" alt="" loading="lazy" width="460" height="215" referrerpolicy="no-referrer" onerror="this.remove()">' : "";
+    const chips = (r.r ? '<span class="chip chip--ok">' + nf(r.r) + "%</span>" : "") + (r.y ? '<span class="cat-year">' + r.y + "</span>" : "");
+    return '<li class="cat-row"><a class="cat-row__media" href="' + esc(href) + '" tabindex="-1" aria-hidden="true"><span class="deal-art"><span class="deal-art__mark">' + esc(storeName(r.s)) + "</span></span>" + img + "</a>"
+      + '<div class="cat-row__body"><a class="cat-row__title" href="' + esc(href) + '">' + esc(r.t) + '</a><p class="cat-row__meta"><span class="chip">' + esc(storeName(r.s)) + "</span>" + chips + "</p></div>"
+      + '<a class="btn btn--ghost" href="' + esc(r.u) + '" target="_blank" rel="noopener">' + CTA + "</a></li>";
+  };
+  const paint = (reset) => {
+    if (reset) { list.innerHTML = ""; shown = 0; }
+    const slice = filtered.slice(shown, shown + PAGE);
+    list.insertAdjacentHTML("beforeend", slice.map(rowHtml).join(""));
+    shown += slice.length;
+    more.hidden = shown >= filtered.length;
+    countEl.textContent = (isEn ? nf(shown) + " of " + nf(filtered.length) + " games" : nf(shown) + " من " + nf(filtered.length) + " لعبة");
+  };
+  const apply = () => {
+    const term = (q.value || "").trim().toLowerCase();
+    const st = storeSel.value;
+    filtered = rows.filter((r) => (!term || r.t.toLowerCase().indexOf(term) >= 0) && (!st || r.s === st));
+    const mode = sortSel.value;
+    filtered.sort((a, b) => mode === "name" ? a.t.localeCompare(b.t) : mode === "new" ? (b.y || 0) - (a.y || 0) : (b.n || 0) - (a.n || 0));
+    paint(true);
+  };
+  q.addEventListener("input", apply);
+  storeSel.addEventListener("change", apply);
+  sortSel.addEventListener("change", apply);
+  more.addEventListener("click", () => paint(false));
+  fetch("../data/catalog.json").then((r) => r.json()).then((d) => {
+    rows = d.games || [];
+    const stores = [...new Set(rows.map((r) => r.s))];
+    storeSel.innerHTML = '<option value="">' + (isEn ? "All stores" : "كل المتاجر") + "</option>" + stores.map((s) => '<option value="' + esc(s) + '">' + esc(storeName(s)) + "</option>").join("");
+    apply();
+  }).catch(() => { countEl.textContent = isEn ? "The catalogue could not be loaded. Reload the page." : "تعذر تحميل الكتالوج. أعد تحميل الصفحة."; });
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__brand">تحميل ألعاب مجانية</p>
+    <p>نجمع العروض من الصفحات الرسمية للمتاجر فقط: Epic Games Store، Steam، GOG، Prime Gaming، itch.io. لا نستضيف أي ملفات ولا ننشر روابط نسخ مقرصنة.</p>
+    <p class="foot__links"><a href="/guides/">أدلة الاستخدام</a> · <a href="/about/">عن الموقع</a> · <a href="/sitemap.xml">خريطة الموقع</a></p>
+    <p class="foot__legal">هذا الموقع مستقل وغير تابع لأي من المتاجر المذكورة. أسماء المتاجر وعلاماتها ملك لأصحابها.</p>
+  </div>
+</footer>
+</body>
+</html>
