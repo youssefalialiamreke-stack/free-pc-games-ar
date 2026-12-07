@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T04:22:11.725Z",
+ "updatedAt": "2026-12-07T04:22:38.841Z",
  "feeds": [
   {
    "outlet": "IGN",
@@ -1411,13 +1411,13 @@
   }
  ],
  "feedErrors": [
-  "Rock Paper Shotgun",
+  "IGN",
   "Eurogamer",
+  "PC Gamer",
+  "Rock Paper Shotgun",
   "GamesIndustry.biz",
   "GameSpot",
-  "PC Gamer",
   "IGN Middle East",
-  "IGN",
   "True Gaming"
  ]
 }
