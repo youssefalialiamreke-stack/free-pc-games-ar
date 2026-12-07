@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T02:17:25.946Z",
+ "updatedAt": "2026-12-07T02:30:18.816Z",
  "games": [
   {
    "title": "Strange Antiquities",
@@ -12,7 +12,7 @@
    "endsAt": "2026-12-10T16:00:00.000Z",
    "kind": "claim",
    "slug": "epic-strange-antiquities",
-   "page": "/free-pc-games-ar/game/epic-strange-antiquities/"
+   "page": "/game/epic-strange-antiquities/"
   },
   {
    "title": "Mystery Game 1 - Holiday Sale 2026",
@@ -25,7 +25,7 @@
    "endsAt": "2026-12-17T16:00:00.000Z",
    "kind": "soon",
    "slug": "epic-mystery-game-1-holiday-sale-2026",
-   "page": "/free-pc-games-ar/game/epic-mystery-game-1-holiday-sale-2026/"
+   "page": "/game/epic-mystery-game-1-holiday-sale-2026/"
   },
   {
    "title": "The Dark Queen of Mortholme",
@@ -38,7 +38,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-dark-queen-of-mortholme",
-   "page": "/free-pc-games-ar/game/itch-the-dark-queen-of-mortholme/"
+   "page": "/game/itch-the-dark-queen-of-mortholme/"
   },
   {
    "title": "Raccoon Girl Becca",
@@ -51,7 +51,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-raccoon-girl-becca",
-   "page": "/free-pc-games-ar/game/itch-raccoon-girl-becca/"
+   "page": "/game/itch-raccoon-girl-becca/"
   },
   {
    "title": "Prism Planet",
@@ -64,7 +64,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-prism-planet",
-   "page": "/free-pc-games-ar/game/itch-prism-planet/"
+   "page": "/game/itch-prism-planet/"
   },
   {
    "title": "The Wormchelor: A Dating Show for Worms",
@@ -77,7 +77,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-wormchelor-a-dating-show-for-worms",
-   "page": "/free-pc-games-ar/game/itch-the-wormchelor-a-dating-show-for-worms/"
+   "page": "/game/itch-the-wormchelor-a-dating-show-for-worms/"
   },
   {
    "title": "Doki Doki Literature Club!",
@@ -90,7 +90,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-doki-doki-literature-club",
-   "page": "/free-pc-games-ar/game/itch-doki-doki-literature-club/"
+   "page": "/game/itch-doki-doki-literature-club/"
   },
   {
    "title": "Undercard Physics Boxing",
@@ -103,7 +103,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-undercard-physics-boxing",
-   "page": "/free-pc-games-ar/game/itch-undercard-physics-boxing/"
+   "page": "/game/itch-undercard-physics-boxing/"
   },
   {
    "title": "The Thief, the Witch, the Toad and the Mushroom",
@@ -116,7 +116,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-thief-the-witch-the-toad-and-the-mushroom",
-   "page": "/free-pc-games-ar/game/itch-the-thief-the-witch-the-toad-and-the-mushroom/"
+   "page": "/game/itch-the-thief-the-witch-the-toad-and-the-mushroom/"
   },
   {
    "title": "\"Voices Of The Void\" Alpha",
@@ -129,7 +129,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-voices-of-the-void-alpha",
-   "page": "/free-pc-games-ar/game/itch-voices-of-the-void-alpha/"
+   "page": "/game/itch-voices-of-the-void-alpha/"
   },
   {
    "title": "Every Last Grain",
@@ -142,7 +142,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-every-last-grain",
-   "page": "/free-pc-games-ar/game/itch-every-last-grain/"
+   "page": "/game/itch-every-last-grain/"
   },
   {
    "title": "The Freak Circus",
@@ -155,7 +155,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-freak-circus",
-   "page": "/free-pc-games-ar/game/itch-the-freak-circus/"
+   "page": "/game/itch-the-freak-circus/"
   },
   {
    "title": "ERROR143",
@@ -168,7 +168,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-error143",
-   "page": "/free-pc-games-ar/game/itch-error143/"
+   "page": "/game/itch-error143/"
   },
   {
    "title": "Toss Office",
@@ -181,7 +181,7 @@
    "worth": null,
    "description": "",
    "slug": "itch-toss-office",
-   "page": "/free-pc-games-ar/game/itch-toss-office/"
+   "page": "/game/itch-toss-office/"
   },
   {
    "title": "Painkiller RTX",
@@ -194,7 +194,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-painkiller-rtx",
-   "page": "/free-pc-games-ar/game/gog-painkiller-rtx/"
+   "page": "/game/gog-painkiller-rtx/"
   },
   {
    "title": "Knytt Classic",
@@ -207,7 +207,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-knytt-classic",
-   "page": "/free-pc-games-ar/game/gog-knytt-classic/"
+   "page": "/game/gog-knytt-classic/"
   },
   {
    "title": "Lumina Veil",
@@ -220,7 +220,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-lumina-veil",
-   "page": "/free-pc-games-ar/game/gog-lumina-veil/"
+   "page": "/game/gog-lumina-veil/"
   },
   {
    "title": "Citadel Remonstered",
@@ -233,7 +233,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-citadel-remonstered",
-   "page": "/free-pc-games-ar/game/gog-citadel-remonstered/"
+   "page": "/game/gog-citadel-remonstered/"
   },
   {
    "title": "Chapel 3-D: The Ascent",
@@ -246,7 +246,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-chapel-3-d-the-ascent",
-   "page": "/free-pc-games-ar/game/gog-chapel-3-d-the-ascent/"
+   "page": "/game/gog-chapel-3-d-the-ascent/"
   },
   {
    "title": "Golden Gate 2: Goddess Heart",
@@ -259,7 +259,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-golden-gate-2-goddess-heart",
-   "page": "/free-pc-games-ar/game/gog-golden-gate-2-goddess-heart/"
+   "page": "/game/gog-golden-gate-2-goddess-heart/"
   },
   {
    "title": "S.T.A.L.K.E.R. G.A.M.M.A.",
@@ -272,7 +272,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-s-t-a-l-k-e-r-g-a-m-m-a",
-   "page": "/free-pc-games-ar/game/gog-s-t-a-l-k-e-r-g-a-m-m-a/"
+   "page": "/game/gog-s-t-a-l-k-e-r-g-a-m-m-a/"
   },
   {
    "title": "Call of the Void",
@@ -285,7 +285,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-call-of-the-void",
-   "page": "/free-pc-games-ar/game/gog-call-of-the-void/"
+   "page": "/game/gog-call-of-the-void/"
   },
   {
    "title": "BROK - Natal Tail, A New Christmas",
@@ -298,7 +298,7 @@
    "worth": null,
    "description": "",
    "slug": "gog-brok-natal-tail-a-new-christmas",
-   "page": "/free-pc-games-ar/game/gog-brok-natal-tail-a-new-christmas/"
+   "page": "/game/gog-brok-natal-tail-a-new-christmas/"
   }
  ],
  "errors": {

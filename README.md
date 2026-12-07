@@ -32,13 +32,16 @@ If a source fails, the build keeps that store's last known good entries from `do
 
 ## Deploy
 
-GitHub Pages serves `main` / `docs`. `.github/workflows/refresh.yml` rebuilds and commits every 6 hours, so the published list never goes stale.
-
-Custom domain or a different URL: set `SITE_ORIGIN` and `SITE_BASE` when building, e.g.
+The site is hosted on **Cloudflare Pages**, project `tahmil-al3ab`, at <https://tahmil-al3ab.pages.dev>. Pages serves the contents of `docs/` directly, so a deploy is just an upload of that folder:
 
 ```bash
-SITE_ORIGIN=https://example.com SITE_BASE=/ npm run build
+SITE_ORIGIN=https://tahmil-al3ab.pages.dev SITE_BASE=/ npm run build
+npx wrangler pages deploy docs --project-name=tahmil-al3ab --branch=main
 ```
+
+`SITE_ORIGIN` and `SITE_BASE` matter: they decide the absolute URLs in canonicals, Open Graph tags and `sitemap.xml`, and whether asset paths start at `/` or at a sub-folder. For Pages they must be the domain above and `/`.
+
+The deploy needs a Cloudflare API token with **Cloudflare Pages: Edit** on the account; the CI workflow reads it from the repository secret `CLOUDFLARE_API_TOKEN` (plus `CLOUDFLARE_ACCOUNT_ID`).
 
 ## Auto refresh (one extra step on GitHub)
 
@@ -47,5 +50,8 @@ SITE_ORIGIN=https://example.com SITE_BASE=/ npm run build
 1. On GitHub, open **Add file → Create new file**.
 2. Name it `.github/workflows/refresh.yml`.
 3. Paste the contents of `scripts/deploy/refresh-workflow.yml` and commit.
+4. Make sure the repository secrets `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID` exist under **Settings → Secrets and variables → Actions**. The workflow deploys `docs/` to Cloudflare Pages after each rebuild, so the live site changes without any GitHub Pages step.
+
+Without those secrets the workflow still rebuilds and commits, but the deploy step fails and the live site stays on the last upload.
 
 After that the list rebuilds itself four times a day. Until then the site keeps serving the last build.

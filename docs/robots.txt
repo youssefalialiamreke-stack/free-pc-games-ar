@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://youssefalialiamreke-stack.github.io/free-pc-games-ar/sitemap.xml
+Sitemap: https://tahmil-al3ab.pages.dev/sitemap.xml

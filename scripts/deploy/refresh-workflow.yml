@@ -21,6 +21,10 @@ jobs:
         with:
           node-version: '20'
       - name: Rebuild the site from official sources
+        env:
+          # الموقع بقى مستضاف على Cloudflare Pages، فالروابط المطلقة بتتبني على الدومين الجديد.
+          SITE_ORIGIN: https://tahmil-al3ab.pages.dev
+          SITE_BASE: /
         run: node scripts/build.mjs
       - name: Commit changes
         run: |
@@ -33,3 +37,9 @@ jobs:
             git commit -m "chore: refresh free games list"
             git push
           fi
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy docs --project-name=tahmil-al3ab --branch=main
