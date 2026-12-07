@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T02:32:30.644Z",
+ "updatedAt": "2026-12-07T02:41:38.286Z",
  "games": [
   {
    "title": "Strange Antiquities",
@@ -12,7 +12,22 @@
    "endsAt": "2026-12-10T16:00:00.000Z",
    "kind": "claim",
    "slug": "epic-strange-antiquities",
-   "page": "/game/epic-strange-antiquities/"
+   "page": "game/epic-strange-antiquities/",
+   "platforms": [
+    "Windows"
+   ],
+   "screenshots": [],
+   "genres": [
+    "ألغاز ومغامرات"
+   ],
+   "summary": "تدير متجرًا للتحف الغامضة في بلدة أندرمير. افحص القطع السحرية، اربط الأدلة، وساعد السكان في حل مشكلاتهم الغريبة. متعتها في قراءة التفاصيل والتفكير بهدوء، مع أجواء غموض مريحة وقصة جديدة داخل عالم Strange Horticulture.",
+   "genreLabel": "ألغاز ومغامرات",
+   "mode": "offline",
+   "size": "",
+   "rating": null,
+   "ratingCount": null,
+   "sizeBytes": 0,
+   "popularity": 0
   },
   {
    "title": "Mystery Game 1 - Holiday Sale 2026",
@@ -25,7 +40,22 @@
    "endsAt": "2026-12-17T16:00:00.000Z",
    "kind": "soon",
    "slug": "epic-mystery-game-1-holiday-sale-2026",
-   "page": "/game/epic-mystery-game-1-holiday-sale-2026/"
+   "page": "game/epic-mystery-game-1-holiday-sale-2026/",
+   "platforms": [
+    "Windows"
+   ],
+   "screenshots": [],
+   "genres": [
+    "قريبًا"
+   ],
+   "summary": "اسم اللعبة وتفاصيلها لم تعلنها Epic بعد. سنضيف وصفًا ومتطلبات وصورًا دقيقة بمجرد كشف اللعبة، بدل التخمين.",
+   "genreLabel": "قريبًا",
+   "mode": "unknown",
+   "size": "",
+   "rating": null,
+   "ratingCount": null,
+   "sizeBytes": 0,
+   "popularity": 0
   },
   {
    "title": "The Dark Queen of Mortholme",
@@ -38,7 +68,37 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-dark-queen-of-mortholme",
-   "page": "/game/itch-the-dark-queen-of-mortholme/"
+   "page": "game/itch-the-dark-queen-of-mortholme/",
+   "summary": "أنت الملكة الأخيرة أمام بطل يقتحم عرشك. تهزمه، لكنه يعود أقوى، وتتحول المواجهة القصيرة إلى حكاية عن القوة والتغيير واختلاف منظور الطرفين. اختيارات الحوار تقود إلى نهايات متعددة، والرسوم البكسلية والموسيقى تجعلها تجربة مركزة يمكن إنهاؤها في جلسة واحدة.",
+   "genreLabel": "أكشن وقصة",
+   "genres": [
+    "interactive fiction",
+    "2d",
+    "atmospheric",
+    "boss battle",
+    "dark fantasy",
+    "fantasy",
+    "female protagonist",
+    "narrative",
+    "pixel art",
+    "singleplayer",
+    "story rich",
+    "no ai"
+   ],
+   "mode": "offline",
+   "size": "93 MB",
+   "platforms": [],
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMzEwNDg5MS8xODg2MTE1MS5wbmc=/794x1000/A92U76.png",
+    "https://img.itch.zone/aW1hZ2UvMzEwNDg5MS8xODg2MTE2NC5wbmc=/794x1000/ak8raN.png",
+    "https://img.itch.zone/aW1hZ2UvMzEwNDg5MS8xODg2MTE0OS5wbmc=/794x1000/iQeS7Q.png"
+   ],
+   "rating": 4.8,
+   "ratingCount": 2171,
+   "sizeBytes": 0,
+   "popularity": 2171,
+   "fileSize": "93 MB",
+   "descriptionSource": "You are the Dark Queen&mdash;the most powerful being of your entire universe. Your lair is breached by an aspiring hero&mdash;a pitiful thing, easily crushed. Except they keep coming back. -- A 20 minute anti-game about an unconventional relationship and the capacity for change. English, Español , Español (LA) , Français, Galego, Italiano, Português (Brazil), Pусский, Türkçe Buy on Steam Now also available on PlayStation, Nintendo Switch, and Xbox!"
   },
   {
    "title": "Raccoon Girl Becca",
@@ -51,7 +111,35 @@
    "worth": null,
    "description": "",
    "slug": "itch-raccoon-girl-becca",
-   "page": "/game/itch-raccoon-girl-becca/"
+   "page": "game/itch-raccoon-girl-becca/",
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNDU4NDI0OS8yNzMxMTcyNS5wbmc=/794x1000/ONMf6C.png",
+    "https://img.itch.zone/aW1hZ2UvNDU4NDI0OS8yNzMxMTY3My5wbmc=/794x1000/FPdw%2BM.png",
+    "https://img.itch.zone/aW1hZ2UvNDU4NDI0OS8yNzMxMTY3NC5wbmc=/794x1000/cV6zWb.png"
+   ],
+   "rating": 4.8,
+   "ratingCount": 23,
+   "genres": [
+    "visual novel",
+    "furry",
+    "kinetic novel",
+    "monster girls",
+    "no ai",
+    "renpy",
+    "romance",
+    "short",
+    "slice of life",
+    "wholesome"
+   ],
+   "platforms": [],
+   "fileSize": "308 MB",
+   "descriptionSource": "🦝 SHORT VN ABOUT A RACCOON GIRL IN YOUR BACKYARD 🎮 Becca insists she's a raccoon girl&mdash;although last time Hugh checked raccoons weren't quite so orange... Regardless, she's digging through his trash again, and that usually ends in a hangout! Length: 30 min aprox~ ⏱︎ Notes: Short experience, Swearing, Ren'Py engine, Feedback appreciated! ⊹₊✎⋆. ○ ○ ○",
+   "summary": "رواية مرئية قصيرة وخفيفة عن بيكا، فتاة تصر أنها راكون، وهيو الذي يحاول فهم ما يجري في حديقته. حواراتها وشخصياتها هي محور التجربة، فتناسبك لو تريد قصة لطيفة وسريعة بدل لعبة طويلة أو مليئة بالقتال.",
+   "genreLabel": "رواية مرئية",
+   "mode": "offline",
+   "size": "308 MB",
+   "sizeBytes": 0,
+   "popularity": 23
   },
   {
    "title": "Prism Planet",
@@ -64,7 +152,36 @@
    "worth": null,
    "description": "",
    "slug": "itch-prism-planet",
-   "page": "/game/itch-prism-planet/"
+   "page": "game/itch-prism-planet/",
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNTM4ODQ3Mi8zMjk1NjA2NC5wbmc=/794x1000/L0Ck5m.png",
+    "https://img.itch.zone/aW1hZ2UvNTM4ODQ3Mi8zMjkyNDAyOC5wbmc=/794x1000/ZaS9d4.png",
+    "https://img.itch.zone/aW1hZ2UvNTM4ODQ3Mi8zMjkyNDAyNS5wbmc=/794x1000/QO4DYc.png"
+   ],
+   "rating": 4.9,
+   "ratingCount": 199,
+   "genres": [
+    "platformer",
+    "2d",
+    "exploration",
+    "metroidvania",
+    "pico 8",
+    "pixel art",
+    "puzzle platformer",
+    "retro",
+    "short",
+    "singleplayer",
+    "no ai"
+   ],
+   "platforms": [],
+   "fileSize": "11 MB",
+   "descriptionSource": "Bounce and become P R I S M A T I C (PICO-8). Controls: Gamepad or the X, C and Arrow keys Game by Noel Cody",
+   "summary": "لعبة منصات صغيرة مبنية على PICO-8، فكرتها القفز والارتداد عبر عالم هندسي ملوّن. بساطتها جزء من سحرها: تحكم سريع ومراحل قصيرة، مناسبة لجولة خفيفة عندما تريد تحديًا مباشرًا دون تنزيل كبير أو نظام معقد.",
+   "genreLabel": "منصات وألغاز",
+   "mode": "offline",
+   "size": "11 MB",
+   "sizeBytes": 0,
+   "popularity": 199
   },
   {
    "title": "The Wormchelor: A Dating Show for Worms",
@@ -77,7 +194,36 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-wormchelor-a-dating-show-for-worms",
-   "page": "/game/itch-the-wormchelor-a-dating-show-for-worms/"
+   "page": "game/itch-the-wormchelor-a-dating-show-for-worms/",
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNTQ2MjYyNC8zMjkzNDI2Ni5wbmc=/794x1000/1tyaQ%2B.png",
+    "https://img.itch.zone/aW1hZ2UvNTQ2MjYyNC8zMjkzNDI2OC5wbmc=/794x1000/JGUlhf.png",
+    "https://img.itch.zone/aW1hZ2UvNTQ2MjYyNC8zMjkzNDI3My5wbmc=/794x1000/N4Gthe.png"
+   ],
+   "rating": 4.9,
+   "ratingCount": 97,
+   "genres": [
+    "visual novel",
+    "amare",
+    "cute",
+    "dating sim",
+    "funny",
+    "lgbt",
+    "multiple endings",
+    "queer",
+    "romance",
+    "story rich",
+    "no ai"
+   ],
+   "platforms": [],
+   "fileSize": "179 MB",
+   "descriptionSource": "(LAG ON WEB VERSION? DOWNLOAD THE GAME INSTEAD!) Would you still love me if I were a worm? Welcome to The Wormchelor , the greatest worm dating show ever made! You are a worm looking for love, and there are 5 wormderful Wormchelors waiting for you behind that wall. The show's about to start, so buckle up and wriggle your wormy heart off! 5 Wormchelors to meet, date, and romance! Choose your name and funny hat! Just like your favorite trashy dating game show, but featuring worms Your choices impact if your Wormchelor will have a good or bad ending, and the bad endings can be... drastic. Original artwork and custom worm-themed GUI! An original soundtrack full of earworms! Voice acting! Yes, the worms are voiced. Cute wriggly sprite animations! Team lead, director, writer, coder, wormtester: Meiri Co-writer: Kristi \"HusbandoGoddess\" Jimenez Producer: Rafe \"Raxef\" Altschuler Sprite Artist: xxmissarichanxx BG Artist: Hadara Madrak GUI Artist: GlasswingGames Composer: HenkkaStorm Voice Director: Jett Barker CAST: Wormhilda: Olivia Smith Cowboy Worm: Tyler Moody Knight Worm: Marc Swint Buff Worm: Josie D. Sumner Worm on a String: Meredith Nudo Wyrm: Robyn McConnell Wigglesworth (Host): Nate Fernandez (To press: when talking about this game, please utilize 'Team Wormchelor' instead of 'Meiri Games'!)",
+   "summary": "برنامج مواعدة تلفزيوني، لكن كل المتسابقين ديدان. تدخل المنافسة وتختار من تتقرب منه، مع حوارات ساخرة ومواقف عبثية ونهايات تتأثر باختياراتك. طابعها الكوميدي وفكرتها الغريبة هما سبب التجربة، لا التنافس أو اللعب الجماعي.",
+   "genreLabel": "كوميديا ورواية مرئية",
+   "mode": "offline",
+   "size": "179 MB",
+   "sizeBytes": 0,
+   "popularity": 97
   },
   {
    "title": "Doki Doki Literature Club!",
@@ -90,7 +236,30 @@
    "worth": null,
    "description": "",
    "slug": "itch-doki-doki-literature-club",
-   "page": "/game/itch-doki-doki-literature-club/"
+   "page": "game/itch-doki-doki-literature-club/",
+   "summary": "تبدأ كنادٍ مدرسي لطيف للقراءة والشعر، ثم تكشف القصة تدريجيًا جانبًا نفسيًا مظلمًا. اختياراتك وعلاقاتك بالشخصيات جزء من السرد، لذلك الأفضل الدخول بلا حرق. تنبيه مهم: اللعبة غير مناسبة للأطفال أو لمن يتأثر بسهولة بالمحتوى المزعج.",
+   "genreLabel": "رواية مرئية ورعب نفسي",
+   "genres": [
+    "visual novel",
+    "anime",
+    "cute",
+    "horror",
+    "romance"
+   ],
+   "mode": "offline",
+   "size": "220 MB",
+   "platforms": [],
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMTA2NTk5LzgyMTM2Ni5wbmc=/794x1000/oAFNZh.png",
+    "https://img.itch.zone/aW1hZ2UvMTA2NTk5LzgyMTM2OC5wbmc=/794x1000/pehj%2B9.png",
+    "https://img.itch.zone/aW1hZ2UvMTA2NTk5LzgyMTM2Ny5wbmc=/794x1000/MFJHhN.png"
+   ],
+   "rating": 4.8,
+   "ratingCount": 6714,
+   "sizeBytes": 0,
+   "popularity": 6714,
+   "fileSize": "220 MB",
+   "descriptionSource": "Hi, Monika here! Welcome to the Literature Club! It's always been a dream of mine to make something special out of the things I love. Now that you're a club member, you can help me make that dream come true in this cute game! Every day is full of chit-chat and fun activities with all of my adorable and unique club members: Sayori , the youthful bundle of sunshine who values happiness the most; Natsuki , the deceivingly cute girl who packs an assertive punch; Yuri , the timid and mysterious one who finds comfort in the world of books; ...And, of course, Monika , the leader of the club! That's me! I'm super excited for you to make friends with everyone and help the Literature Club become a more intimate place for all my members. But I can tell already that you're a sweetheart&mdash;will you promise to spend the most time with me? ♥ DDLC Fan Pack Doki Doki Literature Club (DDLC) is 100% free to play, but you are welcome to contribute any amount you'd like. Contributing $10 or more will reward you with the DDLC Fan Pack ! Just click the Download button and contribute a payment of $10 or more to unlock the Fan Pack. What You Get The complete DDLC Official Soundtrack with 24 tracks, including remixes, bonus tracks, sketches, and song variants not included in the game High-resolution wallpapers of in-game art for desktop and mobile DDLC Concept Art Booklet which includes concept art a"
   },
   {
    "title": "Undercard Physics Boxing",
@@ -103,7 +272,35 @@
    "worth": null,
    "description": "",
    "slug": "itch-undercard-physics-boxing",
-   "page": "/game/itch-undercard-physics-boxing/"
+   "page": "game/itch-undercard-physics-boxing/",
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNTEwODA3MC8zMDg5MjEzOS5wbmc=/794x1000/Ea8vTk.png",
+    "https://img.itch.zone/aW1hZ2UvNTEwODA3MC8zMDg5MjM0MC5wbmc=/794x1000/YRHh4f.png",
+    "https://img.itch.zone/aW1hZ2UvNTEwODA3MC8zMDg5MjMyMy5wbmc=/794x1000/DRLAAq.png"
+   ],
+   "rating": 4.9,
+   "ratingCount": 95,
+   "genres": [
+    "fighting",
+    "action",
+    "sports",
+    "boxing",
+    "choices matter",
+    "controller",
+    "multiplayer",
+    "physics",
+    "pvp",
+    "ragdoll"
+   ],
+   "platforms": [],
+   "fileSize": "366 MB",
+   "descriptionSource": "UNDERCARD is a physics boxing game where every punch is real. Every fighter is an active ragdoll, and a punch only counts if the glove actually lands. How hard it hits depends on the speed and weight behind it. UNDERCARD is coming to Steam . It's free to play in your browser and always will be, with fixes and updates still coming. New future content (perks, game modes, careers, venues and styles) will be part of the full version on Steam and the Founder's Edition. It's still being built, and your feedback shapes what comes next. Want to back it early? The optional Founder's Pack gets you exclusive rewards and the full game on Steam at launch. Early build v0.10. Play in your browser, or download for Windows and Linux. BUILD YOUR FIGHTER - height, build, reach, skin, hair, beard, gear colours and 7 boxing styles, from Peek-a-boo to Philly Shell. REAL PHYSICAL PUNCHES - jabs, crosses, hooks and uppercuts that land by collision. SLIP AND COUNTER - make him miss and make him pay. Chain counters together and each one hits harder. POWER PUNCHES - hold to load, then let go on the glint for a PERFECT SHOT. PRESSURE BUILDS - every clean punch you land in a row hits a little harder. Get countered mid-run and it hurts. CUTS AND SWELLING - faces swell and split open. Between rounds your cutman can close the cut, if you time it right. BRUTAL KNOCKOUTS - with a cinematic slow-motion KO replay",
+   "summary": "ملاكمة تعتمد على الفيزياء: كل مقاتل يتحرك كدمية نشطة، واللكمة لا تصيب إلا عندما يلامس القفاز الخصم فعلًا. توقيتك وزاوية الحركة أهم من ضغط الأزرار، لذلك كل مواجهة قد تنتهي بشكل مختلف. صفحة المطور هي المرجع لمعرفة نمط اللعب الحالي.",
+   "genreLabel": "ملاكمة وقتال",
+   "mode": "unknown",
+   "size": "366 MB",
+   "sizeBytes": 0,
+   "popularity": 95
   },
   {
    "title": "The Thief, the Witch, the Toad and the Mushroom",
@@ -116,7 +313,36 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-thief-the-witch-the-toad-and-the-mushroom",
-   "page": "/game/itch-the-thief-the-witch-the-toad-and-the-mushroom/"
+   "page": "game/itch-the-thief-the-witch-the-toad-and-the-mushroom/",
+   "summary": "حكاية شعبية دافئة تبدأ وأنت تقرأ قرب المدفأة، ثم تقودك إلى غابة وأحداث تبدو مألوفة على نحو مريب. استكشف أسرار الحكاية وشخصياتها، واكتشف كيف تتغير القصة عندما تعيد النظر فيما قرأته.",
+   "genreLabel": "مغامرة وحكاية",
+   "genres": [
+    "visual novel",
+    "interactive fiction",
+    "fantasy",
+    "magic",
+    "multiple endings",
+    "mythology",
+    "narrative",
+    "secrets",
+    "story rich",
+    "weird",
+    "no ai"
+   ],
+   "mode": "offline",
+   "size": "628 MB",
+   "platforms": [],
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMTIxOTc5NC83ODM5NDQ1LnBuZw==/794x1000/oGtIy5.png",
+    "https://img.itch.zone/aW1hZ2UvMTIxOTc5NC83ODM5MzY0LnBuZw==/794x1000/oVYpeu.png",
+    "https://img.itch.zone/aW1hZ2UvMTIxOTc5NC83ODM5NDQzLnBuZw==/794x1000/Awo2AA.png"
+   ],
+   "rating": 4.9,
+   "ratingCount": 30,
+   "sizeBytes": 0,
+   "popularity": 30,
+   "fileSize": "628 MB",
+   "descriptionSource": "You're curled up in front of the fire reading a folk tale on a cold winter's night. Something about it seems so familiar. Have you read this before? Explore a cosy and mysterious fantasy universe inspired by fairy tales. The old kind of fairy tales, strange and wild, before the edges were sanded off. Warm and comforting, but with parts you don't quite understand, and you don't know if you want to understand. Make friends with 4 different fairy tale folks. 4 main routes for the Witch, the Toad, the Thief and the Mushroom. Align yourself with G-d, Death, or the Devil. Choose your godparent and your destiny. Secrets and mysteries. Something strange haunts this book. At the corner of your vision. This game is created using a wide range of illustrations in the public domain. See the credits for a full list of credited artists."
   },
   {
    "title": "\"Voices Of The Void\" Alpha",
@@ -129,7 +355,35 @@
    "worth": null,
    "description": "",
    "slug": "itch-voices-of-the-void-alpha",
-   "page": "/game/itch-voices-of-the-void-alpha/"
+   "page": "game/itch-voices-of-the-void-alpha/",
+   "summary": "تعمل كباحث في محطة معزولة بجبال سويسرا، ومهمتك التقاط إشارات الفضاء وتحليلها وبيع نتائجها لتطوير معداتك. إيقاعها بطيء ومقصود، وتبني التوتر من العزلة والأصوات والأحداث غير المفسرة. ما زالت نسخة Alpha، فالمحتوى والتوازن قد يتغيران.",
+   "genreLabel": "محاكاة ورعب",
+   "genres": [
+    "simulation",
+    "3d",
+    "aliens",
+    "atmospheric",
+    "first person",
+    "horror",
+    "low poly",
+    "science fiction",
+    "space",
+    "unreal engine"
+   ],
+   "mode": "offline",
+   "size": "2.2 GB",
+   "platforms": [],
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMTYzNTQ2NS8yNjQyOTQyMC5qcGc=/794x1000/ccNEnC.jpg",
+    "https://img.itch.zone/aW1hZ2UvMTYzNTQ2NS8yNjQyOTQyMS5qcGc=/794x1000/DK3JPt.jpg",
+    "https://img.itch.zone/aW1hZ2UvMTYzNTQ2NS8yNjQyOTQxNy5qcGc=/794x1000/ZWC7%2Fk.jpg"
+   ],
+   "rating": 4.9,
+   "ratingCount": 6103,
+   "sizeBytes": 0,
+   "popularity": 6103,
+   "fileSize": "2.2 GB",
+   "descriptionSource": "You work as a scientist in the isolated research lab in the mountains of Switzerland. Your task is to gather signals from space, analyze them, process them and sell them to get points. You can get regular signals and objects like dwarf planets and stars, or you can get something \"unusual\" or even \"strange\" and \"unexplainable\". The game has 45+ days and unique events, 200+ unique signals, plenty of secrets, mysteries and easter eggs. You can report problems and give ideas\\suggestions on Discord Server WARNING If you having trouble accessing to Story mode - go to tutorial, wait for Achievement pop up, go to settings, apply settings. NOTE: Since the game started to use 7z format, you gotta download the 7zip archiver. Get 7zip &gt;&gt;&gt;here&lt;&lt;&lt; Afterword This game is an \"Alpha\" that means it is far from perfect, but it has quite a lot of stuff to play with and to look at. It has a basic gameplay loop, plenty of different mechanics, gameplay elements, stuff to play around with etc You can support the game on Patreon and give it more chances to get into release state. Quick FAQ Q: Will there be a multiplayer in the future? A: No, due to the lack of networking experience and lack of foundation for net in the game. Q: Why game uses so much resources? A: This might be caused by \"Volumetric Light\" setting, disable it and it should be better. Also you can lower the shadows, eff"
   },
   {
    "title": "Every Last Grain",
@@ -142,7 +396,37 @@
    "worth": null,
    "description": "",
    "slug": "itch-every-last-grain",
-   "page": "/game/itch-every-last-grain/"
+   "page": "game/itch-every-last-grain/",
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNTM5NjI0Mi8zMjQ5NDA1OS5wbmc=/794x1000/lGPBik.png",
+    "https://img.itch.zone/aW1hZ2UvNTM5NjI0Mi8zMjQ5NDA1OC5wbmc=/794x1000/KNZh5o.png",
+    "https://img.itch.zone/aW1hZ2UvNTM5NjI0Mi8zMjQ5NDA2MC5wbmc=/794x1000/ckYjdb.png"
+   ],
+   "rating": 4.8,
+   "ratingCount": 628,
+   "genres": [
+    "simulation",
+    "3d",
+    "cartoon",
+    "casual",
+    "desert",
+    "digging",
+    "first person",
+    "funny",
+    "incremental",
+    "relaxing",
+    "satisfying",
+    "no ai"
+   ],
+   "platforms": [],
+   "fileSize": "",
+   "descriptionSource": "The new owner wants the desert gone. Every last grain. He pays by the kilo. Cash. Nobody asks about the last guy. So you brought a spoon. 14 finds. One of them is very special. Dig deep enough and you will know which. About half an hour of digging at the Lot Edge. Next up: oases, a shipwreck, a pyramid and a sandstorm. Best with mouse and keyboard, in fullscreen. Show off your finds, report bugs and help shape the full game. Follow the game on itch to hear when the full game is out. Music and sound: CC0 from Freesound and Kenney. Font: Lilita One (SIL OFL).",
+   "summary": "مهمة تنقيب غريبة في صحراء يريد صاحب العمل إزالة كل حبة رمل فيها. معك ملعقة، وهناك 14 اكتشافًا تبحث عنها، أحدها مختلف تمامًا. تجربة قصيرة تعتمد على الفضول والانتباه للتفاصيل أكثر من الحركة السريعة.",
+   "genreLabel": "استكشاف وألغاز",
+   "mode": "offline",
+   "size": "",
+   "sizeBytes": 0,
+   "popularity": 628
   },
   {
    "title": "The Freak Circus",
@@ -155,7 +439,35 @@
    "worth": null,
    "description": "",
    "slug": "itch-the-freak-circus",
-   "page": "/game/itch-the-freak-circus/"
+   "page": "game/itch-the-freak-circus/",
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMzYzMTY4NS8yMTY0MTgwNC5wbmc=/794x1000/abNjsF.png",
+    "https://img.itch.zone/aW1hZ2UvMzYzMTY4NS8yMTY0MTgwOC5wbmc=/794x1000/c1VU4Z.png",
+    "https://img.itch.zone/aW1hZ2UvMzYzMTY4NS8yMTY0MTgxMC5wbmc=/794x1000/yYDV6y.png"
+   ],
+   "rating": 4.9,
+   "ratingCount": 11985,
+   "genres": [
+    "visual novel",
+    "circus",
+    "creepy",
+    "dark",
+    "horror",
+    "monsters",
+    "renpy",
+    "romance",
+    "yandere",
+    "no ai"
+   ],
+   "platforms": [],
+   "fileSize": "423 MB",
+   "descriptionSource": "《 The Freak Circus 》 Of horrors The Circus of Horrors has arrived in town. Uncover its secrets and face the terror it hides, all while being led by Pierrot , the silent yandere, or Harlequin , his seductive rival. Don’t be fooled by their smiles, they’re not what they seem. You work at a café, and one day, on your way to work, fate leads you to cross paths with Pierrot. That’s when his obsession begins. But he’s not alone, his stage rival decides to join the game, turning this twisted dance into a dangerous competition&hellip; all for you Warning: This game is intended for ages 18+. The yandere theme includes dark elements, strong language, and sensitive graphic content. For now, the game has all character introductions done. The rest is still being developed. 《 Current Features 》 Original Artwork and BGs 5 Characters 1 Bad ending Available languages: English, Portuguese (BR) and Chinese 《 What is planned? 》 Pierrots ending Harlequin ending Protagonist's ending All together (Mc with both, Pierrot and Harlequin ) The script is still a work in progress, so no endings are fully planned yet. For now, after finishing the current version of the game, the story continues for one more in-game day which is still in development. 《 Content warning 》 Screen shaking Blood, Death, Murder and Gore Allusions to cannibalism Abuse Strong language Kidnapping Non-consensual use of drugs Physical d",
+   "summary": "تدخل سيركًا مرعبًا بعد أن تعمل في مقهى، فتجد نفسك وسط تنافس خطير بين Pierrot وHarlequin. هي رواية مرئية غير مكتملة بعد، وتعرض موضوعات مظلمة واختطافًا وعنفًا. مخصصة للبالغين 18+، واقرأ تحذيرات المحتوى في الصفحة الرسمية قبل اللعب.",
+   "genreLabel": "رعب ورواية مرئية",
+   "mode": "offline",
+   "size": "423 MB",
+   "sizeBytes": 0,
+   "popularity": 11985
   },
   {
    "title": "ERROR143",
@@ -168,7 +480,36 @@
    "worth": null,
    "description": "",
    "slug": "itch-error143",
-   "page": "/game/itch-error143/"
+   "page": "game/itch-error143/",
+   "summary": "تخسر أمام منافسك في مسابقة اختراق، فترد باختراق قاعدته، ثم يبدأ بينكما تحدٍ من الرسائل والمكايدة. رواية مرئية كاملة الأداء الصوتي بثلاث نهايات، تجمع المزاح والرومانسية وألغاز اختراق مبسطة.",
+   "genreLabel": "رواية مرئية ورومانسية",
+   "genres": [
+    "visual novel",
+    "interactive fiction",
+    "cute",
+    "dating sim",
+    "gay",
+    "lgbt",
+    "meaningful choices",
+    "narrative",
+    "otome",
+    "romance",
+    "no ai"
+   ],
+   "mode": "offline",
+   "size": "3.6 GB",
+   "platforms": [],
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMTQ3MTI2Ni8yODIzNzQyMi5wbmc=/794x1000/36ZAaU.png",
+    "https://img.itch.zone/aW1hZ2UvMTQ3MTI2Ni85MzMxMTMxLnBuZw==/794x1000/Br8wwl.png",
+    "https://img.itch.zone/aW1hZ2UvMTQ3MTI2Ni8yODIzNzQzNy5wbmc=/794x1000/luMQy%2B.png"
+   ],
+   "rating": 4.8,
+   "ratingCount": 4388,
+   "sizeBytes": 0,
+   "popularity": 4388,
+   "fileSize": "3.6 GB",
+   "descriptionSource": "Micah and Skrunkly Plushies *None of the translations work yet! Going to work on them soon. Have a bug?"
   },
   {
    "title": "Toss Office",
@@ -181,7 +522,33 @@
    "worth": null,
    "description": "",
    "slug": "itch-toss-office",
-   "page": "/game/itch-toss-office/"
+   "page": "game/itch-toss-office/",
+   "summary": "تبدأ عملًا جديدًا في إدارة التخلص من الأشياء، حيث تتحول المهام المكتبية المملة إلى تحديات رمي وفرز غريبة. اللعبة توازن بين الفكاهة والتحكم الفيزيائي، ويمكن تجربة النسخة المتاحة من المتصفح أو تنزيل نسخة الكمبيوتر من صفحة المطور.",
+   "genreLabel": "كوميديا ومحاكاة",
+   "genres": [
+    "2d",
+    "clicker",
+    "idle",
+    "incremental",
+    "pixel art",
+    "toss office",
+    "upgrades",
+    "no ai"
+   ],
+   "mode": "unknown",
+   "size": "47 MB",
+   "platforms": [],
+   "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNDkxNDg4Ni8yOTQxOTAxOC5naWY=/original/yY1GEs.gif",
+    "https://img.itch.zone/aW1hZ2UvNDkxNDg4Ni8yOTQxOTA3My5naWY=/original/d%2FrHYB.gif",
+    "https://img.itch.zone/aW1hZ2UvNDkxNDg4Ni8yOTQxOTIxOS5naWY=/original/deAN%2Bt.gif"
+   ],
+   "rating": 4.5,
+   "ratingCount": 226,
+   "sizeBytes": 0,
+   "popularity": 226,
+   "fileSize": "47 MB",
+   "descriptionSource": "If you encounter lag in browser consider downloading a native build. Wishlist our game on Steam ! Play a new hire at the Department of Disposal. A boring job that pays the bills. Your task is to shred documents from other services. Luckily you'll find a way to make it fun. A short incremental game with clicker and idle mechanics. This is a demo, so bug reports and gameplay feedback are very welcomed before adding more content to the game! Join our Discord for more News ! Additional full game features : Fancy decorations for your office that also impact gameplay. Change the floor and tapestries, finally get a window, add some plants but don't forget to water them... A vending machine for you and your staff. Essentially works as a slot machine that brings prizes and temporary bonuses. You will have to earn some meal voucher to uses it. No serious office work without a coffee machine to give you extra energy. Tired to clean the floor? Get a roomba to do it for you. A challenge system with cards and boosters to track your progression between runs and earn new unique skins. And more... [incrementaldb_verification: RavenousDen]"
   },
   {
    "title": "Painkiller RTX",
@@ -194,7 +561,34 @@
    "worth": null,
    "description": "",
    "slug": "gog-painkiller-rtx",
-   "page": "/game/gog-painkiller-rtx/"
+   "page": "game/gog-painkiller-rtx/",
+   "screenshots": [
+    "https://images-1.gog-statics.com/7677f12f1a58656b417d91e9c29a6b54d38ef59c364c2cbac7024f532152577a_ggvgt.jpg",
+    "https://images-2.gog-statics.com/2292cfef8b1c54bde09c65010cb2280543d6b2fc99e1dde99c1fea263f720994_ggvgt.jpg",
+    "https://images-3.gog-statics.com/1269c7f2d17073b575bf00bbfa655fdbd8601021806f65a47bdf7c5ee97759db_ggvgt.jpg"
+   ],
+   "rating": 3.9,
+   "ratingCount": 54,
+   "genres": [
+    "Shooter",
+    "FPP",
+    "Horror"
+   ],
+   "platforms": [
+    "Windows"
+   ],
+   "features": [
+    "Cloud saves",
+    "Single-player"
+   ],
+   "fileSize": "48.4 GB",
+   "sizeBytes": 51985252352,
+   "descriptionSource": "It's time to revisit purgatory. One man against the Underworld, wielding the most demented arsenal ever to grace a shooter. The speed, the carnage and that unmistakable atmosphere: this is the cult classic that defined an era, now rebuilt from the ground up for modern RTX hardware. Painkiller RTX uses NVIDIA RTX Remix with full-scene path tracing, rebuilt physically based rendering (PBR) materials, volumetric lighting and RTX Skin subsurface scattering to bring one of the most distinctive shooters ever made into stunning new light. Developed by Merry Pencil Studios, awarded Best Overall in NVIDIA's 2025 RTX Remix Mod Contest. What's been overhauled: Full-scene path tracing with dynamic shadows and reflections Thousands of legacy textures rebuilt as PBR materials Hand-crafted lighting shaped to preserve Painkiller's signature atmosphere Volumetric lighting bringing depth and drama to iconic environments RTX Skin subsurface scattering on characters and surfaces Please note: RTX Remix Painkiller is an ongoing work in progress covering chapters 1, 2 and 3 of the game.",
+   "summary": "تصويب من منظور الشخص الأول في عالم مطهر وجحيمي، تواجه فيه جحافل الأعداء بترسانة أسلحة ثقيلة. النسخة على GOG تعيد تقديم أجواء Painkiller السريعة والمظلمة، لكن حجم التثبيت كبير جدًا، فراجع المساحة ومتطلبات الجهاز قبل التنزيل.",
+   "genreLabel": "تصويب ورعب",
+   "mode": "offline",
+   "size": "48.4 GB",
+   "popularity": 54
   },
   {
    "title": "Knytt Classic",
@@ -207,7 +601,39 @@
    "worth": null,
    "description": "",
    "slug": "gog-knytt-classic",
-   "page": "/game/gog-knytt-classic/"
+   "page": "game/gog-knytt-classic/",
+   "screenshots": [
+    "https://images-2.gog-statics.com/8f78fa23c4e2d3431459deecffee17473250f15480e3d18c186b0ace11155d62_ggvgt.jpg",
+    "https://images-3.gog-statics.com/e004e5cc43ccc0b7b0ce6fb9af3bd2c6bafac1fdfe8e2ebf18dee25aff07355a_ggvgt.jpg",
+    "https://images-1.gog-statics.com/66ca9507411b4ac334ef26e98f41fd17030c95bad6e1908134a93573095ce222_ggvgt.jpg"
+   ],
+   "rating": 4.6,
+   "ratingCount": 26,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Platformer"
+   ],
+   "platforms": [
+    "Windows",
+    "Linux",
+    "macOS"
+   ],
+   "features": [
+    "Achievements",
+    "Cloud saves",
+    "Controller support",
+    "Overlay",
+    "Single-player"
+   ],
+   "fileSize": "0.3 GB",
+   "sizeBytes": 328204288,
+   "descriptionSource": "The indie freeware classic returns! It's been 20 years since visionary Swedish indie developer Nifflas ( Rhythm Doggo , Ynglet ) released Knytt, the first title in the atmospheric platforming series . Made with the help of a passionate group of internet forum collaborators, the game was released for free on the web in 2006, and later followed up by Knytt Stories (2007) and Knytt Underground (2012). IGN called Knytt \"an extremely soothing and memorable ambient adventure\", while Edge Magazine remarked it was \"pure platforming pleasure and a wonderfully soothing soundscape.\" To help celebrate the 20th anniversary, Bit Kid ( Chasm , WOLFHOUND ) is proud to present Knytt Classic , a free pixel-perfect port with full controller support, achievements, bonus modes, display effects, and much more! Story Guide the Knytt, a peaceful being who is abducted by aliens for a cruise across the solar system and ends up crash-landing on another world. Explore the atmospheric, maze-like planet and collect all the parts from your crashed ship in order to return home. As Edge put it, \"There’s no combat, no switches, and no real puzzles to speak of, just plentiful checkpoints, pure platforming pleasure and a wonderfully soothing soundscape.\" \"A sprawling 2D wonderland of subtly animated backdrops and curiously charismatic creatures\" - Edge Magazine \"The video game equivalent of curling up and unwindi",
+   "summary": "مغامرة منصات هادئة في عالم واسع مرسوم بأسلوب بسيط. تستكشف المناطق وتبحث عن طرق جديدة بدل الاعتماد على القتال؛ قيمتها في الجو والموسيقى والإحساس بالاكتشاف. نسخة كلاسيكية صغيرة الحجم وتدعم Windows وmacOS وLinux.",
+   "genreLabel": "منصات واستكشاف",
+   "mode": "offline",
+   "size": "0.3 GB",
+   "popularity": 26
   },
   {
    "title": "Lumina Veil",
@@ -220,7 +646,37 @@
    "worth": null,
    "description": "",
    "slug": "gog-lumina-veil",
-   "page": "/game/gog-lumina-veil/"
+   "page": "game/gog-lumina-veil/",
+   "screenshots": [
+    "https://images-3.gog-statics.com/d8d56cfc736af261f89ba88afe537d474b1698b945e6d0b53d61308dd2ce1713_ggvgt.jpg",
+    "https://images-4.gog-statics.com/5c5e0eccc491d268477b44192d62b82735e528acb8158597229ccdb48ebd2907_ggvgt.jpg",
+    "https://images-4.gog-statics.com/ad539792b99bcc9791e0fac9187ae8f5a52952801e42e6371a2167dedcdc9225_ggvgt.jpg"
+   ],
+   "rating": 4,
+   "ratingCount": 26,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Horror"
+   ],
+   "platforms": [
+    "Windows"
+   ],
+   "features": [
+    "Achievements",
+    "Cloud saves",
+    "Controller support",
+    "Overlay",
+    "Single-player"
+   ],
+   "fileSize": "19.7 GB",
+   "sizeBytes": 21187526656,
+   "descriptionSource": "Survival Horror You are LunatiiCreeps, a horror-loving streamer known for braving the darkest corners of the gaming world. You get exclusive access to this new strange game and decide to embark on a journey into the shadows of the mind with Lumina Veil. Classic horror with a modern twist A captivating horror experience that blurs the line between reality and nightmare. Solve puzzles, survive terrifying monstrosities, and use any tool necessary to fight for your life. Inspired by the horror classics, Lumina Veil offers an old school atmosphere with modern themes. A double life While exploring your new game as a streamer, you also live your real life, where the facade of normalcy masks a society grappling with isolation and control. Completely free solo project Lumina Veil will be a free game with zero monetization, developed by one person, aiming to give a nod to the classics.",
+   "summary": "تلعب بشخصية صانعة محتوى تحب ألعاب الرعب، وتحصل على فرصة تجربة لعبة غامضة تتحول إلى مصدر أحداث مقلقة. الاستكشاف والأجواء هما قلب التجربة، وهي مناسبة لمن يفضل التوتر التدريجي على الأكشن السريع.",
+   "genreLabel": "مغامرة ورعب",
+   "mode": "offline",
+   "size": "19.7 GB",
+   "popularity": 26
   },
   {
    "title": "Citadel Remonstered",
@@ -233,7 +689,36 @@
    "worth": null,
    "description": "",
    "slug": "gog-citadel-remonstered",
-   "page": "/game/gog-citadel-remonstered/"
+   "page": "game/gog-citadel-remonstered/",
+   "screenshots": [
+    "https://images-3.gog-statics.com/a6478a5d55269dedc0f1a43c383c5616f0174894a4925dfe02e52b24e4e98abf_ggvgt.jpg",
+    "https://images-4.gog-statics.com/33f72607d1c1dd01e711e398c14004655571f0b7f25418feedb3eaac09247b2c_ggvgt.jpg",
+    "https://images-2.gog-statics.com/c4e92a3557e4c01ed77e9ac0a9af777e3967032c6a40c5e2ca9a421652aac03d_ggvgt.jpg"
+   ],
+   "rating": 3.9,
+   "ratingCount": 58,
+   "genres": [
+    "Shooter",
+    "FPP",
+    "Sci-fi"
+   ],
+   "platforms": [
+    "Windows",
+    "Linux"
+   ],
+   "features": [
+    "Cloud saves",
+    "Controller support",
+    "Single-player"
+   ],
+   "fileSize": "0.4 GB",
+   "sizeBytes": 463470592,
+   "descriptionSource": "In the 24th century, the remote planet B104-GS12 hides a dark secret. Once a military outpost, then a penal colony, the site — known as the Citadel — became a covert laboratory for illegal biotechnological experiments on human subjects. When all communication with the Citadel suddenly goes silent, a military spaceship is sent to investigate. Before answers can be found, the ship is destroyed, and you crash‑land on the hostile world as the sole survivor. Stranded 12 light‑years from Earth, with no hope of rescue, you are forced to enter the Citadel’s depths to complete your mission. To uncover the truth you must explore the mysterious halls, the remnants of forbidden experiments, and do what’s necessary to ensure your survival. It’s you against the Citadel — and whatever horrors lurk within. The game is a PC remake of the classic 3D FPS 1995 Amiga game “Citadel”. It reuses the original assets and maps to provide a retro feeling, while adding modern gameplay and graphical enhancements. Full re-write of the original Amiga game for modern platforms Level graphics updated including textures and enemies Some level maps updated for better playing experience Touch and Xbox controller support added Difficulty re-balanced Training options include additional levels Intro and outro are available from the main menu Quicksave/quickload support added (F5/F9) Added 3 levels of graphics details",
+   "summary": "تصويب من منظور الشخص الأول على كوكب بعيد يخفي تاريخًا مظلمًا كمستعمرة عسكرية ومختبر سري. استكشف ممرات القلعة وواجه التهديدات بينما تتكشف القصة؛ لعبة تصويب كلاسيكية بحجم تنزيل صغير نسبيًا.",
+   "genreLabel": "تصويب وخيال علمي",
+   "mode": "offline",
+   "size": "0.4 GB",
+   "popularity": 58
   },
   {
    "title": "Chapel 3-D: The Ascent",
@@ -246,7 +731,36 @@
    "worth": null,
    "description": "",
    "slug": "gog-chapel-3-d-the-ascent",
-   "page": "/game/gog-chapel-3-d-the-ascent/"
+   "page": "game/gog-chapel-3-d-the-ascent/",
+   "screenshots": [
+    "https://images-3.gog-statics.com/585207428de200a4e827011f98bc9ebd2403b9a2f0a69d4017a580f754737edf_ggvgt.jpg",
+    "https://images-3.gog-statics.com/d4607cd152c961cd0d3276c98189a8c0d5847aa4ccda138fd48f4155b0783fbb_ggvgt.jpg",
+    "https://images-2.gog-statics.com/c1e08b28b7061f12be5f595b700bc32817c97fdc1fbbc0ecc875348aa7be9a27_ggvgt.jpg"
+   ],
+   "rating": 4.8,
+   "ratingCount": 16124,
+   "genres": [
+    "Strategy",
+    "Turn-based",
+    "Fantasy"
+   ],
+   "platforms": [
+    "Windows"
+   ],
+   "features": [
+    "Cloud saves",
+    "Co-op",
+    "Multi-player",
+    "Single-player"
+   ],
+   "fileSize": "3.6 GB",
+   "sizeBytes": 3840933888,
+   "descriptionSource": "Includes Heroes of Might & Magic III and its expansions: Armageddon's Blade and The Shadow of Death Murder, treachery, resurrection, savage battles and ultimately-freedom! When Erathia's King Gryphonheart is murdered by traitors he is resurrected as an undead warlord who leads a ruthless invasion of his former Kingdom. Little resistance is met until his daughter Catherine, Queen of Enroth, returns to her homeland commanding an army of elite Enrothian warriors. Meanwhile the Necromancers raise large hordes of undead and advance towards the Erathian capitol. Queen Catherine receives the aid of her father's survived generals and embarks on a crusade to reclaim her lost land. You control the greatest heroes and fiercest creatures in a conflict of epic proportions, as Cathereine fights to restore her family's rightful reign, uncover her father's killers and free him from the dark prison of his undead body! This is a must have for every Might and Magic series fan!",
+   "summary": "لعبة منصات وأكشن ثلاثية الأبعاد، تبدأ فيها كشخص ضعيف ثم تتحول إلى وحش ناري بعد فصل قلبك عن جسدك. استخدم القدرة على رمي القلب والانتقال إليه، واقفز وقاتل عبر عوالم متعددة. وهي مقدمة لأحداث Cathedral 3-D.",
+   "genreLabel": "أكشن ومنصات",
+   "mode": "offline",
+   "size": "3.6 GB",
+   "popularity": 16124
   },
   {
    "title": "Golden Gate 2: Goddess Heart",
@@ -259,7 +773,37 @@
    "worth": null,
    "description": "",
    "slug": "gog-golden-gate-2-goddess-heart",
-   "page": "/game/gog-golden-gate-2-goddess-heart/"
+   "page": "game/gog-golden-gate-2-goddess-heart/",
+   "screenshots": [
+    "https://images-1.gog-statics.com/dd6ff51c8780785bdf0fc47c21ef62553b83ad698e3f3f21646c828d869eefab_ggvgt.jpg",
+    "https://images-2.gog-statics.com/69c72f1d1143bed77a184e33e0b56a86aca560c6fead0070450fbe90476d58d0_ggvgt.jpg",
+    "https://images-2.gog-statics.com/bdb34ae1d285298dea1b24424744d774c150c433adccfbd003d94870abb8cb33_ggvgt.jpg"
+   ],
+   "rating": 4.3,
+   "ratingCount": 114,
+   "genres": [
+    "Role-playing",
+    "Adventure",
+    "Fantasy"
+   ],
+   "platforms": [
+    "Windows"
+   ],
+   "features": [
+    "Achievements",
+    "Cloud saves",
+    "Controller support",
+    "Overlay",
+    "Single-player"
+   ],
+   "fileSize": "58.1 GB",
+   "sizeBytes": 62334697472,
+   "descriptionSource": "Golden Gate 2: Goddess Heart is a modification for Gothic II: Gold Edition . The mod offers a deep, multi-threaded story with numerous choices that influence gameplay, enhanced systems and mechanics, full Polish voice acting, a completely new original soundtrack, and a beautifully original open world. MOD FEATURES ● A brand-new area – one of the islands of the Kingdom of Elea, filled with secrets to uncover ● Deep story with many impactful choices ● Over 70 non-linear quests ● Full high-quality Polish voice acting ● Around 30 hours of gameplay ● Vivid characters that evolve and deepen as you interact with them ● Atmospheric original soundtrack (over 20 tracks) ● A wealth of new animations, models, and textures ● Balanced economy, difficulty, and learning system ● Multi-phase and complex boss fights ● New mechanics and scripting solutions ● Many new armors and weapons ● Unique environmental and logic riddles ● Two extensive romance subplots ● New cutscenes WORLD We will take you on an unforgettable adventure to a brand-new part of the Gothic world – the Kingdom of Elea. Travel across its part, the Island of Samoa, which years ago was inhabited by a bloodlusting cult of the Hasisians and still hides their dark secrets. You can expect many unique locations such as a port town, hunter, lumberjack, and bandit camps, swamps, dead lands, a winter biome, as well as many underground loc",
+   "summary": "تعديل قصصي واسع للعبة Gothic II: Gold Edition. تستكشف جزيرة ساموا في مملكة إيليا، وتتابع موريس في أكثر من 70 مهمة متفرعة تتأثر بالاختيارات. يحتاج التعديل إلى اللعبة الأصلية، ويقدم دبلجة بولندية وموسيقى ومناطق وآليات جديدة.",
+   "genreLabel": "مغامرة وأدوار",
+   "mode": "offline",
+   "size": "58.1 GB",
+   "popularity": 114
   },
   {
    "title": "S.T.A.L.K.E.R. G.A.M.M.A.",
@@ -272,7 +816,33 @@
    "worth": null,
    "description": "",
    "slug": "gog-s-t-a-l-k-e-r-g-a-m-m-a",
-   "page": "/game/gog-s-t-a-l-k-e-r-g-a-m-m-a/"
+   "page": "game/gog-s-t-a-l-k-e-r-g-a-m-m-a/",
+   "screenshots": [
+    "https://images-1.gog-statics.com/a88b5ce36a9026ac5f16d781ae19df4b21230561b8981cd4d7be08b0193439ca_ggvgt.jpg",
+    "https://images-3.gog-statics.com/6f2717ecd48147d6b48b25485d27f8eaea7323f3c48dee9305122d5ff9ecffc2_ggvgt.jpg",
+    "https://images-4.gog-statics.com/cc3838a22e0fc50fba6b0756c8c9ae20c1314b44a9e621e082b4291a0254bd9e_ggvgt.jpg"
+   ],
+   "rating": 4.6,
+   "ratingCount": 1897,
+   "genres": [
+    "Shooter",
+    "FPP",
+    "Survival"
+   ],
+   "platforms": [
+    "Windows"
+   ],
+   "features": [
+    "Single-player"
+   ],
+   "fileSize": "81.9 GB",
+   "sizeBytes": 87887446016,
+   "descriptionSource": "The definitive survival overhaul for the Zone. S.T.A.L.K.E.R. Anomaly GAMMA (Grok's Automated Modular Modpack for Anomaly) is a hardcore, curated survival experience built on top of S.T.A.L.K.E.R. Anomaly . Designed for stalkers who want a deeper, more immersive journey, GAMMA integrates over 400 hand-picked mods into a single, finely balanced package. No manual modding required, just install, survive, and adapt. Built for Survival. Tuned for Immersion. True Progression – every piece of gear must be earned. Travel deeper into the Zone to unlock better weapons, armor, and tools, but be prepared for the deadliest threats it has to offer. Overhauled Economy & Looting – no more buy-sell comfort loops. GAMMA removes easy trading and randomized stash rewards, forcing you to scavenge, craft, and survive through intent, not convenience. Body Part Damage & Medical System – injuries now target specific limbs. Managing bleeding, pain, infection, and exposure requires medical planning and a full survival kit; bandages alone won’t save you. Artifact Progression – artifacts must be carefully empowered and combined. Instead of instant benefits, they offer meaningful long-term progression. Custom UI & Visuals – enhanced menus, immersive shaders, redesigned HUD elements, and improved performance ensure every moment in the Zone looks and feels intense. A Zone That Evolves With You GAMMA adapts S",
+   "summary": "تجربة بقاء قاسية داخل المنطقة المحظورة، مبنية على تعديل كبير لسلسلة S.T.A.L.K.E.R. تجمع الاستكشاف وإدارة الموارد والقتال، وتكافئ الصبر والتخطيط. ملفها ضخم، وقد تعتمد على ملفات أو لعبة أساسية أخرى؛ تحقق من تعليمات GOG قبل التثبيت.",
+   "genreLabel": "تصويب وبقاء",
+   "mode": "offline",
+   "size": "81.9 GB",
+   "popularity": 1897
   },
   {
    "title": "Call of the Void",
@@ -285,7 +855,37 @@
    "worth": null,
    "description": "",
    "slug": "gog-call-of-the-void",
-   "page": "/game/gog-call-of-the-void/"
+   "page": "game/gog-call-of-the-void/",
+   "screenshots": [
+    "https://images-1.gog-statics.com/7f763bab0d181ee2d43f4600870f90872978bf6de1d232efb696230ffa3ede11_ggvgt.jpg",
+    "https://images-1.gog-statics.com/d80e79c19084351b9ef552be932ce04dc94b7a431c1066b4cedaea80ede80ceb_ggvgt.jpg",
+    "https://images-1.gog-statics.com/79cc63ed9feadc747631f95880b9f019ad6c0ffd06d2ca8427983148fb2a10f8_ggvgt.jpg"
+   ],
+   "rating": 4.5,
+   "ratingCount": 106,
+   "genres": [
+    "Shooter",
+    "Action",
+    "Horror"
+   ],
+   "platforms": [
+    "Windows"
+   ],
+   "features": [
+    "Cloud saves",
+    "Controller support",
+    "Multi-player",
+    "Overlay",
+    "Single-player"
+   ],
+   "fileSize": "4.0 GB",
+   "sizeBytes": 4305453056,
+   "descriptionSource": "Story Following the events of Call of the Machine, The Machine was left trapped in the Void — a dimension between worlds. Isolated from time and space, with no way back to his own reality, he drifts in the darkness until he is contacted by an ancient, consciousness: one of the Vadrigar, gods of the Arena Eternal. The Vadrigar reveals that the Strogg, in their post-defeat dimensional explorations, have imprisoned fellow Vadrigar once defeated by a mortal and other creatures from the Dreamlands, using them as raw material. Through their biomechanical technology, the Strogg have begun creating a new army of hybrids: demons enhanced with implants, gods turned into living generators, ogres fused with precision weaponry. Their goal is clear: to resume the war against humanity, this time with an impossible legion. This profanation is not only a threat, but a direct offense to all of the opposing factions among the Vadrigar. They cannot intervene directly… but they can use The Machine as their instrument of retribution. In exchange for being freed from the Void and returned to his own dimension, he accepts one final mission: travel to the convergent dimension forged by Strogg technology, where the times and realms of Quake 1 and Quake 2 are merging, and destroy the hybrid army before it can invade human reality. Along the way, he must navigate demon-infested temples laced with Strogg m",
+   "summary": "تعود إلى عالم Call of the Machine بعد أن تُترك الآلة في الفراغ بين العوالم. استكشف مكانًا غريبًا، وواجه أعداءه بأسلوب تصويب مباشر، مع طور فردي وميزات لعب جماعي مذكورة في صفحة GOG.",
+   "genreLabel": "تصويب ورعب",
+   "mode": "both",
+   "size": "4.0 GB",
+   "popularity": 106
   },
   {
    "title": "BROK - Natal Tail, A New Christmas",
@@ -298,7 +898,35 @@
    "worth": null,
    "description": "",
    "slug": "gog-brok-natal-tail-a-new-christmas",
-   "page": "/game/gog-brok-natal-tail-a-new-christmas/"
+   "page": "game/gog-brok-natal-tail-a-new-christmas/",
+   "screenshots": [
+    "https://images-3.gog-statics.com/b602614f178ccd71d0213622f22a898046b9384abd2464cade6b569147527024_ggvgt.jpg",
+    "https://images-4.gog-statics.com/f2f7758a528368e259f32965fe1164c80ae7e533c7ee50f30aeb2ca738761a89_ggvgt.jpg",
+    "https://images-3.gog-statics.com/882738ead1e3d40b8e9f90e70c7b7e05eed1c3d760a73ea91816ca0affe90a94_ggvgt.jpg"
+   ],
+   "rating": 4,
+   "ratingCount": 26,
+   "genres": [
+    "Adventure",
+    "Detective-mystery",
+    "Visual Novel"
+   ],
+   "platforms": [
+    "Windows",
+    "macOS"
+   ],
+   "features": [
+    "Controller support",
+    "Single-player"
+   ],
+   "fileSize": "0.6 GB",
+   "sizeBytes": 610271232,
+   "descriptionSource": "Check out the Special Edition of this visual novel here . A Christmas tale set in the world of BROK the InvestiGator, presented as an independent visual novel. When students Graff and Ott are called upon to celebrate \"Natal Untail,\" a corrupted version of Atlasia's ancient tradition, they'll discover that even in this decaying world, the values of sharing and friendship endure as life's greatest treasures. Do I need to play BROK the InvestiGator first? Nope! This story serves as a prequel to the main game, introducing the characters and explain the game’s terminology. While playing BROK the InvestiGator first provides additional context, this visual novel is a valid entry point into the BROK universe. Accessibility This visual novel has full accessibility for blind players in English. Free to download!",
+   "summary": "حكاية عيد الميلاد مستقلة في عالم BROK the Investigator. تتابع شخصيتي Graff وOtt وهما يخوضان مغامرة صغيرة بطابع عائلي، في تجربة أقرب إلى الرواية المرئية والمغامرة من لعبة التحقيق والقتال الأصلية.",
+   "genreLabel": "مغامرة ورواية مرئية",
+   "mode": "offline",
+   "size": "0.6 GB",
+   "popularity": 26
   }
  ],
  "errors": {

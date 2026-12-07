@@ -1,8 +1,12 @@
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { collect } from './sources.mjs';
+import { enrichGames, fetchDeals, fetchFreeHubs } from './enrich.mjs';
+import { BRAND, editorialFor, arGenre } from './editorial.mjs';
 import { SITE, STORES, esc, abs, rel, EXT, arDate, arDateTime, deadlineText, chipClass, layout, card, section } from './render.mjs';
+
 
 const OUT = path.resolve('docs');
 const NOW = new Date();
@@ -23,66 +27,41 @@ const STEPS = {
 
 function gamePage(g, related) {
   const s = STORES[g.store];
-  const title = `${g.title} — مجانًا على ${s.name}`;
-  const desc = g.kind === 'permanent'
-    ? `لعبة ${g.title} مجانية بشكل دائم على ${s.name}. تفاصيل اللعبة ورابط مباشر للصفحة الرسمية.`
-    : `احصل على ${g.title} مجانًا من ${s.name} قبل ${arDate(g.endsAt || g.startsAt)}. الرابط الرسمي والتفاصيل.`;
-  const facts = [];
-  facts.push(['المتجر', `<a href="${s.home}" rel="noopener" target="_blank">${esc(s.name)}</a>`]);
-  if (g.kind === 'claim' && g.endsAt) facts.push(['ينتهي العرض', `${arDate(g.endsAt)} — ${esc(deadlineText(g))}`]);
-  if (g.kind === 'soon' && g.startsAt) facts.push(['يبدأ العرض', `${arDate(g.startsAt)} — ${arDate(g.endsAt)}`]);
-  if (g.kind === 'permanent') facts.push(['التوفر', 'مجانية بشكل دائم']);
-  if (g.worth) facts.push(['القيمة الأصلية', esc(g.worth)]);
-
-  const jsonld = [
-    {
-      '@context': 'https://schema.org', '@type': 'VideoGame', name: g.title, url: abs(`game/${g.slug}/`),
-      image: g.cover, applicationCategory: 'Game', operatingSystem: 'Windows, macOS, Linux',
-      offers: {
-        '@type': 'Offer', price: '0', priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock', url: g.url,
-        ...(g.kind === 'claim' && g.endsAt ? { validThrough: g.endsAt } : {}),
-        seller: { '@type': 'Organization', name: s.name, url: s.home },
-      },
-    },
-    {
-      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: abs('') },
-        { '@type': 'ListItem', position: 2, name: s.name, item: abs('') },
-        { '@type': 'ListItem', position: 3, name: g.title, item: abs(`game/${g.slug}/`) },
-      ],
-    },
+  const story = editorialFor(g);
+  const title = `${g.title} — ${BRAND.name}`;
+  const desc = `${g.title}: ${story.summary}`;
+  const screenshots = (g.screenshots || []).slice(0, 3);
+  const synopsis = story.summary;
+  const systemFacts = [
+      ['نبذة', synopsis],
+    ['نظام التشغيل', (g.platforms || []).join('، ') || 'غير مذكور في صفحة المتجر'],
+    ['حجم التنزيل', g.size || 'غير مذكور في صفحة المتجر'],
+    ['التصنيف', (g.genres || []).map(arGenre).filter(Boolean).join('، ') || story.genre],
+    ['اللعب', g.mode === 'offline' ? 'دون اتصال' : g.mode === 'online' ? 'عبر الإنترنت' : g.mode === 'both' ? 'فردي وجماعي' : 'لم يوضح المتجر نمط اللعب'],
+    ...(g.rating != null ? [['تقييم المتجر', `${Number(g.rating).toFixed(1)} من 5 (${Number(g.ratingCount || 0).toLocaleString('ar-EG')} تقييم)`]] : []),
   ];
-
+  const photos = screenshots.length ? `<section class="sec screenshots" aria-label="صور اللعبة"><div class="sec__head"><h2>لقطات من اللعبة</h2><p class="sec__sub">صور من صفحة المتجر الرسمية، تُحمّل عند الاقتراب منها.</p></div><div class="shot-grid">${screenshots.map((src,i)=>`<a class="shot" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="لقطة ${i+1} من ${esc(g.title)}" loading="lazy" decoding="async" width="800" height="450"></a>`).join('')}</div></section>` : '';
+  const fullDescription = `${story.summary} ${g.descriptionSource || ''}`.trim();
   const body = `
 <div class="wrap">
-  <nav class="crumbs" aria-label="مسار التنقل"><a href="${rel('')}">الرئيسية</a> › <a href="${rel('')}">${esc(s.name)}</a> › <span>${esc(g.title)}</span></nav>
-  <div class="gp">
-    <div class="gp__cover"><img src="${esc(g.cover)}" alt="غلاف لعبة ${esc(g.title)}" width="960" height="540" referrerpolicy="no-referrer"></div>
-    <div>
+  <nav class="crumbs" aria-label="مسار التنقل"><a href="${rel('', 1)}">الرئيسية</a> › <span>${esc(g.title)}</span></nav>
+  <section class="gp">
+    <div class="gp__cover"><img src="${esc(g.cover)}" alt="غلاف ${esc(g.title)}" width="960" height="540" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></div>
+    <div class="gp__content">
+      <p class="eyebrow">${esc(s.name)} · ${esc(deadlineText(g))}</p>
       <h1>${esc(g.title)}</h1>
-      <p class="card__meta" style="margin:0 0 16px"><span class="store" style="position:static;--c:${s.color}">${esc(s.short)}</span> <span class="${chipClass(g)}">${esc(deadlineText(g))}</span></p>
-      <ul class="facts">
-        ${facts.map(([k, v]) => `<li><b>${esc(k)}</b><span>${v}</span></li>`).join('\n        ')}
-      </ul>
-      <div class="cta">
-        <a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">احصل عليها من ${esc(s.name)} ${EXT}</a>
-        <a class="btn btn--ghost" href="${rel('')}">كل الألعاب المجانية</a>
-      </div>
+    <p class="game-summary">${esc(fullDescription)}</p>
+      ${g.store === 'itch' && g.title === 'The Freak Circus' ? '<p class="age-warning">محتوى للبالغين 18+، مع رعب وعنف وموضوعات حساسة. راجع تحذيرات المطور.</p>' : ''}
+      <div class="cta"><a class="btn" href="${esc(g.url)}" rel="noopener" target="_blank">${g.kind === 'soon' ? 'افتح صفحة المتجر الرسمية' : 'احصل على اللعبة من المتجر الرسمي'} ${EXT}</a></div>
     </div>
-  </div>
-  <div class="prose">
-    <h2>كيف تحصل على ${esc(g.title)} مجانًا</h2>
-    <ol>${(STEPS[g.store] || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
-    ${g.description ? `<h2>عن اللعبة</h2><p class="desc" dir="ltr" lang="en">${esc(g.description)}</p><p class="note">الوصف مأخوذ من صفحة اللعبة الرسمية على ${esc(s.name)}.</p>` : ''}
-    <h2>هل تبقى اللعبة بعد انتهاء العرض؟</h2>
-    <p>${g.kind === 'permanent' ? 'نعم، هذه اللعبة مجانية بشكل دائم وليست عرضًا مؤقتًا، ويمكنك تحميلها في أي وقت.' : 'نعم. بمجرد إضافتها إلى حسابك خلال فترة العرض تبقى في مكتبتك ولا تُسحب منك، ويمكنك تثبيتها في أي وقت لاحق.'}</p>
-    <p>نحدّث هذه الصفحة تلقائيًا من الصفحات الرسمية للمتاجر، وقد يتغير الموعد أو ينتهي العرض قبل الموعد المعلن، لذا راجع صفحة المتجر قبل الاعتماد على الموعد.</p>
-  </div>
-  ${related.length ? `<section class="sec"><div class="sec__head"><h2>ألعاب مجانية أخرى</h2></div><div class="grid">${related.map(card).join('\n')}</div></section>` : ''}
+  </section>
+  ${photos}
+  <section class="sec"><div class="sec__head"><h2>معلومات اللعبة</h2><p class="sec__sub">التفاصيل التقنية من المتجر؛ أي معلومة غير معروضة موضحة بدل تقديرها.</p></div><ul class="facts facts--grid">${systemFacts.map(([k,v])=>`<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></section>
+  ${g.requirements ? `<section class="sec"><div class="sec__head"><h2>متطلبات التشغيل</h2></div><div class="requirements">${esc(g.requirements)}</div></section>` : ''}
+  ${related.length ? `<section class="sec"><div class="sec__head"><h2>ألعاب مجانية أخرى</h2></div><div class="grid">${related.map(x => card(x, 1)).join('\n')}</div></section>` : ''}
 </div>`;
-  return layout({ title: `${title} | ${SITE.name}`, description: desc, canonical: abs(`game/${g.slug}/`), body, jsonld, ogImage: g.cover, ogType: 'article' });
+  const canonical = SITE.origin ? `${SITE.origin.replace(/\/$/, '')}/game/${g.slug}/` : rel('', 1);
+  return layout({ title, description: BRAND.tagline, canonical, body, ogImage: g.cover, ogType: 'article', depth: 1 });
 }
 
 const GUIDES = [
@@ -185,6 +164,10 @@ async function main() {
     prev = JSON.parse(await fs.readFile(path.join(OUT, 'data/games.json'), 'utf8')).games || [];
   } catch {}
   const data = await collect();
+  const previousDeals = (()=>{try{return JSON.parse(fsSync.readFileSync(path.join(OUT,'data/deals.json'),'utf8')).deals||[]}catch{return[]}})();
+  const deals = await fetchDeals();
+  const dealRows = deals.length ? deals : previousDeals.filter(d=>!d.endsAt||new Date(d.endsAt)>NOW);
+  const hubs = await fetchFreeHubs();
   const all = [];
   const seen = new Set();
   const push = (g) => {
@@ -195,7 +178,7 @@ async function main() {
     let slug = `${g.store}-${slugify(g.title)}`;
     let i = 2;
     while (all.some((x) => x.slug === slug)) slug = `${g.store}-${slugify(g.title)}-${i++}`;
-    all.push({ ...g, slug, page: rel(`game/${slug}/`) });
+    all.push({ ...g, slug, page: `game/${slug}/` });
   };
   // If a source failed, keep its last known good entries (expired offers still drop out below).
   const failedStores = Object.entries(data).filter(([, v]) => v.error).map(([k]) => (k === 'gogFree' ? 'gog' : k));
@@ -207,6 +190,8 @@ async function main() {
   data.itch.current.forEach(push);
   data.gogFree.current.forEach(push);
 
+  const enriched = await enrichGames(all, prev);
+  all.splice(0, all.length, ...enriched);
   const nowGames = all.filter((g) => g.kind === 'claim');
   const soon = all.filter((g) => g.kind === 'soon');
   const forever = all.filter((g) => g.kind === 'permanent');
@@ -230,31 +215,32 @@ async function main() {
   ];
 
   const updated = arDateTime(NOW.toISOString());
-  const hero = `<section class="hero"><div class="wrap">
-    <h1>ألعاب الكمبيوتر المجانية الآن</h1>
-    <p>كل ما يمكنك الحصول عليه مجانًا من المتاجر الرسمية: Epic Games Store، Steam، GOG، وitch.io. لكل لعبة صورة، والمتجر، وآخر موعد للحصول عليها، ورابط مباشر لصفحتها الرسمية.</p>
-    <div class="stamp"><span class="dot"></span><span>آخر تحديث: ${esc(updated)} بتوقيت القاهرة</span><span class="pill">${all.filter((g) => g.kind !== 'soon').length} لعبة في القائمة</span><span class="pill">تحديث تلقائي كل 6 ساعات</span></div>
-  </div></section>`;
+  const hero = `<section class="hero"><div class="wrap"><h1>${esc(BRAND.name)}</h1><p>${esc(BRAND.tagline)}</p><div class="stamp"><span class="dot"></span><span>آخر تحديث: ${esc(updated)} بتوقيت القاهرة</span><span class="pill">${all.filter(g=>g.kind!=='soon').length} لعبة</span><span class="pill">تحديث تلقائي كل 6 ساعات</span></div></div></section>`;
 
-  const indexBody = hero
-    + section({ id: 'now', title: 'متاحة الآن — أضفها قبل انتهاء العرض', sub: 'عروض مؤقتة من المتاجر الرسمية. أضف اللعبة إلى حسابك خلال المدة المذكورة لتبقى في مكتبتك.', games: nowGames })
-    + (soon.length ? section({ id: 'soon', title: 'قريبًا', sub: 'عروض تبدأ خلال الأيام القادمة، حتى تخطط لها مسبقًا.', games: soon }) : '')
-    + section({ id: 'forever', title: 'مجانية دائمًا', sub: 'ألعاب يمكنك تحميلها في أي وقت دون مقابل، وليست عروضًا مؤقتة.', games: forever })
-    + `<section class="sec" id="prime"><div class="wrap"><div class="sec__head"><h2>Prime Gaming</h2></div><div class="grid">${primeCard}</div></div></section>`
-    + `<section class="sec" id="faq"><div class="wrap"><div class="sec__head"><h2>أسئلة شائعة</h2></div><div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
-    <p class="note">المصادر: <a href="https://store.epicgames.com/free-games" rel="noopener" target="_blank">Epic Games Store</a> · <a href="https://store.steampowered.com/search/?maxprice=free&amp;specials=1" rel="noopener" target="_blank">Steam</a> · <a href="https://www.gog.com/en/games?priceRange=0,0" rel="noopener" target="_blank">GOG</a> · <a href="https://itch.io/games/free" rel="noopener" target="_blank">itch.io</a></p></div></section>`;
+  const categories = [...new Set(all.flatMap(g => g.genreLabel ? [g.genreLabel] : (g.genres || []).map(arGenre)).filter(Boolean))];
+  const storeOptions = [...new Set(all.map(g=>g.store))];
+  const filters = `<section class="finder" aria-label="البحث والتصفية"><div class="wrap"><div class="finder__heading"><h2>دور على لعبتك</h2><p>اكتب اسمًا أو اختر المتجر والنوع والحجم وطريقة اللعب.</p></div><div class="filter-grid"><label class="search-field">بحث عن لعبة<input id="game-search" type="search" placeholder="اسم اللعبة أو النوع" autocomplete="off"></label><label>المتجر<select id="filter-store"><option value="">كل المتاجر</option>${storeOptions.map(x=>`<option value="${esc(x)}">${esc(STORES[x]?.name||x)}</option>`).join('')}</select></label><label>النوع<select id="filter-genre"><option value="">كل الأنواع</option>${categories.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('')}</select></label><label>الحجم<select id="filter-size"><option value="">أي حجم</option><option value="small">أقل من 1 جيجابايت</option><option value="medium">1–10 جيجابايت</option><option value="large">أكثر من 10 جيجابايت</option><option value="unknown">غير معروف</option></select></label><label>اللعب<select id="filter-mode"><option value="">أي نمط</option><option value="offline">دون اتصال</option><option value="online">عبر الإنترنت</option><option value="both">فردي وجماعي</option><option value="unknown">غير موضح</option></select></label><label>الترتيب<select id="sort-games"><option value="default">الافتراضي</option><option value="rating">الأعلى تقييمًا</option><option value="popularity">الأكثر تقييمًا</option></select></label></div><p id="result-count" class="result-count" aria-live="polite"></p></div></section>`;
+  const grid = `<div class="grid" id="games-grid">${all.map(g=>card(g)).join('\\n')}</div><p id="no-results" class="empty" hidden>مافيش نتائج مطابقة. جرّب تغيير البحث أو الفلاتر.</p>`;
+  const catalog = `<section class="sec" id="catalog"><div class="wrap"><div class="sec__head"><h2>كل الألعاب</h2><p class="sec__sub">صفحات عربية مختصرة، مع رابط مباشر للمتجر الرسمي.</p></div>${grid}</div></section>`;
+  const faqMarkup = `<section class="sec" id="faq"><div class="wrap"><div class="sec__head"><h2>أسئلة شائعة</h2></div><div class="faq">${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div><p class="note">المصادر: <a href="https://store.epicgames.com/free-games" rel="noopener" target="_blank">Epic Games Store</a> · <a href="https://store.steampowered.com/search/?maxprice=free&amp;specials=1" rel="noopener" target="_blank">Steam</a> · <a href="https://www.gog.com/en/games?priceRange=0,0" rel="noopener" target="_blank">GOG</a> · <a href="https://itch.io/games/free" rel="noopener" target="_blank">itch.io</a></p></div></section>`;
+  const code = '<script>\n(() => {\n const grid=document.querySelector("#games-grid"); if(!grid)return;\n const cards=[...grid.querySelectorAll(".card")], q=document.querySelector("#game-search"), genre=document.querySelector("#filter-genre"), size=document.querySelector("#filter-size"), mode=document.querySelector("#filter-mode"), store=document.querySelector("#filter-store"), sort=document.querySelector("#sort-games"), count=document.querySelector("#result-count"), empty=document.querySelector("#no-results");\n const apply=()=>{const term=(q.value||"").trim().toLowerCase(), selectedGenre=genre.value.toLowerCase(),selectedSize=size.value,selectedMode=mode.value,selectedStore=store?.value||"";cards.sort((a,b)=>sort.value==="rating"?Number(b.dataset.rating)-Number(a.dataset.rating):sort.value==="popularity"?Number(b.dataset.popularity)-Number(a.dataset.popularity):0).forEach(c=>grid.append(c));let shown=0;for(const c of cards){const gs=(c.dataset.genres||"").split("|");const mb=Number(c.dataset.sizeMb||0);const sizeOk=!selectedSize||(selectedSize==="unknown"?mb===0:selectedSize==="small"?mb>0&&mb<1024:selectedSize==="medium"?mb>=1024&&mb<=10240:mb>10240);const ok=(!term||(c.dataset.search||"").includes(term))&&(!selectedGenre||gs.some(x=>x===selectedGenre)||c.dataset.search.includes(selectedGenre))&&sizeOk&&(!selectedMode||c.dataset.mode===selectedMode)&&(!selectedStore||c.dataset.gameStore===selectedStore);c.hidden=!ok;if(ok)shown++;}count.textContent=shown+" لعبة";empty.hidden=shown!==0;};\n [q,genre,size,mode,sort,store].filter(Boolean).forEach(x=>x.addEventListener(x===q?"input":"change",apply));apply();\n})();\n</script>';
+  const dealScript = '<script>\n(() => {const grid=document.querySelector("#deals-grid");if(!grid)return;const store=document.querySelector("#deal-store"),cut=document.querySelector("#deal-cut"),sort=document.querySelector("#deal-sort"),count=document.querySelector("#deal-count"),cards=[...grid.querySelectorAll(".deal-card")];const apply=()=>{cards.sort((a,b)=>sort.value==="newest"?b.dataset.updated.localeCompare(a.dataset.updated):Number(b.dataset.discount)-Number(a.dataset.discount)).forEach(x=>grid.append(x));let n=0;for(const c of cards){const ok=(!store.value||c.dataset.dealStore===store.value)&&Number(c.dataset.discount)>=Number(cut.value);c.hidden=!ok;if(ok)n++;}count.textContent=n+" عرض";};[store,cut,sort].forEach(x=>x.addEventListener("change",apply));apply();})();\n</script>';
+  const listSections = section({ id: 'now', title: 'متاحة الآن', sub: `عروض مؤقتة · آخر قراءة: ${arDateTime(NOW.toISOString())}`, games: [...nowGames, ...soon] });
+  const permanentSection = section({ id: 'forever', title: 'مجانية دائمًا', sub: `ألعاب مجانية بشكل دائم · آخر قراءة: ${arDateTime(NOW.toISOString())}`, games: forever });
+  const indexBody = hero + filters + (dealRows.length ? `<section class="sec deals" id="deals"><div class="wrap"><div class="sec__head"><h2>أقوى التخفيضات</h2><p class="sec__sub">CheapShark · أسعار بالدولار الأمريكي · آخر قراءة: ${esc(arDateTime(NOW.toISOString()))}</p></div><div class="deal-filters"><label>المتجر<select id="deal-store"><option value="">كل المتاجر</option>${[...new Set(dealRows.map(d=>d.store))].map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></label><label>أقل خصم<select id="deal-cut"><option value="0">أي نسبة</option><option value="25">25٪ فأكثر</option><option value="50">50٪ فأكثر</option><option value="75">75٪ فأكثر</option></select></label><label>الترتيب<select id="deal-sort"><option value="discount">أكبر خصم</option><option value="newest">الأحدث</option></select></label></div><div class="grid deals-grid" id="deals-grid">${dealRows.map(d=>`<article class="card deal-card" data-deal-store="${esc(d.store)}" data-discount="${d.discount}" data-updated="${esc(d.updatedAt||'')}"><div class="card__body"><h3 class="card__title">${esc(d.title)}</h3><p class="card__meta"><span class="chip chip--hot">خصم ${Number(d.discount).toLocaleString('ar-EG')}٪</span><span>${esc(d.store)}</span></p><p class="deal-prices"><del>${Number(d.oldPrice).toFixed(2)} USD</del> <strong>${Number(d.newPrice).toFixed(2)} USD</strong></p><a class="btn" href="${esc(d.url)}" rel="noopener" target="_blank">شاهد العرض</a></div></article>`).join('')}</div><p class="result-count" id="deal-count">${dealRows.length} عرض</p></div></section>` : '') + listSections + permanentSection + catalog + faqMarkup + code + dealScript + (hubs.length ? `<section class="sec hubs"><div class="wrap"><div class="sec__head"><h2>مصادر رسمية أخرى</h2><p class="sec__sub">صفحات المتاجر، لا تعني أن الألعاب متاحة مجانًا دون شروط.</p></div><div class="grid">${hubs.map(h=>`<article class="card"><div class="card__body"><h3>${esc(h.title)}</h3><p>تحقق من شروط التوفر في بلدك وحسابك.</p><a class="btn btn--ghost" href="${esc(h.url)}" target="_blank" rel="noopener">زيارة المتجر الرسمي</a></div></article>`).join('')}</div></div></section>` : '');
+
 
   const indexJsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs(''), inLanguage: 'ar', description: SITE.tagline },
     {
       '@context': 'https://schema.org', '@type': 'ItemList', name: 'ألعاب مجانية متاحة الآن', numberOfItems: all.length,
-      itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: g.page, name: g.title })),
+      itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(g.page), name: g.title })),
     },
   ];
 
   const home = layout({
-    title: 'ألعاب كمبيوتر مجانية الآن — Epic وSteam وGOG وitch.io',
-    description: `قائمة محدّثة تلقائيًا بالألعاب المجانية على Epic Games Store وSteam وGOG وitch.io: الصورة، المتجر، آخر موعد للحصول عليها، والرابط الرسمي. آخر تحديث ${arDate(NOW.toISOString())}.`,
+    title: BRAND.name,
+    description: BRAND.tagline,
     canonical: abs(''),
     body: indexBody,
     jsonld: indexJsonLd,
@@ -307,9 +293,11 @@ async function main() {
 ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString().slice(0, 10)}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n')}
 </urlset>`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+  files.set('data/deals.json', JSON.stringify({ updatedAt: NOW.toISOString(), deals: dealRows }, null, 1));
   files.set('data/games.json', JSON.stringify({ updatedAt: NOW.toISOString(), games: all, errors: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.error || null])) }, null, 1));
 
   await fs.rm(OUT, { recursive: true, force: true });
+  files.set('google0039c70bc75e616c.html', 'google-site-verification: google0039c70bc75e616c.html');
   for (const [rel, content] of files) {
     const f = path.join(OUT, rel);
     await fs.mkdir(path.dirname(f), { recursive: true });
