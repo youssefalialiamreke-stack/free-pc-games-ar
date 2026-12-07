@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T03:03:13.012Z",
+ "updatedAt": "2026-12-07T03:04:25.140Z",
  "deals": [
   {
    "title": "Parking Tycoon 2: Business Simulator",
@@ -20,6 +20,16 @@
    "url": "https://www.cheapshark.com/redirect?dealID=%2Fc35V7i5wri0Q6DVGelbBolgLoueRc3LqAd9Ytkh2zU%3D",
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/521430/capsule_231x87.jpg?t=1613074226",
    "updatedAt": "2026-11-30T20:19:35.000Z"
+  },
+  {
+   "title": "Neon",
+   "store": "Steam",
+   "oldPrice": 16.99,
+   "newPrice": 0.84,
+   "discount": 95,
+   "url": "https://www.cheapshark.com/redirect?dealID=ztxpvFi%2F83s0H1Iz5msOghDRty2M6jNxc0d6VxszWl8%3D",
+   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1505460/capsule_231x87.jpg?t=1696704767",
+   "updatedAt": "2026-12-03T14:25:33.000Z"
   },
   {
    "title": "Particle Wars",
@@ -90,16 +100,6 @@
    "url": "https://www.cheapshark.com/redirect?dealID=EKD%2BYfjZeF87rOcsvwCroEg6g%2FXd3jDFlbq7uIWBslo%3D",
    "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2805640/capsule_231x87.jpg?t=1742839882",
    "updatedAt": "2026-12-02T21:04:56.000Z"
-  },
-  {
-   "title": "Fight till the End!",
-   "store": "Steam",
-   "oldPrice": 19.99,
-   "newPrice": 0.99,
-   "discount": 95,
-   "url": "https://www.cheapshark.com/redirect?dealID=5B3GI6GNs3C3qYu7X2UY9MSBs5Mz2rppponiEF2%2FE%2BU%3D",
-   "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2805660/capsule_231x87.jpg?t=1742839711",
-   "updatedAt": "2026-12-02T21:04:27.000Z"
   },
   {
    "title": "ALICE VR",
