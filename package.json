@@ -1,0 +1,12 @@
+{
+  "name": "free-pc-games-ar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Arabic list of currently free PC games, built from official store sources.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8000 --directory docs"
+  },
+  "engines": { "node": ">=20" }
+}

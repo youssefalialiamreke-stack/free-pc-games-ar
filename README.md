@@ -1,0 +1,41 @@
+# ألعاب مجانية الآن — free-pc-games-ar
+
+Arabic (RTL) static site that lists PC games you can get for free right now, built only from official store sources. No ads, no affiliate links, no hosted files, no piracy links.
+
+## Sources (all official)
+
+| Store | What we read | Link |
+|---|---|---|
+| Epic Games Store | public promotions endpoint (`freeGamesPromotions`) | https://store.epicgames.com/free-games |
+| Steam | free specials search, keeps only "Free to Keep" | https://store.steampowered.com/search/?maxprice=free&specials=1 |
+| GOG | catalog API, keeps items whose base price > 0 and final price = 0 (giveaways), plus permanently free titles | https://www.gog.com/en/games?priceRange=0,0 |
+| itch.io | `/games/free` grid | https://itch.io/games/free |
+| Prime Gaming | not machine-readable without an Amazon login, so the site links to the official page instead of listing games | https://gaming.amazon.com/ |
+
+## Build
+
+```bash
+npm run build      # node scripts/build.mjs -> docs/
+npm run serve      # preview at http://localhost:8000
+```
+
+`scripts/sources.mjs` fetches and normalizes. `scripts/build.mjs` renders the pages. `scripts/render.mjs` holds the Arabic HTML components. No dependencies.
+
+If a source fails, the build keeps that store's last known good entries from `docs/data/games.json` instead of publishing an empty section, and expired offers are dropped by date.
+
+## Output
+
+- `docs/index.html` — the list
+- `docs/game/<slug>/index.html` — one indexable page per game
+- `docs/guides/`, `docs/about/`, `docs/404.html`
+- `docs/sitemap.xml`, `docs/robots.txt`, `docs/data/games.json`
+
+## Deploy
+
+GitHub Pages serves `main` / `docs`. `.github/workflows/refresh.yml` rebuilds and commits every 6 hours, so the published list never goes stale.
+
+Custom domain or a different URL: set `SITE_ORIGIN` and `SITE_BASE` when building, e.g.
+
+```bash
+SITE_ORIGIN=https://example.com SITE_BASE=/ npm run build
+```
