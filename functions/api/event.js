@@ -31,6 +31,7 @@ export async function onRequestPost({ request, env }) {
   } catch (e) {
     return new Response(null, { status: 400 });
   }
+  if (body && body.t === 1) return new Response(null, { status: 204 }); // verification run, not counted
   const kind = body && body.k === 'download' ? 'download' : body && body.k === 'play' ? 'play' : '';
   const game = clip(body && body.g, 300);
   const sid = clip(body && body.s, 64);

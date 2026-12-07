@@ -58,6 +58,10 @@ li b{color:var(--green);font-weight:600;flex:0 0 auto}
     <div class="card"><b id="pagesCount">—</b><span>صفحات مختلفة</span></div>
   </div>
   <div class="cards cards--two">
+    <div class="card"><b id="uvToday">—</b><span>زوار فريدين اليوم</span></div>
+    <div class="card"><b id="uvTotal">—</b><span>الإجمالي (زوار فريدين)</span></div>
+  </div>
+  <div class="cards cards--two">
     <div class="card"><b id="downloads">—</b><span>نقرات تحميل (رابط المتجر)</span></div>
     <div class="card"><b id="plays">—</b><span>نقرات لعب (ألعاب المتصفح)</span></div>
   </div>
@@ -103,6 +107,9 @@ async function load() {
     $('countriesSum').textContent = fmt(d.pageviews) + ' مشاهدة';
     list($('referrers'), d.referrers.map((r) => ({ host: r.host || 'مباشر', pageviews: r.pageviews })), 'host', 'لا مصادر بعد.');
     $('referrersSum').textContent = fmt(d.pageviews) + ' مشاهدة';
+    const uv = d.unique || { today: 0, total: 0 };
+    $('uvToday').textContent = fmt(uv.today);
+    $('uvTotal').textContent = fmt(uv.total);
     const ev = d.events || { download: 0, play: 0 };
     const games = d.eventGames || { download: [], play: [] };
     $('downloads').textContent = fmt(ev.download);

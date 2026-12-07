@@ -57,6 +57,26 @@ export async function onRequestGet({ request, env }) {
   // Totals come from the daily series, not from a separate dimension-less
   // aggregate: that aggregate can come back empty while the lists below still
   // have rows, which showed a big 0 above lists full of numbers.
+  // Unique visitors: one per browser, counted once per Cairo day and once
+  // overall. Separate from the RUM visits, which count sessions.
+  const unique = { today: 0, total: 0 };
+  if (env.EVENTS) {
+    try {
+      const today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Africa/Cairo',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      const dayRow = await env.EVENTS.prepare('SELECT COUNT(*) AS n FROM visitor_days WHERE day = ?').bind(today).first();
+      const allRow = await env.EVENTS.prepare('SELECT COUNT(*) AS n FROM visitors').first();
+      unique.today = Number(dayRow && dayRow.n) || 0;
+      unique.total = Number(allRow && allRow.n) || 0;
+    } catch (e) {
+      // no table yet: leave the zeros
+    }
+  }
+
   // Clicks recorded in D1 (download / play). Kept apart from the page-view
   // numbers, which still come from Cloudflare's RUM data.
   const events = { download: 0, play: 0 };
@@ -103,6 +123,7 @@ export async function onRequestGet({ request, env }) {
     since: daily.length ? daily[0].date : null,
     events,
     eventGames,
+    unique,
     daily,
   });
 }
