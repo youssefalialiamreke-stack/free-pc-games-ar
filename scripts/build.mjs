@@ -320,6 +320,8 @@ ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString()
     await fs.copyFile(path.join('assets', f), path.join(OUT, 'assets', f));
   }
   await fs.writeFile(path.join(OUT, '.nojekyll'), '');
+  // Search Console HTML verification file: must survive every rebuild.
+  await fs.writeFile(path.join(OUT, 'google0039c70bc75e616c.html'), 'google-site-verification: google0039c70bc75e616c.html\n');
   console.log(`built ${files.size} files | now=${nowGames.length} soon=${soon.length} forever=${forever.length} total=${all.length}`);
   for (const [k, v] of Object.entries(data)) if (v.error) console.log('SOURCE ERROR', k, v.error);
 }
