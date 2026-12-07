@@ -100,7 +100,7 @@ async function load() {
     $('bars').innerHTML = d.daily.map((x) => `<i style="height:${Math.round((x.pageviews / max) * 100)}%" title="${x.date}: ${x.pageviews}"></i>`).join('');
     $('dailySum').textContent = fmt(d.pageviews) + ' مشاهدة';
     $('daily').innerHTML = d.daily.slice(-7).reverse().map((x) => `<li><em dir="ltr">${x.date}</em><b>${fmt(x.pageviews)}</b></li>`).join('');
-    $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleString('ar-EG-u-nu-latn');
+    $('stamp').textContent = 'آخر تحديث: ' + new Date().toLocaleString('ar-EG-u-nu-latn') + (d.since ? ' · البيانات مسجلة من ' + d.since : ' · لسه مفيش بيانات');
   } catch (e) { $('err').textContent = 'مشكلة في الاتصال.'; }
 }
 

@@ -28,7 +28,6 @@ export async function onRequestGet({ request, env }) {
   const base = `siteTag: "${SITE_TAG}", datetime_geq: "${from}", datetime_leq: "${to}"`;
   const query = `query {
     viewer { accounts(filter: {accountTag: "${ACCOUNT}"}) {
-      totals: rumPageloadEventsAdaptiveGroups(limit: 1, filter: {${base}}) { count sum { visits } }
       pages: rumPageloadEventsAdaptiveGroups(limit: 25, filter: {${base}}, orderBy: [count_DESC]) { count dimensions { requestPath } }
       countries: rumPageloadEventsAdaptiveGroups(limit: 25, filter: {${base}}, orderBy: [count_DESC]) { count dimensions { countryName } }
       referrers: rumPageloadEventsAdaptiveGroups(limit: 25, filter: {${base}}, orderBy: [count_DESC]) { count dimensions { refererHost } }
@@ -55,15 +54,24 @@ export async function onRequestGet({ request, env }) {
     .map((x) => ({ date: x.dimensions.date, pageviews: Number(x.count), visits: Number(x.sum?.visits || 0) }))
     .sort((x, y) => (x.date < y.date ? -1 : 1));
 
+  // Totals come from the daily series, not from a separate dimension-less
+  // aggregate: that aggregate can come back empty while the lists below still
+  // have rows, which showed a big 0 above lists full of numbers.
+  const pageviews = daily.reduce((s, x) => s + x.pageviews, 0);
+  const visits = daily.reduce((s, x) => s + x.visits, 0);
+
   return json({
     days,
     from,
     to,
-    pageviews: Number(a.totals?.[0]?.count || 0),
-    visits: Number(a.totals?.[0]?.sum?.visits || 0),
+    pageviews,
+    visits,
     pages: (a.pages || []).map((x) => ({ path: x.dimensions.requestPath, pageviews: Number(x.count) })),
     countries: (a.countries || []).map((x) => ({ country: x.dimensions.countryName, pageviews: Number(x.count) })),
     referrers: (a.referrers || []).map((x) => ({ host: x.dimensions.refererHost || '', pageviews: Number(x.count) })),
+    // First day the beacon actually recorded something, so the panel can say
+    // when collection started instead of looking like traffic died.
+    since: daily.length ? daily[0].date : null,
     daily,
   });
 }
