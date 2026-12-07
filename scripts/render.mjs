@@ -2,8 +2,8 @@
 export const SITE = {
   name: 'ألعاب مجانية الآن',
   tagline: 'كل الألعاب التي يمكنك الحصول عليها مجانًا، من المتاجر الرسمية.',
-  origin: process.env.SITE_ORIGIN || 'https://youssefalialiamreke-stack.github.io',
-  base: process.env.SITE_BASE || '/free-pc-games-ar/',
+  origin: process.env.SITE_ORIGIN || 'https://tahmil-al3ab.pages.dev',
+  base: process.env.SITE_BASE || '/',
 };
 
 export const STORES = {
