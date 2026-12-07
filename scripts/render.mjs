@@ -149,7 +149,7 @@ export function section({ id, title, sub, games, note }) {
       <h2>${esc(title)}</h2>
       ${sub ? `<p class="sec__sub">${esc(sub)}</p>` : ''}
     </div>
-    ${games.length ? `<div class="grid">${cards}</div>` : `<p class="empty">لا توجد عروض نشطة من هذا النوع الآن. تُحدَّث الصفحة تلقائيًا، فارجع قريبًا.</p>`}
+    ${games.length ? `<div class="${games.length === 1 ? 'grid grid--one' : games.length === 2 ? 'grid grid--two' : 'grid'}">${cards}</div>` : `<p class="empty">لا توجد عروض نشطة من هذا النوع الآن. تُحدَّث الصفحة تلقائيًا، فارجع قريبًا.</p>`}
     ${note ? `<p class="note">${note}</p>` : ''}
   </div>
 </section>`;
