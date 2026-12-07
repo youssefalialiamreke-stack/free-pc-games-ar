@@ -141,7 +141,7 @@ export function card(g, depth = 0, english = false) {
   const searchable = [g.title, g.summary, g.description, ...(g.genres || []), g.store].filter(Boolean).join(' ').toLowerCase();
   return `<article class="card" data-game-card data-search="${esc(searchable)}" data-game-store="${esc(g.store)}" data-mode="${esc(g.mode || 'unknown')}" data-genres="${esc((g.genres || []).join('|'))}" data-size-mb="${sizeMb}" data-rating="${Number(g.rating || 0)}" data-popularity="${Number(g.popularity || g.ratingCount || 0)}">
   <a class="card__media" href="${esc(pageHref)}" tabindex="-1" aria-hidden="true">
-    <img src="${esc(g.cover || '')}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.classList.add('placeholder')">
+    ${g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')">` : `<span class="game-placeholder">${esc(s.short)}</span>`}
     <span class="store" style="--c:${s.color}">${esc(s.short)}</span>
   </a>
   <div class="card__body">

@@ -24,8 +24,9 @@ const cleanSummary = s => {
  const noTags=decoded.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/<[^>]*$/g,' ');
  return noTags.replace(/(?:https?:\/\/|www\.)[^\s]+/gi,' ').replace(/<[^>]*$/g,' ').replace(/https?\s*:\s*\/\s*\/[^\s]*/gi,' ').replace(/\b\w+\s*:\s*\/\s*\/[^\s]*/gi,' ').replace(/<[^>]*$/g,' ').replace(/\b(?:href|src|width|height|alt|hspace|vspace|align)\b/gi,' ').replace(/\s+/g,' ').trim();
 };
-const xmlDecode = s => cleanSummary(s);
+const xmlDecode = s => decodeEntities(String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')).trim();
 const truncateSummary=(text,max=1200)=>{if(text.length<=max)return text;const boundary=text.lastIndexOf(' ',max);return `${text.slice(0,boundary>0?boundary:max).trimEnd()}…`;};
+const xmlMediaUrl = value => { const raw=String(value||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').trim(); return /^https?:\/\//i.test(raw)?raw:''; };
 const xmlTag = (block, tag) => { const safe=tag.replace(':','\\:'); const m=block.match(new RegExp(`<${safe}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${safe}>`,'i')); return m ? xmlDecode(m[1]) : ''; };
 export async function fetchNews(previous=[]) {
  const old=new Map(previous.map(x=>[x.outlet,x])); const errors=[];
@@ -36,12 +37,15 @@ export async function fetchNews(previous=[]) {
      const title=xmlTag(b,'title'); let link=xmlTag(b,'link'); if(!link) link=b.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1]||'';
      const date=xmlTag(b,'pubDate')||xmlTag(b,'published')||xmlTag(b,'updated')||xmlTag(b,'dc:date');
      const summary=xmlTag(b,'description')||xmlTag(b,'summary')||xmlTag(b,'content:encoded')||xmlTag(b,'content');
+     const mediaCandidates=[...b.matchAll(/<(?:media:thumbnail|media:content|enclosure)\b[^>]*(?:url|href)=[\"']([^\"']+)[\"'][^>]*>/gi)].map(m=>m[1]);
+     const imageInSummary=summary.match(/<img\b[^>]*\bsrc=[\"']([^\"']+)[\"']/i)?.[1];
+     const image=mediaCandidates.map(xmlMediaUrl).find(Boolean)||xmlMediaUrl(imageInSummary)||'';
      const d=new Date(date); if(!title||!/^https?:\/\//i.test(link)||!Number.isFinite(d.getTime()))return null;
-     return {outlet:feed.outlet,title,link,publishedAt:d.toISOString(),summary:truncateSummary(cleanSummary(summary),1200),lang:feed.lang};
+     return {outlet:feed.outlet,title,link,publishedAt:d.toISOString(),summary:truncateSummary(cleanSummary(summary),1200),image,lang:feed.lang};
    }).filter(Boolean);
    if(!items.length) errors.push(feed.outlet); return items.length?{outlet:feed.outlet,url:feed.url,items}:old.get(feed.outlet)||null;
  }));
- return {feeds:results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25).map(i=>({...i,summary:truncateSummary(cleanSummary(i.summary),1200)}))})),errors};
+ return {feeds:results.filter(Boolean).map(x=>({...x,items:x.items.slice(0,25).map(i=>({...i,summary:truncateSummary(cleanSummary(i.summary),1200),image:xmlMediaUrl(i.image)}))})),errors};
 }
 
 const itchCache = new Map();
@@ -78,7 +82,7 @@ async function gogDetails(g){
 async function steamDetails(g){
  const appid=g.url.match(/\/app\/(\d+)/)?.[1];if(!appid)return{};
  const j=await fetchJson(`https://store.steampowered.com/api/appdetails?appids=${appid}&cc=us&l=en`);const d=j?.[appid]?.data;if(!d)return{};
- return {screenshots:(d.screenshots||[]).slice(0,3).map(s=>s.path_thumbnail),genres:(d.genres||[]).map(x=>x.description),platforms:Object.entries(d.platforms||{}).filter(([,v])=>v).map(([x])=>({windows:'Windows',mac:'macOS',linux:'Linux'}[x]||x)),requirements:strip(d.pc_requirements?.minimum||''),descriptionSource:strip(d.short_description||'')};
+ return {cover:d.name===g.title?d.header_image||'':undefined,screenshots:(d.screenshots||[]).slice(0,3).map(s=>s.path_thumbnail),genres:(d.genres||[]).map(x=>x.description),platforms:Object.entries(d.platforms||{}).filter(([,v])=>v).map(([x])=>({windows:'Windows',mac:'macOS',linux:'Linux'}[x]||x)),requirements:strip(d.pc_requirements?.minimum||''),descriptionSource:strip(d.short_description||'')};
 }
 async function enrichGames(games,previous=[]){
  const old=new Map(previous.map(g=>[g.url,g]));
