@@ -586,6 +586,29 @@ async function main() {
         : g;
       catalogGames.push({ ...filled, slug, page: `game/${slug}/` });
     }
+    // A store whose listing failed this run (rate limit, network) must not delete its
+    // games: keep that store's last known good entries, the same way a failed curated
+    // source keeps its offers.
+    const failedCatalogStores = ['steam', 'itch', 'gog'].filter((k) => catalogData[k] && catalogData[k].error);
+    if (failedCatalogStores.length) {
+      let kept = 0;
+      for (const old of previousCatalog) {
+        if (!old || !old.u || !old.t || seenUrl.has(old.u)) continue;
+        if (!failedCatalogStores.includes(old.s)) continue;
+        seenUrl.add(old.u);
+        const base = `${old.s}-${slugify(old.t)}`;
+        let slug = base, i = 2;
+        while (seenSlug.has(slug)) slug = `${base}-${i++}`;
+        seenSlug.add(slug);
+        catalogGames.push({
+          title: old.t, store: old.s, url: old.u, cover: old.c || '',
+          reviewPercent: old.r || null, reviewCount: old.n || 0, year: old.y || null,
+          bulk: true, stale: true, slug, page: `game/${slug}/`,
+        });
+        kept += 1;
+      }
+      console.log(`catalogue kept ${kept} previous entries for stores that failed this run: ${failedCatalogStores.join(', ')}`);
+    }
     catalogGames.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
   }
   if (!catalogGames.length && previousCatalog.length) {
