@@ -138,9 +138,20 @@ export async function fetchBrowserGames({ previous = [], max = 42, pages = 3, ge
     await sleep(delayMs);
   }
 
-  // A network blip never empties the page: previously verified games stay.
-  const byUrl = new Map(games.map((g) => [g.url, g]));
-  for (const old of previous) if (!byUrl.has(old.url)) byUrl.set(old.url, { ...old, stale: true });
+  // A network blip never empties the page: previously verified games stay, and a
+  // game that comes back without artwork or a description keeps the ones an earlier
+  // build already had. A thin scrape may add or reorder, never blank.
+  const prevByUrl = new Map(previous.filter((g) => g && g.url).map((g) => [g.url, g]));
+  const byUrl = new Map();
+  for (const g of games) {
+    const old = prevByUrl.get(g.url) || {};
+    byUrl.set(g.url, {
+      ...g,
+      cover: g.cover || old.cover || '',
+      description: g.description || old.description || '',
+    });
+  }
+  for (const old of previous) if (old && old.url && !byUrl.has(old.url)) byUrl.set(old.url, { ...old, stale: true });
   const merged = [...byUrl.values()].slice(0, max).sort((a, b) => Number(b.near) - Number(a.near));
   return { games: merged, verified: games.length, errors: errors.slice(0, 8), fetchedAt: new Date().toISOString() };
 }

@@ -559,6 +559,9 @@ async function main() {
 
   // Bulk catalogue: every game the stores list as free, minus what the curated set already covers.
   const catalogGames = [];
+  let previousCatalog = [];
+  try { previousCatalog = JSON.parse(await fs.readFile(path.join(OUT, 'data/catalog.json'), 'utf8')).games || []; } catch {}
+  const previousCatalogByUrl = new Map(previousCatalog.filter((g) => g && g.u).map((g) => [g.u, g]));
   {
     const seenUrl = new Set(all.map((g) => g.url));
     const seenSlug = new Set(all.map((g) => g.slug));
@@ -569,9 +572,24 @@ async function main() {
       let slug = base, i = 2;
       while (seenSlug.has(slug)) slug = `${base}-${i++}`;
       seenSlug.add(slug);
-      catalogGames.push({ ...g, slug, page: `game/${slug}/` });
+      // Same rule as the browser section: a field the scrape did not return keeps the
+      // value an earlier build already had, so a thin run can never blank good data.
+      const old = previousCatalogByUrl.get(g.url);
+      const filled = old
+        ? {
+            ...g,
+            cover: g.cover || old.c || '',
+            reviewPercent: g.reviewPercent || old.r || null,
+            reviewCount: g.reviewCount || old.n || 0,
+            year: g.year || old.y || null,
+          }
+        : g;
+      catalogGames.push({ ...filled, slug, page: `game/${slug}/` });
     }
     catalogGames.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
+  }
+  if (!catalogGames.length && previousCatalog.length) {
+    throw new Error(`catalogue scrape returned 0 games while the last build had ${previousCatalog.length}; stopping the build instead of shipping an empty catalogue`);
   }
   const pageGames = catalogGames.slice(0, CATALOG_PAGES);
   const pageSlugs = new Set(pageGames.map((g) => g.slug));
@@ -591,6 +609,11 @@ async function main() {
     catalogGames.sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
   }
   // Cover art is cached into the repo, so a page never waits on a store CDN.
+  // The browser section's artwork lives in the same cache, so it has to be read
+  // before pruning: a scrape that comes back without a cover must not let the next
+  // build delete artwork an earlier build already downloaded.
+  let previousBrowser = [];
+  try { previousBrowser = JSON.parse(await fs.readFile(path.join(OUT, 'data/browser.json'), 'utf8')).games || []; } catch {}
   const curatedUrls = new Set(all.map((g) => g.url));
   const coverStats = await syncCovers([...all, ...catalogGames, ...ea.games], {
     dir: path.join(OUT, 'assets', 'covers'),
@@ -600,17 +623,24 @@ async function main() {
     bigFor: (g) => g.ea === true || curatedUrls.has(g.url) || pageSlugs.has(g.slug),
     log: (m) => console.log(m),
   });
-  const keepCovers = [...all, ...catalogGames, ...ea.games].map((g) => (g.cover ? path.basename(g.cover) : '')).filter(Boolean);
+  const keepCovers = [...all, ...catalogGames, ...ea.games, ...previousBrowser].map((g) => (g.cover ? path.basename(g.cover) : '')).filter(Boolean);
   // Only a full catalogue build is allowed to delete cached covers, so a partial
   // local run never throws away artwork the next real build needs.
   const prunedCovers = catalogGames.length > 1000 ? await pruneCovers(path.join(OUT, 'assets', 'covers'), keepCovers) : 0;
   console.log(`covers cached=${coverStats.cached} new=${coverStats.downloaded} no-image=${coverStats.failed} missing=${coverStats.missing} pruned=${prunedCovers}`);
   // Browser games: free, playable in a browser, opening on the developer's own page.
-  let previousBrowser = [];
-  try { previousBrowser = JSON.parse(await fs.readFile(path.join(OUT, 'data/browser.json'), 'utf8')).games || []; } catch {}
   const browser = await fetchBrowserGames({ previous: previousBrowser, max: Number(process.env.BROWSER_MAX || 42), genrePages: 0 });
   await syncCovers(browser.games, { dir: path.join(OUT, 'assets', 'covers'), urlBase: rel('assets/covers/'), absBase: SITE.origin.replace(/\/$/, '') + rel('assets/covers/'), concurrency: 8 });
   console.log(`browser games=${browser.games.length} verified=${browser.verified} near=${browser.games.filter((g) => g.near).length}`);
+  const browserCovers = browser.games.filter((g) => g.cover).length;
+  console.log(`browser covers=${browserCovers}/${browser.games.length}`);
+  // A build that would ship the browser section with no artwork at all is broken,
+  // not quietly degraded: stop before anything is written or deployed.
+  if (browser.games.length > 0 && browserCovers === 0 && process.env.ALLOW_EMPTY_BROWSER_COVERS !== '1') {
+    throw new Error(
+      `browser section would deploy with 0 covers across ${browser.games.length} games; stopping the build (set ALLOW_EMPTY_BROWSER_COVERS=1 to override)`,
+    );
+  }
   const nowGames = all.filter((g) => g.kind === 'claim');
   const soon = all.filter((g) => g.kind === 'soon');
   const forever = all.filter((g) => g.kind === 'permanent');
