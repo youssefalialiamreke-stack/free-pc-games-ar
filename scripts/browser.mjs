@@ -138,6 +138,15 @@ export async function fetchBrowserGames({ previous = [], max = 42, pages = 3, ge
     await sleep(delayMs);
   }
 
+  // itch throttles the per-game page reads (429), so a run can come back with a full
+  // list and almost no artwork. That is a failed scrape for display purposes: keep the
+  // last good list rather than replacing a page full of covers with blank tiles.
+  const coverRate = (list) => (list.length ? list.filter((g) => g && g.cover).length / list.length : 0);
+  if (games.length && coverRate(games) < 0.5 && coverRate(previous) > coverRate(games)) {
+    errors.push(`kept previous list: fresh scrape had covers on ${games.filter((g) => g.cover).length}/${games.length}`);
+    return { games: previous.slice(0, max), verified: games.length, errors: errors.slice(0, 8), fetchedAt: new Date().toISOString() };
+  }
+
   // A network blip never empties the page: previously verified games stay, and a
   // game that comes back without artwork or a description keeps the ones an earlier
   // build already had. A thin scrape may add or reorder, never blank.
