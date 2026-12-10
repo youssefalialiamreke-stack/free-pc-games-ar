@@ -8,5 +8,10 @@
     "build": "node scripts/build.mjs",
     "serve": "python3 -m http.server 8000 --directory docs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
 }

@@ -235,7 +235,7 @@ function reviewChip(g, english = false) {
 function browserCard(g, english = false) {
   const dev = g.developer || 'itch.io';
   return `<article class="card browser-card">
-  <div class="card__media browser-card__media">${g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')">` : `<span class="news-placeholder__mark">${esc(dev)}</span>`}<span class="store" style="--c:#ff7a7a">itch.io</span></div>
+  <div class="card__media browser-card__media${g.cover ? '' : ' placeholder'}">${g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" width="640" height="360" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('placeholder')">` : `<span class="game-placeholder">${esc(g.title)}</span>`}<span class="store" style="--c:#ff7a7a">itch.io</span></div>
   <div class="card__body">
     <h3 class="card__title"><a href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.title)}</a></h3>
     <p class="card__meta"><span class="chip">${esc(dev)}</span><span class="cat-year">itch.io</span></p>
@@ -841,6 +841,11 @@ async function main() {
 ${urls.map(([u, p, c]) => `<url><loc>${abs(u)}</loc><lastmod>${NOW.toISOString().slice(0, 10)}</lastmod><changefreq>${c}</changefreq><priority>${p}</priority></url>`).join('\n')}
 </urlset>`);
   files.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+  // Covers are the page's weight, and a returning visitor should not re-fetch them:
+  // Cloudflare Pages serves everything with max-age=0 unless told otherwise, which
+  // made every visit revalidate thousands of images.
+  files.set('_headers', `/assets/covers/*\n  Cache-Control: public, max-age=604800, stale-while-revalidate=86400\n`);
+
   files.set('data/news.json', JSON.stringify({updatedAt:NOW.toISOString(),feeds:newsSnapshot.feeds,feedErrors:newsSnapshot.errors,translation:newsSnapshot.translation},null,1));
   files.set('data/deals.json', JSON.stringify({ updatedAt: NOW.toISOString(), fx, deals: dealRows }, null, 1));
   files.set('data/catalog.json', JSON.stringify({ updatedAt: NOW.toISOString(), count: catalogGames.length, games: catalogGames.map((g) => ({ t: g.title, s: g.store, c: g.cover || '', e: g.ea ? 1 : 0, r: g.reviewPercent || 0, n: g.reviewCount || 0, y: g.year || 0, u: g.url, g: pageSlugs.has(g.slug) ? g.slug : '' })) }));

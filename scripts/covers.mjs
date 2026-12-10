@@ -105,6 +105,76 @@ function findCached(dir, base) {
   return null;
 }
 
+// ---------------------------------------------------------------------------
+// Weight. A card shows its cover at 350-430 px wide, but stores serve originals:
+// one itch cover can be a 2 MB PNG and the browser section alone was shipping
+// 24 MB of artwork, which is most of a minute of blank tiles on a phone. Every
+// cover above the limits below gets a WebP variant next to the cached original
+// and the pages point at that; the original stays in the cache so the variant can
+// be regenerated at another size later. Nothing is cropped and nothing is
+// re-sourced: same picture, same frame, fewer bytes.
+const WEBP_MAX_W = 720;
+const WEBP_MAX_H = 720;
+const WEBP_QUALITY = 80;
+const SKIP_BYTES = 120 * 1024;
+const SKIP_WIDTH = 760;
+const ANIM_MAX_BYTES = 140 * 1024;
+const ANIM_WIDTH = 560;
+
+let sharpModule;
+async function loadSharp() {
+  if (sharpModule === undefined) {
+    sharpModule = await import('sharp').then((m) => m.default || m).catch(() => null);
+    if (!sharpModule) console.warn('covers: image resizer unavailable, serving original cover files');
+  }
+  return sharpModule;
+}
+
+/** WebP variant for one cached cover, or null when the file is already light. */
+async function optimizeCover(dir, file) {
+  if (!file || /\.webp$/i.test(file)) return null;
+  const base = file.replace(/\.[^.]+$/, '');
+  const webp = `${base}.webp`;
+  if (fsSync.existsSync(path.join(dir, webp))) return webp;
+  const src = path.join(dir, file);
+  let stat;
+  let meta;
+  const sharp = await loadSharp();
+  if (!sharp) return null;
+  try {
+    stat = await fs.stat(src);
+    meta = await sharp(src).metadata();
+  } catch {
+    return null;
+  }
+  const animated = (meta.pages || 1) > 1;
+  const heavy = stat.size > SKIP_BYTES || (meta.width || 0) > SKIP_WIDTH;
+  if (!animated && !heavy) return null;
+  try {
+    if (animated) {
+      // Keep the motion only while it stays small enough to be worth it.
+      const moving = await sharp(src, { animated: true })
+        .resize({ width: ANIM_WIDTH, withoutEnlargement: true })
+        .webp({ quality: 60, effort: 3 })
+        .toBuffer();
+      if (moving.length <= ANIM_MAX_BYTES) {
+        await fs.writeFile(path.join(dir, webp), moving);
+        return webp;
+      }
+    }
+    const still = await sharp(src, { animated: false })
+      .resize({ width: WEBP_MAX_W, height: WEBP_MAX_H, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: WEBP_QUALITY, effort: 4 })
+      .toBuffer();
+    if (!animated && still.length >= stat.size) return null;
+    await fs.writeFile(path.join(dir, webp), still);
+    return webp;
+  } catch {
+    return null;
+  }
+}
+
+
 /**
  * Resolve every game's cover to a local file, downloading what is missing.
  * Mutates `game.cover` to the served path, or '' when the source has no image.
@@ -114,8 +184,14 @@ export async function syncCovers(games, { dir, urlBase = '/assets/covers/', absB
     g.cover = urlBase + file;
     if (absBase) g.coverAbs = absBase + file;
   };
+  // Serve the light variant when one exists, the cached original otherwise.
+  const use = async (g, file) => {
+    const light = await optimizeCover(dir, file);
+    if (light) stats.optimized += 1;
+    setCover(g, light || file);
+  };
   await fs.mkdir(dir, { recursive: true });
-  const stats = { total: 0, cached: 0, downloaded: 0, failed: 0, missing: 0, bytes: 0 };
+  const stats = { total: 0, cached: 0, downloaded: 0, failed: 0, missing: 0, bytes: 0, optimized: 0 };
   const queue = [];
   const seen = new Set();
   for (const g of games) {
@@ -131,7 +207,7 @@ export async function syncCovers(games, { dir, urlBase = '/assets/covers/', absB
       const file = path.basename(g.cover);
       if (fsSync.existsSync(path.join(dir, file))) {
         stats.cached += 1;
-        setCover(g, file);
+        await use(g, file);
       } else {
         g.cover = '';
         stats.missing += 1;
@@ -151,7 +227,7 @@ export async function syncCovers(games, { dir, urlBase = '/assets/covers/', absB
       const hit = findCached(dir, base);
       if (hit) {
         stats.cached += 1;
-        setCover(g, hit);
+        await use(g, hit);
       } else {
         const got = await fetchCover(g, big);
         if (!got) {
@@ -162,7 +238,7 @@ export async function syncCovers(games, { dir, urlBase = '/assets/covers/', absB
           await fs.writeFile(path.join(dir, file), got.buf);
           stats.downloaded += 1;
           stats.bytes += got.buf.length;
-          setCover(g, file);
+          await use(g, file);
         }
       }
       done += 1;

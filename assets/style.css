@@ -213,3 +213,4 @@ html[lang="en"] .search-row{direction:ltr}
 .cat-card--ea .deal-art{background:radial-gradient(ellipse at 50% 20%,rgba(90,169,230,.22),transparent 70%),linear-gradient(135deg,#17243a,#0a0e14)}
 .news-orig{color:var(--muted);font-size:.78rem;margin:0 0 6px;direction:ltr;text-align:left}
 .sec__more{margin:16px 0 0}
+.browser-card__media.placeholder{aspect-ratio:16/10;padding:1rem;text-align:center}.browser-card__media.placeholder::after{content:none!important;display:none!important}
