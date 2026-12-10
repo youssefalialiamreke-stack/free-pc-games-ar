@@ -143,6 +143,9 @@ async function optimizeCover(dir, file) {
   if (!sharp) return null;
   try {
     stat = await fs.stat(src);
+    // A small file is already light: skip the header read so a rebuild of the
+    // 4,600-cover catalogue costs one stat per cover, not a decode probe.
+    if (stat.size <= SKIP_BYTES && !/\.gif$/i.test(file)) return null;
     meta = await sharp(src).metadata();
   } catch {
     return null;
