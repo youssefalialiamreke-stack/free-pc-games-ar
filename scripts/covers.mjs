@@ -123,8 +123,22 @@ const ANIM_WIDTH = 560;
 
 let sharpModule;
 async function loadSharp() {
-  if (sharpModule === undefined) {
-    sharpModule = await import('sharp').then((m) => m.default || m).catch(() => null);
+  if (sharpModule !== undefined) return sharpModule;
+  sharpModule = await import('sharp').then((m) => m.default || m).catch(() => null);
+  if (!sharpModule) {
+    // The refresh container checks the code out without node_modules, so the
+    // resizer can be missing on a host that never ran `npm install`. Install it
+    // here once instead of shipping a heavy page; if that fails for any reason the
+    // build carries on and serves the original covers exactly as before.
+    try {
+      const { spawnSync } = await import('node:child_process');
+      console.warn('covers: resizer missing, installing sharp for this build');
+      const r = spawnSync('npm', ['install', '--no-audit', '--no-fund', '--no-save', 'sharp@^0.35.6'], {
+        stdio: 'inherit',
+        timeout: 240000,
+      });
+      if (r.status === 0) sharpModule = await import('sharp').then((m) => m.default || m).catch(() => null);
+    } catch {}
     if (!sharpModule) console.warn('covers: image resizer unavailable, serving original cover files');
   }
   return sharpModule;
